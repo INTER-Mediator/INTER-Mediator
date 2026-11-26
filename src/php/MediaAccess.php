@@ -225,6 +225,14 @@ class MediaAccess
                     $this->exitAsError(403);
                 }
             } else {
+                if ($isURL && $this->isHTTPSchema($target)
+                    && !$this->isPermittedURL($target, $dbProxyInstance, $options)) {
+                    // Prevent SSRF: the server must not fetch an arbitrary URL that the client specified.
+                    $erMessage = "[INTER-Mediator] The host of the URL specified with the 'media' parameter isn't permitted.";
+                    echo $erMessage;
+                    $this->errorHandling($erMessage);
+                    $this->exitAsError(403);
+                }
                 $className = $this->getClassNameForMedia($isURL, $target); // Decide class from URL
                 $dbProxyInstance->logger->setDebugMessage("Instantiate the class '{$className}'", 2);
                 if (class_exists($className) && is_subclass_of($className, DownloadingSupport::class)) {
@@ -298,6 +306,88 @@ class MediaAccess
             $resultValue = true;
         }
         return $resultValue;
+    }
+
+    /** Checks if the target is an http:// or https:// URL.
+     * @param string $target Target URL or file path.
+     * @return bool True if the target starts with http:// or https://.
+     */
+    private function isHTTPSchema(string $target): bool
+    {
+        return stripos($target, 'http://') === 0 || stripos($target, 'https://') === 0;
+    }
+
+    /** Checks if the http(s) URL can be fetched by the server (SSRF protection).
+     * The permitted hosts are:
+     * - the hosts listed in the 'media-url-allowed-hosts' option or $mediaURLAllowedHosts in params.php.
+     *   Each item is a host name ("fms.example.com", any port) or a host name with a port ("fms.example.com:443").
+     * - the 'server' of the database specification, only if the database class is FileMaker_DataAPI
+     *   (container fields of FileMaker Server). The 'localserver' host is also permitted in this case.
+     * Other hosts, including loopback, private and link-local addresses, are rejected.
+     * @param string $target Target URL.
+     * @param Proxy $dbProxyInstance Database proxy instance.
+     * @param array<array-key, mixed>|null $options Options of the definition file.
+     * @return bool True if permitted.
+     */
+    private function isPermittedURL(string $target, Proxy $dbProxyInstance, ?array $options): bool
+    {
+        // Reject characters that might make the URL parser and the HTTP client interpret the host differently.
+        if (preg_match('/[\x00-\x20\x7f\\\\]/', $target)) {
+            return false;
+        }
+        $parsedUrl = parse_url($target);
+        if (!is_array($parsedUrl) || !isset($parsedUrl['scheme'], $parsedUrl['host'])) {
+            return false;
+        }
+        $scheme = strtolower($parsedUrl['scheme']);
+        if ($scheme !== 'http' && $scheme !== 'https') {
+            return false;
+        }
+        $host = $this->normalizeHost($parsedUrl['host']);
+        if ($host === '') {
+            return false;
+        }
+        $port = intval($parsedUrl['port'] ?? ($scheme === 'https' ? 443 : 80));
+
+        $allowed = $options['media-url-allowed-hosts'] ?? Params::getParameterValue('mediaURLAllowedHosts', null);
+        $allowed = is_null($allowed) ? [] : (is_array($allowed) ? $allowed : [$allowed]);
+        $dbClass = $dbProxyInstance->dbClass ?? null;
+        if (is_object($dbClass) && get_class($dbClass) === 'INTERMediator\DB\FileMaker_DataAPI') {
+            $dbServer = $dbProxyInstance->dbSettings->getDbSpecServer();
+            if (is_string($dbServer) && $dbServer !== '') {
+                $allowed[] = $dbServer;
+            }
+            $allowed[] = 'localserver';
+        }
+        foreach ($allowed as $item) {
+            $item = trim(strval($item));
+            if ($item === '') {
+                continue;
+            }
+            $allowedPort = null;
+            if (preg_match('/^\[(.+)](?::(\d+))?$/', $item, $matches)) { // IPv6 address
+                $allowedHost = $matches[1];
+                $allowedPort = isset($matches[2]) ? intval($matches[2]) : null;
+            } else if (substr_count($item, ':') === 1) { // host:port
+                [$allowedHost, $portStr] = explode(':', $item);
+                $allowedPort = intval($portStr);
+            } else {
+                $allowedHost = $item;
+            }
+            if ($this->normalizeHost($allowedHost) === $host && (is_null($allowedPort) || $allowedPort === $port)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Normalizes the host name for comparison.
+     * @param string $host Host name or IP address.
+     * @return string Normalized host name (lower case, without brackets and a trailing dot).
+     */
+    private function normalizeHost(string $host): string
+    {
+        return rtrim(strtolower(trim($host, '[]')), '.');
     }
 
     /** Checks if the target URL has a known schema.

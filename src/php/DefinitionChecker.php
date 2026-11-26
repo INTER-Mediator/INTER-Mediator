@@ -318,6 +318,7 @@ class DefinitionChecker
         'media-root-dir' => 'string',
         'upload-allowed-extensions' => 'array',
         'media-class-allowed' => 'array',
+        'media-url-allowed-hosts' => 'array',
 //        'media-context' => 'string',
         'smtp' => [
             'protocol' => 'string',
