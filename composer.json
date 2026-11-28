@@ -19,7 +19,7 @@
     "ext-intl": "*",
     "ext-fileinfo": "*",
     "ext-bcmath": "*",
-    "inter-mediator/fmdataapi": ">=37",
+    "inter-mediator/fmdataapi": ">=38",
     "tecnickcom/tc-lib-pdf": "^8",
     "aws/aws-sdk-php": "~3",
     "simplesamlphp/simplesamlphp": "^2.4.0",
@@ -103,11 +103,11 @@
       "simplesamlphp/composer-module-installer": true,
       "simplesamlphp/composer-xmlprovider-installer": true,
       "inter-mediator/inter-mediator": true
-    },
-    "policy": {
-      "cooldown": {
-        "period": "8 days"
-      }
+    }
+  },
+  "policy": {
+    "cooldown": {
+      "period": "8 days"
     }
   },
   "github-oauth": {

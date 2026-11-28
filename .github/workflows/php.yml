@@ -12,6 +12,7 @@ on:
       - Ver.16-PHP8.3
       - Ver.16-PHP8.4
       - Ver.16-PHP8.5
+      - Ver.16-PHP8.6
 
 jobs:
   run:
@@ -37,6 +38,9 @@ jobs:
 #            branch: 'Ver.16-PHP8.5'
           - operating-system: 'ubuntu-latest'
             php-versions: '8.5'
+            branch: 'default'
+          - operating-system: 'ubuntu-latest'
+            php-versions: '8.6'
             branch: 'default'
           - operating-system: 'ubuntu-latest'
             php-versions: 'nightly'
