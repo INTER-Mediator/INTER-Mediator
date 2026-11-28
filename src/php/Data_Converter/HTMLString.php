@@ -104,7 +104,7 @@ class HTMLString implements DataConverter
         if (is_null($str)) {
             return null;
         }
-        return strval(mb_ereg_replace("(https?|ftp)(:\\/\\/[-_.!~*\\'()a-zA-Z0-9;\\/?:\\@&=+\\$,%#]+)",
-            "<a href=\"\\0\" target=\"_blank\">\\0</a>", $str, "i"));
+        return strval(preg_replace("/(https?|ftp)(:\\/\\/[-_.!~*\\'()a-zA-Z0-9;\\/?:\\@&=+\\$,%#]+)/i",
+            "<a href=\"\\0\" target=\"_blank\">\\0</a>", $str));
     }
 }

@@ -535,8 +535,10 @@ const INTERMediator = {
       }
     }
 
-    for (let i = 0; i < imPartsShouldFinished.length; i++) {
-      imPartsShouldFinished[i].finish()
+    if(imPartsShouldFinished) {
+      for (let i = 0; i < imPartsShouldFinished.length; i++) {
+        imPartsShouldFinished[i].finish()
+      }
     }
 
     for (let i = 0; i < INTERMediator.appendingNodesAtLast.length; i++) {
