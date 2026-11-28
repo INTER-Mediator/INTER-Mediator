@@ -28,6 +28,11 @@ Ver.16 (in Development)
   - $allowedMediaFileRootDirs: directories allowed for file:/// media paths.
   - $uploadAllowedExtensions: file extensions allowed for upload.
   - $mediaClassAllowed: classes allowed for media access.
+  - $mediaURLAllowedHosts: hosts allowed for http(s):// media URLs. (The 'media-url-allowed-hosts' key in options)
+- [SECURITY FIX] The media access with an http:// or https:// URL in the 'media' parameter fetched any URL on the
+  server and returned the contents (SSRF, GHSA-r28f-v6v7-gm9w). Now only the 'server' of the database specification
+  of FileMaker_DataAPI and the hosts in $mediaURLAllowedHosts are permitted, and redirects are not followed.
+  If the container URLs of FileMaker Server have another host name from the 'server', add it to $mediaURLAllowedHosts.
 - TCPDF was changed to tc-lib-pdf for PHP 8.2 or later. The sample to generate a PDF is
   in the sample/Sample_pdf directory.
 - The webauthn-lib is updated, and the PublicKeyCredentialSource class is replaced with CredentialRecord.
