@@ -80,7 +80,7 @@ class DefinitionChecker
         $currentPath = '';
         foreach ($this->path as $value) {
             $nextEndPoint = $this->findChild($endPoint, $value);
-            if (is_null($nextEndPoint) && is_integer($value)) {
+            if (is_null($nextEndPoint) && is_int($value)) {
                 $nextEndPoint = $endPoint['*'] ?? null;
             }
             if (is_null($nextEndPoint) && is_string($value)) {
@@ -184,7 +184,7 @@ class DefinitionChecker
             case 'boolean':
                 return is_bool($items);
             case 'integer':
-                return is_integer($items);
+                return is_int($items);
             case 'array':
                 return is_array($items);
         }
@@ -318,6 +318,7 @@ class DefinitionChecker
         'media-root-dir' => 'string',
         'upload-allowed-extensions' => 'array',
         'media-class-allowed' => 'array',
+        'media-url-allowed-hosts' => 'array',
 //        'media-context' => 'string',
         'smtp' => [
             'protocol' => 'string',

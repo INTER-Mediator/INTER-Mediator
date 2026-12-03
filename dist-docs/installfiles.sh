@@ -9,8 +9,8 @@
 
 distDocDir=$(cd $(dirname "$0"); pwd)
 seedComposer="${distDocDir}/composer-seed/composer-"
-versions="8.1,8.2,8.3,8.4,8.5"
-composerVers="2.11.1,2.11.1,2.11.1,2.11.1,2.11.1"
+versions="8.1,8.2,8.3,8.4,8.5,8.6"
+composerVers="2.11.3,2.11.3,2.11.3,2.11.3,2.11.3,2.11.3"
 originalPath=$(dirname "${distDocDir}")
 cd "${originalPath}"
 

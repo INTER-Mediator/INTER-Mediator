@@ -305,6 +305,10 @@ $allowedMediaFileRootDirs = [$mediaRootDir, ]; // Just for file:/// (File URL) m
 /* If this variable is not set, classes outside the INTERMediator namespace and the INTERMediator\DB\Export
    class are permitted. If it is set, only the listed classes are permitted, so include 'INTERMediator\DB\Export'
    explicitly if you need it. */
+//$mediaURLAllowedHosts = ['fms.example.com', 'images.example.com:443'];
+/* The hosts that the media access (the 'media' parameter with an http:// or https:// URL) can fetch the contents.
+   Each item is a host name (any port) or 'host:port'. If the database class is FileMaker_DataAPI, the 'server' of
+   the database specification is permitted automatically. Other hosts are rejected to prevent SSRF. */
 
 /* S3 Support
  * =================== */
