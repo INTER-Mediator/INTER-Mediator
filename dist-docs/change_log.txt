@@ -33,6 +33,7 @@ Ver.16 (in Development)
   server and returned the contents (SSRF, GHSA-r28f-v6v7-gm9w). Now only the 'server' of the database specification
   of FileMaker_DataAPI and the hosts in $mediaURLAllowedHosts are permitted, and redirects are not followed.
   If the container URLs of FileMaker Server have another host name from the 'server', add it to $mediaURLAllowedHosts.
+- The class which uses on the class:// url has to implement the ProtocolProcessing (in DB/Support directory) interface.
 - TCPDF was changed to tc-lib-pdf for PHP 8.2 or later. The sample to generate a PDF is
   in the sample/Sample_pdf directory.
 - The webauthn-lib is updated, and the PublicKeyCredentialSource class is replaced with CredentialRecord.

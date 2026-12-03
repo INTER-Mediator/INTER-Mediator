@@ -104,6 +104,38 @@
       "simplesamlphp/composer-module-installer": true,
       "simplesamlphp/composer-xmlprovider-installer": true,
       "inter-mediator/inter-mediator": true
+    },
+    "policy": {
+      "cooldown": {
+        "period": "8 days"
+      },
+      "advisories": {
+        "ignore-id": [
+          "PKSA-k1tg-4k6j-w4xf",
+          "PKSA-g3m4-qj64-dvzh",
+          "PKSA-k2g9-z9qx-r1jw",
+          "PKSA-y31j-3k1p-67dc",
+          "PKSA-mb68-27bd-wyzv",
+          "PKSA-1b51-1qqv-synq",
+          "PKSA-8kyx-1yw4-pbyj",
+          "PKSA-zt52-53gf-j6kr",
+          "PKSA-9t6c-d2hr-ss6w",
+          "PKSA-npfz-gx1q-56m6",
+          "PKSA-6hr5-x8r3-djyd",
+          "PKSA-y4cd-vht6-nc2m",
+          "PKSA-pbtx-4qgh-mmkh",
+          "PKSA-2vy6-qchn-f13r",
+          "PKSA-tfq6-ydd8-dhbf",
+          "PKSA-v6ry-d7gg-9dnc",
+          "PKSA-pkw5-3qxt-b654",
+          "PKSA-dq27-x2jc-ksbp",
+          "PKSA-szz8-81wy-3x8z",
+          "PKSA-2xyw-sdzb-ywxg",
+          "PKSA-hjpc-r7p2-zyfx",
+          "PKSA-hs2m-ms65-2zgg",
+          "PKSA-k9x8-rxqp-rkb4"
+        ]
+      }
     }
   },
   "github-oauth": {

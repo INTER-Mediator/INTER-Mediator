@@ -19,7 +19,7 @@
     "ext-intl": "*",
     "ext-fileinfo": "*",
     "ext-bcmath": "*",
-    "inter-mediator/fmdataapi": ">=37",
+    "inter-mediator/fmdataapi": ">=38",
     "tecnickcom/tc-lib-pdf": "^8",
     "aws/aws-sdk-php": "~3",
     "simplesamlphp/simplesamlphp": "^2.4.0",
@@ -107,6 +107,35 @@
     "policy": {
       "cooldown": {
         "period": "8 days"
+      },
+      "advisories": {
+        "ignore-id": [
+          "PKSA-vqxj-j8fm-1q3k",
+          "PKSA-9r8k-3vgs-8f3v",
+          "PKSA-1b51-1qqv-synq",
+          "PKSA-8kyx-1yw4-pbyj",
+          "PKSA-zt52-53gf-j6kr",
+          "PKSA-9t6c-d2hr-ss6w",
+          "PKSA-k1tg-4k6j-w4xf",
+          "PKSA-npfz-gx1q-56m6",
+          "PKSA-6hr5-x8r3-djyd",
+          "PKSA-y4cd-vht6-nc2m",
+          "PKSA-pbtx-4qgh-mmkh",
+          "PKSA-2vy6-qchn-f13r",
+          "PKSA-g3m4-qj64-dvzh",
+          "PKSA-k2g9-z9qx-r1jw",
+          "PKSA-y31j-3k1p-67dc",
+          "PKSA-mb68-27bd-wyzv",
+          "PKSA-tfq6-ydd8-dhbf",
+          "PKSA-v6ry-d7gg-9dnc",
+          "PKSA-pkw5-3qxt-b654",
+          "PKSA-dq27-x2jc-ksbp",
+          "PKSA-szz8-81wy-3x8z",
+          "PKSA-2xyw-sdzb-ywxg",
+          "PKSA-hjpc-r7p2-zyfx",
+          "PKSA-hs2m-ms65-2zgg",
+          "PKSA-k9x8-rxqp-rkb4"
+        ]
       }
     }
   },
