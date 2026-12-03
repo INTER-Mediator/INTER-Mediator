@@ -22,7 +22,7 @@ jobs:
       - name: Setup PHP
         uses: ./.github/actions/setup-php
         with:
-          php-version: '8.5'
+          php-version: '8.6'
 
       - name: Install PHPStan
         run: composer require --dev phpstan/phpstan

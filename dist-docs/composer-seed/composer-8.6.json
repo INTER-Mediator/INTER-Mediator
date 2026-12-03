@@ -1,0 +1,145 @@
+{
+  "name": "inter-mediator/inter-mediator",
+  "version": "16",
+  "time": "2026-10-12",
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "require": {
+    "php": ">=8.1",
+    "composer-plugin-api": "^2.11",
+    "composer/composer": "^2.11",
+    "ext-mbstring": "*",
+    "ext-pdo": "*",
+    "ext-curl": "*",
+    "ext-xml": "*",
+    "ext-json": "*",
+    "ext-libxml": "*",
+    "ext-exif": "*",
+    "ext-gd": "*",
+    "ext-intl": "*",
+    "ext-fileinfo": "*",
+    "ext-bcmath": "*",
+    "inter-mediator/fmdataapi": ">=38",
+    "tecnickcom/tc-lib-pdf": "^8",
+    "aws/aws-sdk-php": "~3",
+    "simplesamlphp/simplesamlphp": "^2.4.0",
+    "matthiasmullie/minify": ">=1.3",
+    "msyk/dropbox-api-shortlivedtoken": ">=5",
+    "league/csv": "~9",
+    "pragmarx/google2fa": "~9",
+    "symfony/mailer": "~7.4",
+    "symfony/amazon-mailer": "~7.4",
+    "symfony/google-mailer": "~7.4",
+    "symfony/mime": "~7.4",
+    "symfony/yaml": "~7.4",
+    "web-token/jwt-framework": "~4",
+    "web-auth/webauthn-lib": "~5"
+  },
+  "extra": {
+    "class": "INTERMediator\\Composer\\InstallerPlugin"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10 || ^11",
+    "phpstan/phpstan": "^2.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "INTERMediator\\": "src/php"
+    }
+  },
+  "description": "The INTER-Mediator is framework for database-driven web application.",
+  "type": "composer-plugin",
+  "keywords": [
+    "framework",
+    "declarative",
+    "rapid-development",
+    "binding"
+  ],
+  "homepage": "https://inter-mediator.com",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "INTER-Mediator Directive Committee",
+      "homepage": "https://inter-mediator.org/"
+    }
+  ],
+  "support": {
+    "community-jp": "https://www.facebook.com/groups/233378356708157/",
+    "community-en": "https://www.facebook.com/groups/254446237922985/",
+    "source": "https://github.com/INTER-Mediator/INTER-Mediator",
+    "manual": "https://inter-mediator.info/"
+  },
+  "scripts": {
+    "phpstan": [
+      "./vendor/bin/phpstan analyse -c ./spec/phpstan.neon  --memory-limit=2048M"
+    ],
+    "test": [
+      "./vendor/bin/phpunit --bootstrap ./vendor/autoload.php --configuration ./spec/INTER-Mediator-UnitTest/phpunit.xml"
+    ],
+    "test-fms": [
+      "./vendor/bin/phpunit --bootstrap ./vendor/autoload.php --configuration ./spec/INTER-Mediator-UnitTest/phpunit-fms.xml --process-isolation"
+    ],
+    "jest": [
+      "./node_modules/.bin/jest --config ./spec/jest-test-suite/jest.config.js"
+    ],
+    "wdio-test": [
+      "cd spec/run;npm run wdio"
+    ],
+    "clear": [
+      "INTERMediator\\Composer\\InstallerPlugin::onClear"
+    ],
+    "clean": [
+      "INTERMediator\\Composer\\InstallerPlugin::onClear"
+    ],
+    "post-install-cmd": [
+      "INTERMediator\\Composer\\InstallerPlugin::onPostInstallCmd"
+    ],
+    "post-update-cmd": [
+      "INTERMediator\\Composer\\InstallerPlugin::onPostUpdateCmd"
+    ]
+  },
+  "config": {
+    "allow-plugins": {
+      "simplesamlphp/composer-module-installer": true,
+      "simplesamlphp/composer-xmlprovider-installer": true,
+      "inter-mediator/inter-mediator": true
+    },
+    "policy": {
+      "cooldown": {
+        "period": "8 days"
+      },
+      "advisories": {
+        "ignore-id": [
+          "PKSA-vqxj-j8fm-1q3k",
+          "PKSA-9r8k-3vgs-8f3v",
+          "PKSA-1b51-1qqv-synq",
+          "PKSA-8kyx-1yw4-pbyj",
+          "PKSA-zt52-53gf-j6kr",
+          "PKSA-9t6c-d2hr-ss6w",
+          "PKSA-k1tg-4k6j-w4xf",
+          "PKSA-npfz-gx1q-56m6",
+          "PKSA-6hr5-x8r3-djyd",
+          "PKSA-y4cd-vht6-nc2m",
+          "PKSA-pbtx-4qgh-mmkh",
+          "PKSA-2vy6-qchn-f13r",
+          "PKSA-g3m4-qj64-dvzh",
+          "PKSA-k2g9-z9qx-r1jw",
+          "PKSA-y31j-3k1p-67dc",
+          "PKSA-mb68-27bd-wyzv",
+          "PKSA-tfq6-ydd8-dhbf",
+          "PKSA-v6ry-d7gg-9dnc",
+          "PKSA-pkw5-3qxt-b654",
+          "PKSA-dq27-x2jc-ksbp",
+          "PKSA-szz8-81wy-3x8z",
+          "PKSA-2xyw-sdzb-ywxg",
+          "PKSA-hjpc-r7p2-zyfx",
+          "PKSA-hs2m-ms65-2zgg",
+          "PKSA-k9x8-rxqp-rkb4"
+        ]
+      }
+    }
+  },
+  "github-oauth": {
+    "github.com": "token"
+  }
+}
