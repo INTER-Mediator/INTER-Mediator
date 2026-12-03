@@ -75,12 +75,16 @@ class FileMakerContainer extends UploadingSupport implements DownloadingSupport,
                 $content = base64_decode($dbProxyInstance->dbClass->getFMDataInstance()->getContainerData($target));
             }
         } else if (intval(get_cfg_var('allow_url_fopen')) === 1) {
-            $content = file_get_contents($target);
+            // Don't follow redirects, so that the host check in MediaAccess can't be bypassed (SSRF protection).
+            $context = stream_context_create(['http' => ['follow_location' => 0, 'max_redirects' => 0]]);
+            $content = file_get_contents($target, false, $context);
         } else {
             if (function_exists('curl_init')) {
                 $session = curl_init($target);
                 curl_setopt($session, CURLOPT_HEADER, false);
                 curl_setopt($session, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($session, CURLOPT_FOLLOWLOCATION, false);
+                curl_setopt($session, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
                 $content = curl_exec($session);
             } else {
                 throw new Exception("CURL doesn't installed here.");
