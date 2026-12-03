@@ -686,7 +686,6 @@ class OME
      */
     private function recepientsArray(array $ar): array // @phpstan-ignore method.unused
     {
-        mb_regex_encoding('UTF-8');
         $result = [];
         foreach ($ar as $item) {
             $str = trim($item);
@@ -710,7 +709,6 @@ class OME
      */
     private function recepientsAddressArray(array $ar): array
     {
-        mb_regex_encoding('UTF-8');
         $result = [];
         foreach ($ar as $item) {
             $str = trim($item);

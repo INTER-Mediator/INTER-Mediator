@@ -1216,7 +1216,7 @@ class Settings
      */
     public function setStart(?string $st): void
     {
-        $this->start = intval(mb_ereg_replace('[^0-9]', '', $st));
+        $this->start = intval(preg_replace('/[^0-9]/', '', (string) $st));
     }
 
     /** Get the start.
@@ -1241,7 +1241,7 @@ class Settings
      */
     public function setRecordCount(?string $sk): void
     {
-        $this->recordCount = intval(mb_ereg_replace('[^0-9]', '', $sk));
+        $this->recordCount = intval(preg_replace('/[^0-9]/', '', (string) $sk));
     }
 
     /**
