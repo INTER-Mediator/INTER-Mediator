@@ -8,7 +8,7 @@
 # 5. Start installtags.sh
 
 baseVersion="16"
-versions="8.1,8.2,8.3,8.4,8.5"
+versions="8.1,8.2,8.3,8.4,8.5,8.6"
 originalPath=$(dirname "${distDocDir}")
 cd "${originalPath}"
 

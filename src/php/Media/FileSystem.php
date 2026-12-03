@@ -123,7 +123,7 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
      */
 //    private function getFileNames(array $info): array
 //    {
-//        if (is_array($info['name'])) {   // JQuery File Upload Style
+//        if (is_array($info['name'])) {   // jQuery File Upload Style
 //            $fileInfoName = $info['name'][0];
 //            $fileInfoTemp = $info['tmp_name'][0];
 //        } else {
@@ -174,8 +174,8 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
             'cgi', 'pl', 'py', 'rb', 'sh', 'asp', 'aspx', 'jsp', 'shtml', 'htaccess', 'htpasswd'];
         if ((is_array($allowedExt) && !in_array($extension, array_map('strtolower', $allowedExt), true))
             || in_array($extension, $deniedExt, true)
-            || str_starts_with($filePathInfo['filename'] ?? '', '.') || ($filePathInfo['filename'] ?? '') === ''
-            || preg_match('/\.(php[0-9]?|phtml|phar|pht)(\.|$)/i', $filePathInfo['filename'] ?? '')) {
+            || str_starts_with($filePathInfo['filename'], '.') || ($filePathInfo['filename']) === ''
+            || preg_match('/\.(php[0-9]?|phtml|phar|pht)(\.|$)/i', $filePathInfo['filename'])) {
             $this->prepareErrorOut($db, $noOutput, "The file extension isn't permitted.");
             return [false, '', ''];
         }
