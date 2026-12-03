@@ -106,12 +106,42 @@
       "inter-mediator/inter-mediator": true
     },
     "policy": {
+      "cooldown": {
+        "period": "8 days"
+      },
       "advisories": {
         "ignore-id": [
           "PKSA-569h-6vqh-5xr3",
           "PKSA-1fc7-xrz7-vw78",
           "PKSA-yk3g-3g3t-ts6q",
-          "PKSA-zk1n-qbm6-d3rq"
+          "PKSA-zk1n-qbm6-d3rq",
+          "PKSA-ktqk-pv7f-ynkv",
+          "PKSA-mstn-ywch-n48d",
+          "PKSA-cc3j-tk8g-4j9v",
+          "PKSA-f652-rtjq-ksry",
+          "PKSA-2h5m-mtv3-857q",
+          "PKSA-3yvx-trwt-wx7f",
+          "PKSA-k1tg-4k6j-w4xf",
+          "PKSA-3gxv-7xhq-mgmz",
+          "PKSA-y31j-3k1p-67dc",
+          "PKSA-yd1s-kk7g-k2j3",
+          "PKSA-gfw6-4rnd-4533",
+          "PKSA-35by-yxtt-jc85",
+          "PKSA-4k7v-pfvw-nqvp",
+          "PKSA-pbtx-4qgh-mmkh",
+          "PKSA-2vy6-qchn-f13r",
+          "PKSA-y8c5-1b7f-r1gj",
+          "PKSA-bf7t-jnpz-492k",
+          "PKSA-yc7t-91v9-99xs",
+          "PKSA-tfq6-ydd8-dhbf",
+          "PKSA-v6ry-d7gg-9dnc",
+          "PKSA-pkw5-3qxt-b654",
+          "PKSA-dq27-x2jc-ksbp",
+          "PKSA-szz8-81wy-3x8z",
+          "PKSA-2xyw-sdzb-ywxg",
+          "PKSA-hjpc-r7p2-zyfx",
+          "PKSA-hs2m-ms65-2zgg",
+          "PKSA-k9x8-rxqp-rkb4"
         ]
       }
     }

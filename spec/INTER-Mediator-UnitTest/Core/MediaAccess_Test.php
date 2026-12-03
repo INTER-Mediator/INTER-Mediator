@@ -3,7 +3,9 @@
  * MediaAccess_Test file
  */
 
+use INTERMediator\DB\Proxy;
 use INTERMediator\MediaAccess;
+use INTERMediator\Params;
 use PHPUnit\Framework\TestCase;
 
 class MediaAccess_Test extends TestCase
@@ -113,5 +115,95 @@ class MediaAccess_Test extends TestCase
         $this->assertSame('abc=123',
             (new ReflectionProperty('\INTERMediator\MediaAccess', 'targetKeyValue'))
                 ->getValue($this->mediaaccess));
+    }
+
+    /**
+     * Create a Proxy instance for the specified database class.
+     *
+     * @param string $dbClass Database class name.
+     * @param string|null $server Server name of the database specification.
+     * @return Proxy
+     */
+    private function createProxy(string $dbClass, ?string $server = null): Proxy
+    {
+        $proxy = new Proxy(true);
+        $dbSpec = ['db-class' => $dbClass];
+        if (!is_null($server)) {
+            $dbSpec['server'] = $server;
+            $dbSpec['port'] = '443';
+            $dbSpec['protocol'] = 'https';
+            $dbSpec['user'] = 'web';
+            $dbSpec['password'] = 'password';
+            $dbSpec['database'] = 'TestDB';
+        }
+        $proxy->initialize([['name' => 'testtable']], [], $dbSpec, false, 'testtable');
+        return $proxy;
+    }
+
+    /**
+     * SSRF regression test (GHSA-r28f-v6v7-gm9w): with a non-FileMaker backend and no allow-list,
+     * any http(s) URL in the 'media' parameter must be rejected.
+     *
+     * @return void
+     */
+    public function test_isPermittedURLRejectsArbitraryHostsOnNonFileMaker(): void
+    {
+        Params::setVar('mediaURLAllowedHosts', null);
+        $method = new ReflectionMethod('\INTERMediator\MediaAccess', 'isPermittedURL');
+        $proxy = $this->createProxy('NullDB');
+        foreach ([
+                     'http://127.0.0.1:9932/secret.txt',
+                     'http://169.254.169.254/latest/meta-data/iam/security-credentials/',
+                     'http://localhost/',
+                     'http://[::1]/',
+                     'https://internal.example.com/admin',
+                     'http://10.0.0.1/',
+                 ] as $url) {
+            $this->assertFalse($method->invoke($this->mediaaccess, $url, $proxy, []), $url);
+        }
+    }
+
+    /**
+     * Hosts in the 'media-url-allowed-hosts' option or $mediaURLAllowedHosts are permitted, others are rejected.
+     *
+     * @return void
+     */
+    public function test_isPermittedURLWithAllowList(): void
+    {
+        Params::setVar('mediaURLAllowedHosts', null);
+        $method = new ReflectionMethod('\INTERMediator\MediaAccess', 'isPermittedURL');
+        $proxy = $this->createProxy('NullDB');
+        $options = ['media-url-allowed-hosts' => ['images.example.com', 'fms.example.com:8443']];
+
+        $this->assertTrue($method->invoke($this->mediaaccess, 'https://images.example.com/a.png', $proxy, $options));
+        $this->assertTrue($method->invoke($this->mediaaccess, 'http://IMAGES.example.com:8080/a.png', $proxy, $options));
+        $this->assertTrue($method->invoke($this->mediaaccess, 'https://fms.example.com:8443/a.png', $proxy, $options));
+        $this->assertFalse($method->invoke($this->mediaaccess, 'https://fms.example.com/a.png', $proxy, $options));
+        $this->assertFalse($method->invoke($this->mediaaccess, 'https://images.example.com.evil.com/a.png', $proxy, $options));
+        $this->assertFalse($method->invoke($this->mediaaccess, 'https://images.example.com@127.0.0.1/a.png', $proxy, $options));
+        $this->assertFalse($method->invoke($this->mediaaccess, 'http://127.0.0.1\\@images.example.com/a.png', $proxy, $options));
+        $this->assertFalse($method->invoke($this->mediaaccess, 'http://127.0.0.1/a.png', $proxy, $options));
+
+        Params::setVar('mediaURLAllowedHosts', ['images.example.com']);
+        $this->assertTrue($method->invoke($this->mediaaccess, 'https://images.example.com/a.png', $proxy, []));
+        $this->assertFalse($method->invoke($this->mediaaccess, 'https://other.example.com/a.png', $proxy, []));
+        Params::setVar('mediaURLAllowedHosts', null);
+    }
+
+    /**
+     * With FileMaker_DataAPI, the server of the database specification is permitted for container fields.
+     *
+     * @return void
+     */
+    public function test_isPermittedURLAllowsFileMakerServer(): void
+    {
+        Params::setVar('mediaURLAllowedHosts', null);
+        $method = new ReflectionMethod('\INTERMediator\MediaAccess', 'isPermittedURL');
+        $proxy = $this->createProxy('FileMaker_DataAPI', 'fms.example.com');
+
+        $this->assertTrue($method->invoke($this->mediaaccess,
+            'https://fms.example.com/Streaming_SSL/MainDB/ABC.png?RCType=EmbeddedRCFileProcessor', $proxy, []));
+        $this->assertTrue($method->invoke($this->mediaaccess, 'https://u:p@localserver/Streaming/x.png', $proxy, []));
+        $this->assertFalse($method->invoke($this->mediaaccess, 'http://169.254.169.254/latest/meta-data/', $proxy, []));
     }
 }
