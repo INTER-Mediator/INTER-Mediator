@@ -23,7 +23,7 @@ interface BeforeImport
 {
     /**
      * Do before import to DB.
-     * @return bool|string|null
+     * @return mixed
      */
     public function doBeforeImportToDB(): mixed;
 }

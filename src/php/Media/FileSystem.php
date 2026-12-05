@@ -30,7 +30,7 @@ use INTERMediator\Params;
  */
 class FileSystem extends UploadingSupport implements DownloadingSupport, MediaProcessing
 {
-    private ?string $customFileName = null;
+    private string|null $customFileName = null;
 
     /**
      * Handles file upload processing, including CSV import if specified.
@@ -50,9 +50,9 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
      * @return void
      * @throws Exception If an error occurs during processing.
      */
-    public function processing(Proxy  $db, ?string $url, ?array $options, array $files, bool $noOutput, array $field,
-                               string $contextName, ?string $keyField, ?string $keyValue,
-                               ?array $dataSource, ?array $dbSpec, int $debug, ?string $customFileName): void
+    public function processing(Proxy  $db, string|null $url, array|null $options, array $files, bool $noOutput, array $field,
+                               string $contextName, string|null $keyField, string|null $keyValue,
+                               array|null $dataSource, array|null $dbSpec, int $debug, string|null $customFileName): void
     {
         $this->customFileName = $customFileName;
         $fileNames = $files['files']['name'] ?? [$files[0]['name']];
@@ -106,7 +106,7 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
      * @param string $file The file path.
      * @return string|null The base file name.
      */
-    public function getFileName(string $file): ?string
+    public function getFileName(string $file): string|null
     {
         $fileName = basename($file);
         $qPos = strpos($fileName, "?");
@@ -163,7 +163,7 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
      * @return array<array-key, mixed> Array containing result status, full file path, and partial file path.
      * @throws Exception If the path is invalid or directory creation fails.
      */
-    private function decideFilePath(Proxy  $db, bool $noOutput, ?array $options, string $contextName,
+    private function decideFilePath(Proxy  $db, bool $noOutput, array|null $options, string $contextName,
                                     string $keyField, string $keyValue, string $targetFieldName, array $filePathInfo, int $counter): array
     {
         $result = true;
@@ -204,7 +204,7 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
      * @param string|null $mode The encoding mode (default, assjis, asucs4).
      * @return string The justified path component.
      */
-    private function justifyPathComponent(string $str, ?string $mode = "default"): string
+    private function justifyPathComponent(string $str, string|null $mode = "default"): string
     {
         $jStr = $str;
         switch ($mode) {

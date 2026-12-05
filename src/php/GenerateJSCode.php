@@ -107,7 +107,7 @@ class GenerateJSCode
      * @return void
      * @throws Exception
      */
-    public function generateInitialJSCode(?array $dataSource, ?array $options, ?array $dbSpecification, int|false $debug): void
+    public function generateInitialJSCode(array|null $dataSource, array|null $options, array|null $dbSpecification, int|false $debug): void
     {
         $ds = DIRECTORY_SEPARATOR;
         $dataSource = $dataSource ?? [];
@@ -516,7 +516,7 @@ class GenerateJSCode
      * @param string $documentRoot The document root.
      * @return string|null The URL path beginning with '/', or null if the path isn't under the document root.
      */
-    private function pathFromDocumentRoot(string $path, string $documentRoot): ?string
+    private function pathFromDocumentRoot(string $path, string $documentRoot): string|null
     {
         $realPath = realpath($path);
         $realRoot = realpath($documentRoot);

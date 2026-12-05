@@ -124,7 +124,7 @@ class MediaAccess_Test extends TestCase
      * @param string|null $server Server name of the database specification.
      * @return Proxy
      */
-    private function createProxy(string $dbClass, ?string $server = null): Proxy
+    private function createProxy(string $dbClass, string|null $server = null): Proxy
     {
         $proxy = new Proxy(true);
         $dbSpec = ['db-class' => $dbClass];

@@ -45,7 +45,7 @@ class FileUploader
     /**
      * @var array<array-key, mixed>|null Database result after processing (e.g., for CSV uploads).
      */
-    public ?array $dbresult = null;
+    public array|null $dbresult = null;
 
     /** FileUploader constructor.
      * Initializes access log level from parameters.
@@ -88,7 +88,7 @@ class FileUploader
      * @return void
      * @throws Exception
      */
-    public function processingAsError(?array $dataSource, ?array $options, ?array $dbSpec, int $debug, ?string $contextName, bool $noOutput): void
+    public function processingAsError(array|null $dataSource, array|null $options, array|null $dbSpec, int $debug, string|null $contextName, bool $noOutput): void
     {
         $this->db = new Proxy();
         $this->db->initialize($dataSource, $options, $dbSpec, $debug, $contextName);
@@ -147,7 +147,7 @@ class FileUploader
      * @return void
      * @throws Exception
      */
-    public function processing(?array $dataSource, ?array $options, ?array $dbSpec, int $debug): void
+    public function processing(array|null $dataSource, array|null $options, array|null $dbSpec, int $debug): void
     {
         $contextName = $_POST["_im_contextname"] ?? null;
         $keyField = $_POST["_im_keyfield"] ?? null;
@@ -241,9 +241,9 @@ class FileUploader
      * @return void
      * @throws Exception
      */
-    public function processingWithParameters(?array  $dataSource, ?array $options, ?array $dbSpec, int $debug,
-                                             ?string $contextName, ?string $keyField, ?string $keyValue, ?array $field,
-                                             ?array  $files, bool $noOutput): void
+    public function processingWithParameters(array|null  $dataSource, array|null $options, array|null $dbSpec, int $debug,
+                                             string|null $contextName, string|null $keyField, string|null $keyValue, array|null $field,
+                                             array|null  $files, bool $noOutput): void
     {
         $this->db = new DB\Proxy();
         $this->db->initialize($dataSource, $options, $dbSpec, $debug, $contextName);
@@ -357,7 +357,7 @@ class FileUploader
      * @param string|null $targetField The target field name. The file-upload items for other fields are ignored.
      * @return string The media handler class name.
      */
-    private function getClassNameForMedia(string $dbclass, ?string $targetField = null): string
+    private function getClassNameForMedia(string $dbclass, string|null $targetField = null): string
     {
         return self::decideMediaClassName($dbclass,
             $this->db->dbSettings->getDataSourceTargetArray()['file-upload'] ?? null, $targetField);
@@ -369,7 +369,7 @@ class FileUploader
      * @param string|null $targetField The target field name. The items for other fields are ignored.
      * @return string The media handler class name.
      */
-    public static function decideMediaClassName(string $dbclass, ?array $uploadDefs, ?string $targetField): string
+    public static function decideMediaClassName(string $dbclass, array|null $uploadDefs, string|null $targetField): string
     {
         $isFileMaker = ($dbclass === 'FileMaker_FX' || $dbclass === 'FileMaker_DataAPI');
         foreach ($uploadDefs ?? [] as $item) {

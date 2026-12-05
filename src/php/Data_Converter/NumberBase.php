@@ -58,7 +58,7 @@ class NumberBase implements DataConverter
     /** @param string $str
      * @return string|null
      */
-    public function converterFromUserToDB(string $str): ?string
+    public function converterFromUserToDB(string $str): string|null
     {
         $str = mb_convert_kana($str, "a");
         $comp = explode(strlen($this->decimalMark) > 0 ? $this->decimalMark : '.', $str);
@@ -74,7 +74,7 @@ class NumberBase implements DataConverter
      * @param string|null $str
      * @return string
      */
-    function converterFromDBtoUser(?string $str): string
+    function converterFromDBtoUser(string|null $str): string
     {
         if (is_null($str)) {
             return '';

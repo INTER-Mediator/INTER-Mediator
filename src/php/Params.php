@@ -28,7 +28,7 @@ class Params
      * Stores all global variables loaded from params.php.
      * @var array<array-key, mixed>|null
      */
-    private static ?array $vars = null;
+    private static array|null $vars = null;
 
     /** Reads and loads the params.php file and stores its variables.
      * This is called automatically when accessing parameters.
@@ -54,7 +54,7 @@ class Params
     /** Returns the path of the params.php file, or null if it isn't found.
      * @return string|null
      */
-    private static function findParamsPHPFile(): ?string
+    private static function findParamsPHPFile(): string|null
     {
         $imRootDir = IMUtil::pathToINTERMediator() . DIRECTORY_SEPARATOR;
         $candidates = [];
@@ -135,7 +135,7 @@ class Params
      * Note: The returned array contains secret values like database passwords. Don't send it to clients.
      * @return array<array-key, mixed>|null Array of all variables, or null if not loaded.
      */
-    public static function getVars(): ?array
+    public static function getVars(): array|null
     {
         self::readParamsPHPFile();
         return self::$vars;

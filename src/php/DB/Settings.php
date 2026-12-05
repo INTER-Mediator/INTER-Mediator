@@ -26,48 +26,48 @@ class Settings
 {
     /** @var string|null
      */
-    private ?string $dbSpecServer = null;
+    private string|null $dbSpecServer = null;
     /** @var string|null
      */
-    private ?string $dbSpecPort = null;
+    private string|null $dbSpecPort = null;
     /** @var string|null
      */
-    private ?string $dbSpecUser = null;
+    private string|null $dbSpecUser = null;
     /** @var string|null
      */
-    private ?string $dbSpecPassword = null;
+    private string|null $dbSpecPassword = null;
     /** @var string|null
      */
-    private ?string $dbSpecDatabase = null;
+    private string|null $dbSpecDatabase = null;
     /** @var string|null
      */
-    private ?string $dbSpecDataType = null;
+    private string|null $dbSpecDataType = null;
     /** @var string|null
      */
-    private ?string $dbSpecProtocol = null;
+    private string|null $dbSpecProtocol = null;
     /** @var string|null
      */
-    private ?string $dbSpecDSN = null;
+    private string|null $dbSpecDSN = null;
     /** @var string|null
      */
-    private ?string $dbSpecDSNForIssuedHash = null;
+    private string|null $dbSpecDSNForIssuedHash = null;
     /**
      * @var array<array-key, mixed>|null
      */
-    private ?array $dbSpecOption = null;
+    private array|null $dbSpecOption = null;
 
     /**
      * @var array<array-key, mixed>|null
      */
-    private ?array $dataSource = null;
+    private array|null $dataSource = null;
     /**
      * @var array<array-key, mixed>|null
      */
-    private ?array $options = null;
+    private array|null $options = null;
     /**
      * @var array<array-key, mixed>|null
      */
-    private ?array $dbSpec = null;
+    private array|null $dbSpec = null;
     /** @var string
      */
     private string $dataSourceName = '';
@@ -79,7 +79,7 @@ class Settings
     private int $start = 0;
     /** @var string|null
      */
-    private ?string $separator = null;
+    private string|null $separator = null;
 
     /**
      * @var array<array-key, mixed>
@@ -107,17 +107,17 @@ class Settings
 
     /** @var string|null
      */
-    private ?string $currentUser = null;
+    private string|null $currentUser = null;
     /**
      * @var array<array-key, mixed>|null
      */
-    private ?array $authentication = null;
+    private array|null $authentication = null;
     /** @var string|null
      */
-    private ?string $accessUser = null;
+    private string|null $accessUser = null;
     /** @var string|null
      */
-    private ?string $accessPassword = null;
+    private string|null $accessPassword = null;
     /** @var bool
      */
     private bool $primaryKeyOnly = false;
@@ -137,11 +137,11 @@ class Settings
     /**
      * @var array<array-key, mixed>|null
      */
-    private ?array $smtpConfiguration = null;
+    private array|null $smtpConfiguration = null;
     /**
      * @var array<array-key, mixed>|null
      */
-    private ?array $associated = null;
+    private array|null $associated = null;
     /** @var NotifyServer|null
      */
     public ?NotifyServer $notifyServer = null;
@@ -156,31 +156,31 @@ class Settings
     private int $params_samlExpiringSeconds = 3600;
     /** @var string|null
      */
-    private ?string $params_mediaRoot = null;
+    private string|null $params_mediaRoot = null;
     /** @var bool
      */
     private bool $isSAML = false;
     /** @var string|null
      */
-    private ?string $samlAuthSource = '';
+    private string|null $samlAuthSource = '';
     /**
      * @var array<array-key, mixed>|null
      */
-    private ?array $samlAttrRules = null;
+    private array|null $samlAttrRules = null;
     /**
      * @var array<array-key, mixed>|null
      */
-    private ?array $samlAdditionalRules = null;
+    private array|null $samlAdditionalRules = null;
 
     /** @var string|null
      */
-    private ?string $aggregation_select = null;
+    private string|null $aggregation_select = null;
     /** @var string|null
      */
-    private ?string $aggregation_from = null;
+    private string|null $aggregation_from = null;
     /** @var string|null
      */
-    private ?string $aggregation_group_by = null;
+    private string|null $aggregation_group_by = null;
 
     /**
      * @var array<array-key, mixed>
@@ -189,7 +189,7 @@ class Settings
     /**
      * @var array<array-key, mixed>|null
      */
-    private ?array $attachedFields = null;
+    private array|null $attachedFields = null;
     /** @var bool
      */
     private bool $certVerifying = true;
@@ -302,7 +302,7 @@ class Settings
      * @param array<array-key, mixed>|null $value SAML additional rules array.
      * @return void
      */
-    public function setSAMLAdditionalRules(?array $value): void
+    public function setSAMLAdditionalRules(array|null $value): void
     {
         $this->samlAdditionalRules = $value;
     }
@@ -311,7 +311,7 @@ class Settings
      * Get the SAML additional rules.
      * @return array<array-key, mixed>|null SAML additional rules array.
      */
-    public function getSAMLAdditionalRules(): ?array
+    public function getSAMLAdditionalRules(): array|null
     {
         return $this->samlAdditionalRules;
     }
@@ -321,7 +321,7 @@ class Settings
      * @param array<array-key, mixed>|null $value SAML attribute rules array.
      * @return void
      */
-    public function setSAMLAttrRules(?array $value): void
+    public function setSAMLAttrRules(array|null $value): void
     {
         $this->samlAttrRules = $value;
     }
@@ -330,7 +330,7 @@ class Settings
      * Get the SAML attribute rules.
      * @return array<array-key, mixed>|null SAML attribute rules array.
      */
-    public function getSAMLAttrRules(): ?array
+    public function getSAMLAttrRules(): array|null
     {
         return $this->samlAttrRules;
     }
@@ -339,7 +339,7 @@ class Settings
      * @param string|null $value SAML authentication source.
      * @return void
      */
-    public function setSAMLAuthSource(?string $value): void
+    public function setSAMLAuthSource(string|null $value): void
     {
         $this->samlAuthSource = $value;
     }
@@ -347,7 +347,7 @@ class Settings
     /** Get the SAML authentication source.
      * @return string|null SAML authentication source.
      */
-    public function getSAMLAuthSource(): ?string
+    public function getSAMLAuthSource(): string|null
     {
         return $this->samlAuthSource;
     }
@@ -407,7 +407,7 @@ class Settings
      * @param string $contextName The context name.
      * @return array<array-key, mixed>|null Array of attached files or null if not set.
      */
-    public function getAttachedFiles(?string $contextName): ?array
+    public function getAttachedFiles(string|null $contextName): array|null
     {
         if ($contextName && $this->attachedFiles && isset($this->attachedFiles[$contextName])) {
             return $this->attachedFiles[$contextName];
@@ -419,7 +419,7 @@ class Settings
      * Get attached fields.
      * @return array<array-key, mixed>|null Array of attached fields or null if not set.
      */
-    public function getAttachedFields(): ?array
+    public function getAttachedFields(): array|null
     {
         return $this->attachedFields;
     }
@@ -433,7 +433,7 @@ class Settings
     /** Get the aggregation SELECT clause.
      * @return string|null Aggregation SELECT clause.
      */
-    public function getAggregationSelect(): ?string
+    public function getAggregationSelect(): string|null
     {
         return $this->aggregation_select;
     }
@@ -442,7 +442,7 @@ class Settings
      * @param string|null $value Aggregation SELECT clause.
      * @return void
      */
-    public function setAggregationSelect(?string $value): void
+    public function setAggregationSelect(string|null $value): void
     {
         $this->aggregation_select = $value;
     }
@@ -450,7 +450,7 @@ class Settings
     /** Get the aggregation FROM clause.
      * @return string|null Aggregation FROM clause.
      */
-    public function getAggregationFrom(): ?string
+    public function getAggregationFrom(): string|null
     {
         return $this->aggregation_from;
     }
@@ -459,7 +459,7 @@ class Settings
      * @param string|null $value Aggregation FROM clause.
      * @return void
      */
-    public function setAggregationFrom(?string $value): void
+    public function setAggregationFrom(string|null $value): void
     {
         $this->aggregation_from = $value;
     }
@@ -467,7 +467,7 @@ class Settings
     /** Get the aggregation GROUP BY clause.
      * @return string|null Aggregation GROUP BY clause.
      */
-    public function getAggregationGroupBy(): ?string
+    public function getAggregationGroupBy(): string|null
     {
         return $this->aggregation_group_by;
     }
@@ -476,7 +476,7 @@ class Settings
      * @param string|null $value Aggregation GROUP BY clause.
      * @return void
      */
-    public function setAggregationGroupBy(?string $value): void
+    public function setAggregationGroupBy(string|null $value): void
     {
         $this->aggregation_group_by = $value;
     }
@@ -487,7 +487,7 @@ class Settings
      * @param string|null $value Associated value.
      * @return void
      */
-    public function addAssociated(?string $name, ?string $field, ?string $value): void
+    public function addAssociated(string|null $name, string|null $field, string|null $value): void
     {
         if (!$this->associated) {
             $this->associated = array();
@@ -499,7 +499,7 @@ class Settings
      * Get the associated array.
      * @return array<array-key, mixed>|null Associated array.
      */
-    public function getAssociated(): ?array
+    public function getAssociated(): array|null
     {
         return $this->associated;
     }
@@ -509,7 +509,7 @@ class Settings
      * @param array<array-key, mixed>|null $config SMTP configuration array.
      * @return void
      */
-    public function setSmtpConfiguration(?array $config): void
+    public function setSmtpConfiguration(array|null $config): void
     {
         if (is_null($config)) {
             $this->smtpConfiguration = null;
@@ -537,7 +537,7 @@ class Settings
      * Get SMTP configuration.
      * @return array<array-key, mixed>|null SMTP configuration array.
      */
-    public function getSmtpConfiguration(): ?array
+    public function getSmtpConfiguration(): array|null
     {
         return $this->smtpConfiguration;
     }
@@ -581,7 +581,7 @@ class Settings
      * @param array<array-key, mixed>|null $fieldsRequired Fields required array.
      * @return void
      */
-    public function setFieldsRequired(?array $fieldsRequired): void
+    public function setFieldsRequired(array|null $fieldsRequired): void
     {
         $this->fieldsRequired = $fieldsRequired;
     }
@@ -590,7 +590,7 @@ class Settings
      * Get the fields required.
      * @return array<array-key, mixed>|null Fields required array.
      */
-    public function getFieldsRequired(): ?array
+    public function getFieldsRequired(): array|null
     {
         return $this->fieldsRequired;
     }
@@ -599,7 +599,7 @@ class Settings
      * Get the value.
      * @return array<array-key, mixed>|null Value array.
      */
-    public function getValue(): ?array
+    public function getValue(): array|null
     {
         return $this->fieldsValues;
     }
@@ -608,7 +608,7 @@ class Settings
      * Get the values with fields.
      * @return array<array-key, mixed>|null Values with fields array.
      */
-    public function getValuesWithFields(): ?array
+    public function getValuesWithFields(): array|null
     {
         $result = array();
         $requiredFields = $this->getFieldsRequired() ?? [];
@@ -624,7 +624,7 @@ class Settings
      * @param string|null $value Field value.
      * @return void
      */
-    public function addValueWithField(?string $field, null|string|int|float|bool $value): void
+    public function addValueWithField(string|null $field, null|string|int|float|bool $value): void
     {
         $this->fieldsValues[] = $value;
         $this->fieldsRequired[] = $field;
@@ -635,7 +635,7 @@ class Settings
      * @param array<array-key, mixed>|null $foreignFieldAndValue Foreign field and value array.
      * @return void
      */
-    public function setForeignFieldAndValue(?array $foreignFieldAndValue): void
+    public function setForeignFieldAndValue(array|null $foreignFieldAndValue): void
     {
         $this->foreignFieldAndValue = $foreignFieldAndValue;
     }
@@ -644,7 +644,7 @@ class Settings
      * Get the foreign field and value.
      * @return array<array-key, mixed>|null Foreign field and value array.
      */
-    public function getForeignFieldAndValue(): ?array
+    public function getForeignFieldAndValue(): array|null
     {
         return $this->foreignFieldAndValue;
     }
@@ -755,7 +755,7 @@ class Settings
      * @param string|null $str Database specification server.
      * @return void
      */
-    public function setDbSpecServer(?string $str): void
+    public function setDbSpecServer(string|null $str): void
     {
         $this->dbSpecServer = $str;
     }
@@ -763,7 +763,7 @@ class Settings
     /** Get the database specification server.
      * @return string|null Database specification server.
      */
-    public function getDbSpecServer(): ?string
+    public function getDbSpecServer(): string|null
     {
         return $this->dbSpecServer;
     }
@@ -772,7 +772,7 @@ class Settings
      * @param string|null $str Database specification port.
      * @return void
      */
-    public function setDbSpecPort(?string $str): void
+    public function setDbSpecPort(string|null $str): void
     {
         $this->dbSpecPort = $str;
     }
@@ -780,7 +780,7 @@ class Settings
     /** Get the database specification port.
      * @return string|null Database specification port.
      */
-    public function getDbSpecPort(): ?string
+    public function getDbSpecPort(): string|null
     {
         return $this->dbSpecPort;
     }
@@ -789,7 +789,7 @@ class Settings
      * @param string|null $str Database specification user.
      * @return void
      */
-    public function setDbSpecUser(?string $str): void
+    public function setDbSpecUser(string|null $str): void
     {
         $this->dbSpecUser = $str;
     }
@@ -797,7 +797,7 @@ class Settings
     /** Get the database specification user.
      * @return string|null Database specification user.
      */
-    public function getDbSpecUser(): ?string
+    public function getDbSpecUser(): string|null
     {
         return $this->dbSpecUser;
     }
@@ -806,7 +806,7 @@ class Settings
      * @param string|null $str Database specification password.
      * @return void
      */
-    public function setDbSpecPassword(?string $str): void
+    public function setDbSpecPassword(string|null $str): void
     {
         $this->dbSpecPassword = $str;
     }
@@ -814,7 +814,7 @@ class Settings
     /** Get the database specification password.
      * @return string|null Database specification password.
      */
-    public function getDbSpecPassword(): ?string
+    public function getDbSpecPassword(): string|null
     {
         return $this->dbSpecPassword;
     }
@@ -823,7 +823,7 @@ class Settings
      * @param string|null $str Database specification data type.
      * @return void
      */
-    public function setDbSpecDataType(?string $str): void
+    public function setDbSpecDataType(string|null $str): void
     {
         $this->dbSpecDataType = $str;
     }
@@ -831,7 +831,7 @@ class Settings
     /** Get the database specification data type.
      * @return string|null Database specification data type.
      */
-    public function getDbSpecDataType(): ?string
+    public function getDbSpecDataType(): string|null
     {
         return is_null($this->dbSpecDataType) ? "FMPro12" : $this->dbSpecDataType;
     }
@@ -840,7 +840,7 @@ class Settings
      * @param string|null $str Database specification database.
      * @return void
      */
-    public function setDbSpecDatabase(?string $str): void
+    public function setDbSpecDatabase(string|null $str): void
     {
         $this->dbSpecDatabase = $str;
     }
@@ -848,7 +848,7 @@ class Settings
     /** Get the database specification database.
      * @return string|null Database specification database.
      */
-    public function getDbSpecDatabase(): ?string
+    public function getDbSpecDatabase(): string|null
     {
         return $this->dbSpecDatabase;
     }
@@ -857,7 +857,7 @@ class Settings
      * @param string|null $str Database specification protocol.
      * @return void
      */
-    public function setDbSpecProtocol(?string $str): void
+    public function setDbSpecProtocol(string|null $str): void
     {
         $this->dbSpecProtocol = $str;
     }
@@ -865,7 +865,7 @@ class Settings
     /** Get the database specification protocol.
      * @return string|null Database specification protocol.
      */
-    public function getDbSpecProtocol(): ?string
+    public function getDbSpecProtocol(): string|null
     {
         return $this->dbSpecProtocol;
     }
@@ -874,7 +874,7 @@ class Settings
      * @param string|null $str Database specification DSN.
      * @return void
      */
-    public function setDbSpecDSN(?string $str): void
+    public function setDbSpecDSN(string|null $str): void
     {
         $this->dbSpecDSN = $str;
     }
@@ -882,7 +882,7 @@ class Settings
     /** Get the database specification DSN.
      * @return string|null Database specification DSN.
      */
-    public function getDbSpecDSN(): ?string
+    public function getDbSpecDSN(): string|null
     {
         return $this->dbSpecDSN;
     }
@@ -891,7 +891,7 @@ class Settings
      * @param string|null $str Database specification DSN for issuedhash table.
      * @return void
      */
-    public function setDbSpecDSNForIssuedHash(?string $str): void
+    public function setDbSpecDSNForIssuedHash(string|null $str): void
     {
         $this->dbSpecDSNForIssuedHash = $str;
     }
@@ -899,7 +899,7 @@ class Settings
     /** Get the database specification DSN for issuedhash table.
      * @return string|null Database specification DSN.
      */
-    public function getDbSpecDSNForIssuedHash(): ?string
+    public function getDbSpecDSNForIssuedHash(): string|null
     {
         return $this->dbSpecDSNForIssuedHash;
     }
@@ -909,7 +909,7 @@ class Settings
      * @param array<array-key, mixed>|null $options Database specification option array.
      * @return void
      */
-    public function setDbSpecOption(?array $options): void
+    public function setDbSpecOption(array|null $options): void
     {
         $this->dbSpecOption = $options;
     }
@@ -918,7 +918,7 @@ class Settings
      * Get the database specification option.
      * @return array<array-key, mixed>|null Database specification option array.
      */
-    public function getDbSpecOption(): ?array
+    public function getDbSpecOption(): array|null
     {
         return $this->dbSpecOption;
     }
@@ -926,7 +926,7 @@ class Settings
     /** Get the access user.
      * @return string|null Access user.
      */
-    public function getAccessUser(): ?string
+    public function getAccessUser(): string|null
     {
         return $this->accessUser ?? $this->dbSpecUser;
     }
@@ -934,7 +934,7 @@ class Settings
     /** Get the access password.
      * @return string|null Access password.
      */
-    public function getAccessPassword(): ?string
+    public function getAccessPassword(): string|null
     {
         return $this->accessPassword ?? $this->dbSpecPassword;
     }
@@ -944,7 +944,7 @@ class Settings
      * @param string|null $pass Password for access.
      * @return void
      */
-    public function setUserAndPasswordForAccess(?string $user, ?string $pass): void
+    public function setUserAndPasswordForAccess(string|null $user, string|null $pass): void
     {
         $this->accessUser = $user;
         $this->accessPassword = $pass;
@@ -957,7 +957,7 @@ class Settings
      * @param array<array-key, mixed>|null $authentication Authentication array.
      * @return void
      */
-    public function setAuthentication(?array $authentication): void
+    public function setAuthentication(array|null $authentication): void
     {
         if (isset($authentication['authexpired']) && $authentication['authexpired'] == 0) {
             $authentication['authexpired'] = $this->getAuthenticationItem('authexpired');
@@ -969,16 +969,16 @@ class Settings
      * Get the authentication.
      * @return array<array-key, mixed>|null Authentication array.
      */
-    public function getAuthentication(): ?array
+    public function getAuthentication(): array|null
     {
         return $this->authentication;
     }
 
     /** Get an authentication item.
      * @param string|null $key Authentication item key.
-     * @return float|int|mixed|string|null Authentication item value.
+     * @return mixed Authentication item value.
      */
-    public function getAuthenticationItem(?string $key): mixed
+    public function getAuthenticationItem(string|null $key): mixed
     {
         if (isset($this->authentication[$key])) {
             return $this->authentication[$key];
@@ -997,7 +997,7 @@ class Settings
     /** Get the user table.
      * @return string|null User table.
      */
-    public function getUserTable(): ?string
+    public function getUserTable(): string|null
     {
         return $this->getAuthenticationItem('user-table');
     }
@@ -1005,7 +1005,7 @@ class Settings
     /** Get the group table.
      * @return string|null Group table.
      */
-    public function getGroupTable(): ?string
+    public function getGroupTable(): string|null
     {
         return $this->getAuthenticationItem('group-table');
     }
@@ -1013,7 +1013,7 @@ class Settings
     /** Get the corresponding table.
      * @return string|null Corresponding table.
      */
-    public function getCorrTable(): ?string
+    public function getCorrTable(): string|null
     {
         return $this->getAuthenticationItem('corresponding-table');
     }
@@ -1021,7 +1021,7 @@ class Settings
     /** Get the hash table.
      * @return string|null Hash table.
      */
-    public function getHashTable(): ?string
+    public function getHashTable(): string|null
     {
         return $this->getAuthenticationItem('challenge-table');
     }
@@ -1055,7 +1055,7 @@ class Settings
      * @param string|null $str Current user.
      * @return void
      */
-    public function setCurrentUser(?string $str): void
+    public function setCurrentUser(string|null $str): void
     {
         $this->currentUser = $str;
     }
@@ -1063,7 +1063,7 @@ class Settings
     /** Get the current user.
      * @return string|null Current user.
      */
-    public function getCurrentUser(): ?string
+    public function getCurrentUser(): string|null
     {
         return $this->currentUser;
     }
@@ -1073,7 +1073,7 @@ class Settings
      * @param array<array-key, mixed>|null $src Data source array.
      * @return void
      */
-    public function setDataSource(?array $src): void
+    public function setDataSource(array|null $src): void
     {
         $this->dataSource = $src;
     }
@@ -1082,7 +1082,7 @@ class Settings
      * Get the data source.
      * @return array<array-key, mixed>|null Data source array.
      */
-    public function getDataSource(): ?array
+    public function getDataSource(): array|null
     {
         return $this->dataSource;
     }
@@ -1092,7 +1092,7 @@ class Settings
      * @param string|null $dataSourceName Data source name.
      * @return array<array-key, mixed>|null Data source definition array.
      */
-    public function getDataSourceDefinition(?string $dataSourceName): ?array
+    public function getDataSourceDefinition(string|null $dataSourceName): array|null
     {
         foreach ($this->dataSource as $value) {
             if ($value['name'] == $dataSourceName) {
@@ -1107,7 +1107,7 @@ class Settings
      * @param array<array-key, mixed>|null $src Options array.
      * @return void
      */
-    public function setOptions(?array $src): void
+    public function setOptions(array|null $src): void
     {
         $this->options = $src;
     }
@@ -1116,7 +1116,7 @@ class Settings
      * Get the options.
      * @return array<array-key, mixed>|null Options array.
      */
-    public function getOptions(): ?array
+    public function getOptions(): array|null
     {
         return $this->options;
     }
@@ -1126,7 +1126,7 @@ class Settings
      * @param array<array-key, mixed>|null $src Database specification array.
      * @return void
      */
-    public function setDbSpec(?array $src): void
+    public function setDbSpec(array|null $src): void
     {
         $this->dbSpec = $src;
     }
@@ -1135,7 +1135,7 @@ class Settings
      * Get the database specification.
      * @return array<array-key, mixed>|null Database specification array.
      */
-    public function getDbSpec(): ?array
+    public function getDbSpec(): array|null
     {
         return $this->dbSpec;
     }
@@ -1144,7 +1144,7 @@ class Settings
      * @param string|null $sep Separator.
      * @return void
      */
-    public function setSeparator(?string $sep): void
+    public function setSeparator(string|null $sep): void
     {
         $this->separator = $sep;
     }
@@ -1152,7 +1152,7 @@ class Settings
     /** Get the separator.
      * @return string|null Separator.
      */
-    public function getSeparator(): ?string
+    public function getSeparator(): string|null
     {
         return $this->separator;
     }
@@ -1161,7 +1161,7 @@ class Settings
      * @param string|null $field Target field.
      * @return void
      */
-    public function addTargetField(?string $field): void
+    public function addTargetField(string|null $field): void
     {
         $this->fieldsRequired[] = $field;
     }
@@ -1170,7 +1170,7 @@ class Settings
      * @param int $ix Index.
      * @return string|null Field of index.
      */
-    public function getFieldOfIndex(int $ix): ?string
+    public function getFieldOfIndex(int $ix): string|null
     {
         return $this->fieldsRequired[$ix];
     }
@@ -1189,7 +1189,7 @@ class Settings
      * @param array<array-key, mixed>|null $values Value array.
      * @return void
      */
-    public function setValue(?array $values): void
+    public function setValue(array|null $values): void
     {
         $this->fieldsValues = $values;
     }
@@ -1198,7 +1198,7 @@ class Settings
      * @param string|null $targetField Target field.
      * @return string|null Value of field.
      */
-    public function getValueOfField(?string $targetField): ?string
+    public function getValueOfField(string|null $targetField): string|null
     {
         $counter = 0;
         foreach ($this->fieldsRequired as $field) {
@@ -1214,7 +1214,7 @@ class Settings
      * @param string|null $st Start.
      * @return void
      */
-    public function setStart(?string $st): void
+    public function setStart(string|null $st): void
     {
         $this->start = intval(preg_replace('/[^0-9]/', '', (string) $st));
     }
@@ -1239,7 +1239,7 @@ class Settings
      * @param string|null $sk Record count.
      * @return void
      */
-    public function setRecordCount(?string $sk): void
+    public function setRecordCount(string|null $sk): void
     {
         $this->recordCount = intval(preg_replace('/[^0-9]/', '', (string) $sk));
     }
@@ -1248,7 +1248,7 @@ class Settings
      * Get the extra criteria.
      * @return array<array-key, mixed>|null Extra criteria array.
      */
-    public function getExtraCriteria(): ?array
+    public function getExtraCriteria(): array|null
     {
         return $this->extraCriteria;
     }
@@ -1268,7 +1268,7 @@ class Settings
      * @param string|null $value Value.
      * @return void
      */
-    public function addExtraCriteria(?string $field, ?string $operator = '=', null|string|int|float|bool $value = null): void
+    public function addExtraCriteria(string|null $field, string|null $operator = '=', null|string|int|float|bool $value = null): void
     {
         $this->extraCriteria[] = array('field' => $field, 'operator' => $operator, 'value' => $value);
     }
@@ -1277,7 +1277,7 @@ class Settings
      * @param string|null $targetField Target field.
      * @return string|null Criteria value.
      */
-    public function getCriteriaValue(?string $targetField): ?string
+    public function getCriteriaValue(string|null $targetField): string|null
     {
         foreach ($this->getExtraCriteria() as $ar) {
             if ($targetField == $ar["field"]) {
@@ -1291,7 +1291,7 @@ class Settings
      * @param string|null $targetField Target field.
      * @return string|null Criteria operator.
      */
-    public function getCriteriaOperator(?string $targetField): ?string
+    public function getCriteriaOperator(string|null $targetField): string|null
     {
         foreach ($this->getExtraCriteria() as $ar) {
             if ($targetField == $ar["field"]) {
@@ -1306,7 +1306,7 @@ class Settings
      * @param string|null $direction Direction.
      * @return void
      */
-    public function addExtraSortKey(?string $field, ?string $direction): void
+    public function addExtraSortKey(string|null $field, string|null $direction): void
     {
         $this->extraSortKey[] = array('field' => $field, 'direction' => $direction);
     }
@@ -1315,7 +1315,7 @@ class Settings
      * Get the extra sort key.
      * @return array<array{field: string, direction?: string}>|null Extra sort key array.
      */
-    public function getExtraSortKey(): ?array
+    public function getExtraSortKey(): array|null
     {
         return $this->extraSortKey;
     }
@@ -1325,7 +1325,7 @@ class Settings
      * @param string|null $value Value.
      * @return void
      */
-    public function addForeignValue(?string $field, ?string $value): void
+    public function addForeignValue(string|null $field, string|null $value): void
     {
         $this->foreignFieldAndValue[] = array('field' => $field, 'value' => $value);
     }
@@ -1334,7 +1334,7 @@ class Settings
      * @param string|null $targetField Target field.
      * @return string|null Foreign keys value.
      */
-    public function getForeignKeysValue(?string $targetField): ?string
+    public function getForeignKeysValue(string|null $targetField): string|null
     {
         foreach ($this->foreignFieldAndValue as $ar) {
             if ($targetField == $ar["field"]) {
@@ -1348,7 +1348,7 @@ class Settings
      * @param string|null $value Media root.
      * @return void
      */
-    public function setMediaRoot(?string $value): void
+    public function setMediaRoot(string|null $value): void
     {
         $this->params_mediaRoot = $value;
     }
@@ -1356,7 +1356,7 @@ class Settings
     /** Get the media root.
      * @return string|null Media root.
      */
-    public function getMediaRoot(): ?string
+    public function getMediaRoot(): string|null
     {
         return $this->params_mediaRoot;
     }
@@ -1368,7 +1368,7 @@ class Settings
      * @param string|null $value Value.
      * @return void
      */
-    public function setGlobalInContext(?string $contextName, ?string $operation, ?string $field, ?string $value): void
+    public function setGlobalInContext(string|null $contextName, string|null $operation, string|null $field, string|null $value): void
     {
         foreach ($this->dataSource as $index => $record) {
             if ($record['name'] == $contextName) {
@@ -1389,7 +1389,7 @@ class Settings
      * Get the data source target array.
      * @return array<array-key, mixed>|null Data source target array.
      */
-    public function getDataSourceTargetArray(): ?array
+    public function getDataSourceTargetArray(): array|null
     {
         if ($this->dataSource == null) {
             return null;
@@ -1405,7 +1405,7 @@ class Settings
     /** Get the entity for retrieve.
      * @return string|null Entity for retrieve.
      */
-    public function getEntityForRetrieve(): ?string
+    public function getEntityForRetrieve(): string|null
     {
         $dsrc = $this->getDataSourceTargetArray();
         if (is_null($dsrc)) {
@@ -1420,7 +1420,7 @@ class Settings
     /** Get the entity for count.
      * @return string|null Entity for count.
      */
-    public function getEntityForCount(): ?string
+    public function getEntityForCount(): string|null
     {
         $dsrc = $this->getDataSourceTargetArray();
         if (is_null($dsrc)) {
@@ -1438,7 +1438,7 @@ class Settings
     /** Get the entity for update.
      * @return string|null Entity for update.
      */
-    public function getEntityForUpdate(): ?string
+    public function getEntityForUpdate(): string|null
     {
         $dsrc = $this->getDataSourceTargetArray();
         if (is_null($dsrc)) {
@@ -1453,7 +1453,7 @@ class Settings
     /** Get the entity as source.
      * @return string|null Entity as source.
      */
-    public function getEntityAsSource(): ?string
+    public function getEntityAsSource(): string|null
     {
         $dsrc = $this->getDataSourceTargetArray();
         if (is_null($dsrc)) {

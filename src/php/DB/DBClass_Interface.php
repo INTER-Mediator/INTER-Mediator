@@ -31,12 +31,12 @@ interface DBClass_Interface
      * @param string|null $dsn Optional DSN string.
      * @return void
      */
-    public function setupHandlers(?string $dsn = null): void;
+    public function setupHandlers(string|null $dsn = null): void;
 
     /** Read records from the database.
      * @return array<array<string, number|string|bool|null>>|null The result set as an array, or null if none.
      */
-    public function readFromDB(): ?array;
+    public function readFromDB(): array|null;
 
     /** Count the number of query results.
      * @return int The count of results.
@@ -58,7 +58,7 @@ interface DBClass_Interface
      * @param bool $isReplace Whether to replace an existing record.
      * @return string|null The new record's ID, or null on failure.
      */
-    public function createInDB(bool $isReplace = false): ?string;
+    public function createInDB(bool $isReplace = false): string|null;
 
     /** Delete a record from the database.
      * @return bool True on success, false otherwise.
@@ -68,7 +68,7 @@ interface DBClass_Interface
     /** Copy a record in the database.
      * @return string|null The new record's ID, or null on failure.
      */
-    public function copyInDB(): ?string;
+    public function copyInDB(): string|null;
 
     /** Normalize a condition array (FileMaker only).
      * @param array<string, number|string|bool|null> $condition The condition array.
@@ -87,7 +87,7 @@ interface DBClass_Interface
      * @param string $dataSourceName The data source name.
      * @return array<string, string>|null Field info array or null.
      */
-    public function getFieldInfo(string $dataSourceName): ?array;
+    public function getFieldInfo(string $dataSourceName): array|null;
 
     /** Set whether updated records are required.
      * @param bool $value True if required.
@@ -98,7 +98,7 @@ interface DBClass_Interface
     /** Get the updated record.
      * @return array<array<string, number|string|bool|null>>|null The updated record or null.
      */
-    public function getUpdatedRecord(): ?array;
+    public function getUpdatedRecord(): array|null;
 
     /** Get the updated record (compatibility method).
      * @return array<array<string, number|string|bool|null>>|null
@@ -135,14 +135,14 @@ interface DBClass_Interface
      * @param array<string, number|string|bool|null>|null $conditions Optional conditions.
      * @return array<array<array-key, number|string|bool|null>>|null Result set or null.
      */
-    public function queryForTest(string $table, ?array $conditions = null): ?array;
+    public function queryForTest(string $table, array|null $conditions = null): array|null;
 
     /** Delete records for testing.
      * @param string $table The table name.
      * @param array<array<string, number|string|bool|null>>|null $conditions Optional conditions.
      * @return bool True on success, false otherwise.
      */
-    public function deleteForTest(string $table, ?array $conditions = null): bool;
+    public function deleteForTest(string $table, array|null $conditions = null): bool;
 
     /** Check if the database supports transactions.
      * @return bool True if supported.

@@ -14,7 +14,7 @@ use Symfony\Component\Yaml\Yaml;
  * @param null|array<array-key, mixed> $dbSpecification The database connection specifications.
  * @param null|bool $debug If true, enables debug mode.
  */
-function IM_Dummy_Entry_RESTAPI(?array $dataSource, ?array $options, ?array $dbSpecification, ?bool $debug = false): void
+function IM_Dummy_Entry_RESTAPI(array|null $dataSource, array|null $options, array|null $dbSpecification, ?bool $debug = false): void
 {
     global $globalDataSource, $globalOptions, $globalDBSpecs, $globalDebug;
     $globalDataSource = $dataSource;

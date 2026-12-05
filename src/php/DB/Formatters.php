@@ -54,7 +54,7 @@ class Formatters
      * @param string|null $data Data from the database.
      * @return string|null Converted data for user display.
      */
-    public function formatterFromDB(string $field, ?string $data): ?string
+    public function formatterFromDB(string $field, string|null $data): string|null
     {
         if (isset($this->formatter[$field])) {
             return $this->formatter[$field]->converterFromDBtoUser($data);
@@ -67,7 +67,7 @@ class Formatters
      * @param string|null $data Data from the user.
      * @return string|null Converted data for DB storage.
      */
-    public function formatterToDB(string $field, ?string $data): ?string
+    public function formatterToDB(string $field, string|null $data): string|null
     {
         if (isset($this->formatter[$field])) {
             return $this->formatter[$field]->converterFromUserToDB($data);
