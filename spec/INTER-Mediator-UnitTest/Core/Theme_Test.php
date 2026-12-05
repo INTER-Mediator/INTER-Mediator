@@ -65,7 +65,7 @@ class Theme_Test extends TestCase
      * @param string|null $deffile The deffile path to pass to Theme::processing().
      * @return string The captured output.
      */
-    private function request(array $get, ?string $deffile = null): string
+    private function request(array $get, string|null $deffile = null): string
     {
         $_GET = $get;
         $this->theme = new Theme();

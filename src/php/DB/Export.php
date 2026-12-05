@@ -53,7 +53,7 @@ class Export implements ProtocolProcessing
      * @throws Exception
      * @throws InvalidArgument
      */
-    public function processing(array $contextData, ?array $options): void
+    public function processing(array $contextData, array|null $options): void
     {
         $qH = '"'; // Double quote in header
         header('Content-Type: application/octet-stream');

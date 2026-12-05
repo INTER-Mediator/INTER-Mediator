@@ -25,7 +25,7 @@ class NullDB extends DBClass
     /** Read records from the database (no-op).
      * @return array<array<string, number|string|bool|null>>|null Always returns null.
      */
-    public function readFromDB(): ?array
+    public function readFromDB(): array|null
     {
         return null;
     }
@@ -59,7 +59,7 @@ class NullDB extends DBClass
      * @param bool $isReplace Whether to replace existing data.
      * @return string|null Always returns null.
      */
-    public function createInDB(bool $isReplace = false): ?string
+    public function createInDB(bool $isReplace = false): string|null
     {
         return null;
     }
@@ -76,7 +76,7 @@ class NullDB extends DBClass
      * @param string $dataSourceName The data source name.
      * @return array<string, string>|null Always returns null.
      */
-    public function getFieldInfo(string $dataSourceName): ?array
+    public function getFieldInfo(string $dataSourceName): array|null
     {
         return null;
     }
@@ -100,7 +100,7 @@ class NullDB extends DBClass
     /** Get the updated record (no-op).
      * @return array<array<string, number|string|bool|null>>|null Always returns null.
      */
-    public function getUpdatedRecord(): ?array
+    public function getUpdatedRecord(): array|null
     {
         return null;
     }
@@ -108,7 +108,7 @@ class NullDB extends DBClass
     /** Get the updated record (no-op).
      * @return array<array<string, number|string|bool|null>>|null Always returns null.
      */
-    public function updatedRecord(): ?array
+    public function updatedRecord(): array|null
     {
         return null;
     }
@@ -134,7 +134,7 @@ class NullDB extends DBClass
     /** Copy a record in the database (no-op).
      * @return string|null Always returns null.
      */
-    public function copyInDB(): ?string
+    public function copyInDB(): string|null
     {
         return null;
     }
@@ -143,7 +143,7 @@ class NullDB extends DBClass
      * @param string|null $dsn The data source name.
      * @return void
      */
-    public function setupHandlers(?string $dsn = null): void
+    public function setupHandlers(string|null $dsn = null): void
     {
     }
 
@@ -177,7 +177,7 @@ class NullDB extends DBClass
      * @param array<string, number|string|bool|null>|null $conditions The query conditions.
      * @return array<array<string, number|string|bool|null>>|null Always returns null.
      */
-    public function queryForTest(string $table, ?array $conditions = null):?array
+    public function queryForTest(string $table, array|null $conditions = null):array|null
     {
         return null;
     }
@@ -188,7 +188,7 @@ class NullDB extends DBClass
      * @param array<array-key, mixed>|null $conditions The delete conditions.
      * @return bool Always returns false.
      */
-    public function deleteForTest(string $table, ?array $conditions = null): bool
+    public function deleteForTest(string $table, array|null $conditions = null): bool
     {
         return false;
     }

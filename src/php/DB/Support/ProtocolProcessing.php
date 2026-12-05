@@ -12,6 +12,6 @@ interface ProtocolProcessing
      * @return void
      * @throws Exception
      */
-    public function processing(array $contextData, ?array $options): void;
+    public function processing(array $contextData, array|null $options): void;
 
 }

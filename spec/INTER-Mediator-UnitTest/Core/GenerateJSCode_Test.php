@@ -259,7 +259,7 @@ class GenerateJSCode_Test extends TestCase
      * @param array<string, mixed> $dbSpec The DB specification.
      * @return string The captured JS output.
      */
-    private function generateInitialCode(?array $dataSource = [], ?array $options = [],
+    private function generateInitialCode(array|null $dataSource = [], array|null $options = [],
                                          array  $dbSpec = ['db-class' => 'PDO']): string
     {
         $_SERVER['HTTP_HOST'] = 'localhost';

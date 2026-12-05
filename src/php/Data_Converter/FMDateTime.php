@@ -42,11 +42,11 @@ class FMDateTime implements DataConverter
         date_default_timezone_set($this->tz);
     }
 
-    /** @param ?string $str
+    /** @param string|null $str
      * @return string
      * @throws Exception
      */
-    public function converterFromDBtoUser(?string $str): string
+    public function converterFromDBtoUser(string|null $str): string
     {
         if (is_null($str)) {
             return '';
@@ -79,7 +79,7 @@ class FMDateTime implements DataConverter
     /** @param string $str
      * @return string|null
      */
-    public function converterFromUserToDB(string $str): ?string
+    public function converterFromUserToDB(string $str): string|null
     {
         $dtAr = date_parse($str);
         if (!$dtAr) {
@@ -103,7 +103,7 @@ class FMDateTime implements DataConverter
      * @return array<array-key, mixed>|null
      * @throws Exception
      */
-    public function dateArrayFromFMDate(string $d): ?array
+    public function dateArrayFromFMDate(string $d): array|null
     {
         if ($d == '') {
             return null;

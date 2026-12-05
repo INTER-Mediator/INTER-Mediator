@@ -45,7 +45,7 @@ class FileUploader
     /**
      * @var array<array-key, mixed>|null Database result after processing (e.g., for CSV uploads).
      */
-    public ?array $dbresult = null;
+    public array|null $dbresult = null;
 
     /** FileUploader constructor.
      * Initializes access log level from parameters.
@@ -88,7 +88,7 @@ class FileUploader
      * @return void
      * @throws Exception
      */
-    public function processingAsError(?array $dataSource, ?array $options, ?array $dbSpec, int $debug, ?string $contextName, bool $noOutput): void
+    public function processingAsError(array|null $dataSource, array|null $options, array|null $dbSpec, int $debug, string|null $contextName, bool $noOutput): void
     {
         $this->db = new Proxy();
         $this->db->initialize($dataSource, $options, $dbSpec, $debug, $contextName);
@@ -147,7 +147,7 @@ class FileUploader
      * @return void
      * @throws Exception
      */
-    public function processing(?array $dataSource, ?array $options, ?array $dbSpec, int $debug): void
+    public function processing(array|null $dataSource, array|null $options, array|null $dbSpec, int $debug): void
     {
         $contextName = $_POST["_im_contextname"] ?? null;
         $keyField = $_POST["_im_keyfield"] ?? null;
@@ -241,9 +241,9 @@ class FileUploader
      * @return void
      * @throws Exception
      */
-    public function processingWithParameters(?array  $dataSource, ?array $options, ?array $dbSpec, int $debug,
-                                             ?string $contextName, ?string $keyField, ?string $keyValue, ?array $field,
-                                             ?array  $files, bool $noOutput): void
+    public function processingWithParameters(array|null  $dataSource, array|null $options, array|null $dbSpec, int $debug,
+                                             string|null $contextName, string|null $keyField, string|null $keyValue, array|null $field,
+                                             array|null  $files, bool $noOutput): void
     {
         $this->db = new DB\Proxy();
         $this->db->initialize($dataSource, $options, $dbSpec, $debug, $contextName);
@@ -266,6 +266,25 @@ class FileUploader
                 $this->db->exportOutputDataAsJSON();
             }
             return;
+        }
+
+        // Checking the file name and extension of uploaded files before any media class processing.
+        // CSV importing files are never stored anywhere, so they are exempt from this checking.
+        if ($targetField !== "_im_csv_upload") {
+            $fileNames = $files['files']['name'] ?? [$files[0]['name'] ?? null];
+            $fileNames = is_array($fileNames) ? $fileNames : [$fileNames];
+            foreach ($fileNames as $fileName) {
+                $filePathInfo = pathinfo(IMUtil::removeNull(basename(strval($fileName))));
+                if (!self::isPermittedUploadFile($filePathInfo, $options)) {
+                    $this->db->logger->setErrorMessage("The file extension isn't permitted.");
+                    $this->db->processingRequest("nothing");
+                    if (!$noOutput) {
+                        $this->db->finishCommunication();
+                        $this->db->exportOutputDataAsJSON();
+                    }
+                    return;
+                }
+            }
         }
 
         // Getting the custom file name settings from context definition
@@ -311,12 +330,34 @@ class FileUploader
         }
     }
 
+    /**
+     * Checks whether the uploaded file is permitted according to its name and extension.
+     * The 'upload-allowed-extensions' option or the 'uploadAllowedExtensions' parameter limits
+     * the permitted extensions if it is set. Executable/scripting file extensions are always denied.
+     * @param array<array-key, mixed> $filePathInfo The result of pathinfo() for the uploaded file name.
+     * @param array<array-key, mixed>|null $options Additional options for processing.
+     * @return bool True if the file is permitted to upload, otherwise false.
+     */
+    public static function isPermittedUploadFile(array $filePathInfo, array|null $options): bool
+    {
+        $extension = strtolower($filePathInfo['extension'] ?? '');
+        $allowedExt = ($options ?? [])['upload-allowed-extensions']
+            ?? Params::getParameterValue('uploadAllowedExtensions', null);
+        $deniedExt = ['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'pht', 'phps', 'phar', 'inc',
+            'cgi', 'pl', 'py', 'rb', 'sh', 'asp', 'aspx', 'jsp', 'shtml', 'htaccess', 'htpasswd'];
+        $fileName = $filePathInfo['filename'] ?? '';
+        return !((is_array($allowedExt) && !in_array($extension, array_map('strtolower', $allowedExt), true))
+            || in_array($extension, $deniedExt, true)
+            || str_starts_with($fileName, '.') || $fileName === ''
+            || preg_match('/\.(php[0-9]?|phtml|phar|pht)(\.|$)/i', $fileName));
+    }
+
     /** Determines the media handler class name based on the database class and context definition.
      * @param string $dbclass The database class name.
      * @param string|null $targetField The target field name. The file-upload items for other fields are ignored.
      * @return string The media handler class name.
      */
-    private function getClassNameForMedia(string $dbclass, ?string $targetField = null): string
+    private function getClassNameForMedia(string $dbclass, string|null $targetField = null): string
     {
         return self::decideMediaClassName($dbclass,
             $this->db->dbSettings->getDataSourceTargetArray()['file-upload'] ?? null, $targetField);
@@ -328,7 +369,7 @@ class FileUploader
      * @param string|null $targetField The target field name. The items for other fields are ignored.
      * @return string The media handler class name.
      */
-    public static function decideMediaClassName(string $dbclass, ?array $uploadDefs, ?string $targetField): string
+    public static function decideMediaClassName(string $dbclass, array|null $uploadDefs, string|null $targetField): string
     {
         $isFileMaker = ($dbclass === 'FileMaker_FX' || $dbclass === 'FileMaker_DataAPI');
         foreach ($uploadDefs ?? [] as $item) {

@@ -26,5 +26,5 @@ interface AfterRead
      * @param array<array<string, number|string|bool|null>> $result The result of read operation.
      * @return array<array<string, number|string|bool|null>>|null The result of after read operation.
      */
-    public function doAfterReadFromDB($result): ?array;
+    public function doAfterReadFromDB(array|null $result): array|null;
 }

@@ -32,7 +32,7 @@ class MessageStrings
      * @param array<array-key, mixed>|null $options Optional array of additional terms to merge.
      * @return array<array-key, mixed> The merged terms for the current language.
      */
-    public function getTerms(?array $options): array
+    public function getTerms(array|null $options): array
     {
         $className = get_class($this);
         $underLine = strpos($className, '_');
@@ -77,7 +77,7 @@ class MessageStrings
      * @param array<array-key, mixed>|null $appending Optional array of values to replace placeholders (e.g., @1@) in the message.
      * @return string The message string with placeholders replaced.
      */
-    public function getMessageAs(int $num, ?array $appending = null): string
+    public function getMessageAs(int $num, array|null $appending = null): string
     {
         $msg = $this->messages[$num];
         $index = 1;
