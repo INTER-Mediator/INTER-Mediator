@@ -268,6 +268,25 @@ class FileUploader
             return;
         }
 
+        // Checking the file name and extension of uploaded files before any media class processing.
+        // CSV importing files are never stored anywhere, so they are exempt from this checking.
+        if ($targetField !== "_im_csv_upload") {
+            $fileNames = $files['files']['name'] ?? [$files[0]['name'] ?? null];
+            $fileNames = is_array($fileNames) ? $fileNames : [$fileNames];
+            foreach ($fileNames as $fileName) {
+                $filePathInfo = pathinfo(IMUtil::removeNull(basename(strval($fileName))));
+                if (!self::isPermittedUploadFile($filePathInfo, $options)) {
+                    $this->db->logger->setErrorMessage("The file extension isn't permitted.");
+                    $this->db->processingRequest("nothing");
+                    if (!$noOutput) {
+                        $this->db->finishCommunication();
+                        $this->db->exportOutputDataAsJSON();
+                    }
+                    return;
+                }
+            }
+        }
+
         // Getting the custom file name settings from context definition
         $customFileName = null;
         if (isset($contextDef['file-upload'])) {
@@ -309,6 +328,28 @@ class FileUploader
                 $this->db->exportOutputDataAsJSON();
             }
         }
+    }
+
+    /**
+     * Checks whether the uploaded file is permitted according to its name and extension.
+     * The 'upload-allowed-extensions' option or the 'uploadAllowedExtensions' parameter limits
+     * the permitted extensions if it is set. Executable/scripting file extensions are always denied.
+     * @param array<array-key, mixed> $filePathInfo The result of pathinfo() for the uploaded file name.
+     * @param array<array-key, mixed>|null $options Additional options for processing.
+     * @return bool True if the file is permitted to upload, otherwise false.
+     */
+    public static function isPermittedUploadFile(array $filePathInfo, array|null $options): bool
+    {
+        $extension = strtolower($filePathInfo['extension'] ?? '');
+        $allowedExt = ($options ?? [])['upload-allowed-extensions']
+            ?? Params::getParameterValue('uploadAllowedExtensions', null);
+        $deniedExt = ['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'pht', 'phps', 'phar', 'inc',
+            'cgi', 'pl', 'py', 'rb', 'sh', 'asp', 'aspx', 'jsp', 'shtml', 'htaccess', 'htpasswd'];
+        $fileName = $filePathInfo['filename'] ?? '';
+        return !((is_array($allowedExt) && !in_array($extension, array_map('strtolower', $allowedExt), true))
+            || in_array($extension, $deniedExt, true)
+            || str_starts_with($fileName, '.') || $fileName === ''
+            || preg_match('/\.(php[0-9]?|phtml|phar|pht)(\.|$)/i', $fileName));
     }
 
     /** Determines the media handler class name based on the database class and context definition.

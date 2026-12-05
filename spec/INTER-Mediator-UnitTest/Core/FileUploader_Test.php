@@ -4,6 +4,7 @@
  */
 
 use INTERMediator\FileUploader;
+use INTERMediator\IMUtil;
 use PHPUnit\Framework\TestCase;
 
 class FileUploader_Test extends TestCase
@@ -142,5 +143,27 @@ class FileUploader_Test extends TestCase
         $uploader = new FileUploader();
         // $this->assertIsArray($uploader->getResultForLog());
         // phpstan reports Call to method PHPUnit\Framework\Assert::assertIsArray() with array<mixed> will always evaluate to true.
+    }
+
+    /**
+     * Test that getResultForLog returns an array even without a context name in POST.
+     *
+     * @return void
+     */
+    public function testIsPermittedUploadFile(): void
+    {
+        $uploader = new FileUploader();
+        $filePathInfo = pathinfo('test.pdf');
+        $this->assertTrue($uploader->isPermittedUploadFile($filePathInfo, null));
+        $this->assertTrue($uploader->isPermittedUploadFile($filePathInfo, ['upload-allowed-extensions'=>['pdf']]));
+        $this->assertFalse($uploader->isPermittedUploadFile($filePathInfo, ['upload-allowed-extensions'=>['xxx']]));
+        $filePathInfo = pathinfo('test.php');
+        $this->assertFalse($uploader->isPermittedUploadFile($filePathInfo, null));
+        $this->assertFalse($uploader->isPermittedUploadFile($filePathInfo, ['upload-allowed-extensions'=>['php']]));
+        $this->assertFalse($uploader->isPermittedUploadFile($filePathInfo, ['upload-allowed-extensions'=>['xxx']]));
+        $filePathInfo = pathinfo('test.phar');
+        $this->assertFalse($uploader->isPermittedUploadFile($filePathInfo, null));
+        $this->assertFalse($uploader->isPermittedUploadFile($filePathInfo, ['upload-allowed-extensions'=>['phar']]));
+        $this->assertFalse($uploader->isPermittedUploadFile($filePathInfo, ['upload-allowed-extensions'=>['xxx']]));
     }
 }
