@@ -58,7 +58,7 @@ class OAuthAuth
     private bool $doRedirect = true;
     /** @var bool|null
      */
-    private ?bool $isCreate = null;
+    private bool|null $isCreate = null;
     /** @var null|ProviderAdapter The OAuth provider adapter instance
      *                          Handles provider-specific authentication operations
      */
@@ -103,7 +103,7 @@ class OAuthAuth
 
     /** @return bool|null
      */
-    public function isCreate(): ?bool
+    public function isCreate(): bool|null
     {
         return $this->isCreate;
     }

@@ -224,6 +224,8 @@ class MessageStrings
         3210 => "Selected File: ",
         3211 => "Upload",
         3212 => "File uploading failed for corrupted files.",
+        3213 => "The file extension isn't permitted.",
+        3214 => "The file extension of the custom file name '@1@' isn't permitted.",
         9999 => "For testing to customize this message",
     );
 }

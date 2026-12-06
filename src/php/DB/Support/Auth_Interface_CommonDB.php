@@ -234,7 +234,7 @@ interface Auth_Interface_CommonDB
      * @param array<array-key, mixed> $keyValues The key-value pairs.
      * @return bool|null True if create user, false if reuse user, null in error.
      */
-    public function authSupportOAuthUserHandling(array $keyValues): ?bool;
+    public function authSupportOAuthUserHandling(array $keyValues): bool|null;
 
     /**
      * Unifies a username and email address, retrieves the hashed password, and gets the user ID.

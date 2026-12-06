@@ -184,7 +184,7 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
                 : ($filePathInfo['filename'] . '_' . $rand4Digits))
             . '.' . $filePathInfo['extension'];
         $filePath = $fileRoot . $filePartialPath;
-        if (strpos($filePath, $fileRoot) !== 0) {
+        if (!str_starts_with($filePath, $fileRoot)) {
             $this->prepareErrorOut($db, $noOutput, "Invalid Path Error.");
             $result = false;
         }
