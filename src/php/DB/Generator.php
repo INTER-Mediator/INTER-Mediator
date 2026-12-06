@@ -58,7 +58,7 @@ class Generator
      * Context definition array.
      * @var array<array-key, mixed>|null
      */
-    private ?array $contextDef;
+    private array|null $contextDef;
     /**
      * Schema information array.
      * @var array<array-key, mixed>
@@ -68,7 +68,7 @@ class Generator
      * Options for generator behavior.
      * @var array<array-key, mixed>|null
      */
-    private ?array $options;
+    private array|null $options;
     /**
      * Supported database engines.
      * @var array<array-key, mixed>

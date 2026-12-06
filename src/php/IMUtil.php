@@ -453,7 +453,7 @@ class IMUtil
      * @param array<array-key, mixed>|null $params Optional parameters for headers (for testing).
      * @return void
      */
-    public function outputSecurityHeaders(?array $params = NULL): void
+    public function outputSecurityHeaders(array|null $params = NULL): void
     {
         $xFrameOptions = str_replace("\r", '', str_replace("\n", '', strval(
             is_null($params) ? Params::getParameterValue('xFrameOptions', '')
@@ -481,7 +481,7 @@ class IMUtil
      * @param string|null $str Input string.
      * @return string JavaScript-safe string.
      */
-    public static function valueForJSInsert(?string $str): string
+    public static function valueForJSInsert(string|null $str): string
     {
         if (is_null($str)) {
             return "";
@@ -543,7 +543,7 @@ class IMUtil
      * @param array<array-key, mixed>|null $exarray Keys to exclude.
      * @return string JavaScript object as a string.
      */
-    public static function arrayToJSExcluding(array $ar, string $prefix, ?array $exarray): string
+    public static function arrayToJSExcluding(array $ar, string $prefix, array|null $exarray): string
     {
         $returnStr = '';
         $items = array();
@@ -576,7 +576,7 @@ class IMUtil
      * @param array<array-key, mixed>|null $exarray Keys to exclude.
      * @return string JavaScript key-value string.
      */
-    public static function stringToJSExcluding(string $ar, string $prefix, ?array $exarray): string
+    public static function stringToJSExcluding(string $ar, string $prefix, array|null $exarray): string
     {
         $returnStr = '';
         $currentKey = $prefix;
@@ -753,7 +753,7 @@ class IMUtil
      * @param string $toPath Destination path.
      * @return string|null Relative path or null if invalid.
      */
-    public static function relativePath(string $fromPath, string $toPath): ?string
+    public static function relativePath(string $fromPath, string $toPath): string|null
     {
         if (!$fromPath || !$toPath) {
             return null;
@@ -782,7 +782,7 @@ class IMUtil
      * @param string|null $dir Directory.
      * @return bool True if inside, false otherwise.
      */
-    public static function isInsideOf(?string $checkPath, ?string $dir): bool
+    public static function isInsideOf(string|null $checkPath, string|null $dir): bool
     {
         if (!$checkPath || !$dir) { // Both parameters have not to falsy.
             return false;
@@ -858,7 +858,7 @@ class IMUtil
      * @param string $yaml YAML string.
      * @return array<array-key, mixed>|null Parsed array or null on failure.
      */
-    public static function getDefinitionFromYAML(string $yaml): ?array
+    public static function getDefinitionFromYAML(string $yaml): array|null
     {
         return Yaml::parse($yaml);
     }
@@ -878,7 +878,7 @@ class IMUtil
      * @param string|null $str Input string or profile descriptor.
      * @return string|null Value from profile or original string/null.
      */
-    public static function getFromProfileIfAvailable(?string $str): string|null
+    public static function getFromProfileIfAvailable(string|null $str): string|null
     {
         if (is_null($str)) {
             return null;
@@ -969,11 +969,11 @@ class IMUtil
      * - If `$str` is null/too short or `$currentRecord` is empty, the input
      * string is returned as-is.
      *
-     * @param ?string $str Template source string that may contain `@@...@@` placeholders.
+     * @param string|null $str Template source string that may contain `@@...@@` placeholders.
      * @param array<array-key, mixed> $currentRecord Associative array representing the current record.
-     * @return ?string The rendered string after placeholder substitution.
+     * @return string|null The rendered string after placeholder substitution.
      */
-    public static function templating(?string $str, array $currentRecord): ?string
+    public static function templating(string|null $str, array $currentRecord): string|null
     {
         if (is_null($str) || strlen($str) < 5 || count($currentRecord) < 1) {
             return $str;

@@ -23,7 +23,7 @@ interface BeforeDelete
 {
     /**
      * Do before delete from DB.
-     * @return bool|string|null
+     * @return mixed
      */
     public function doBeforeDeleteFromDB(): mixed;
 }

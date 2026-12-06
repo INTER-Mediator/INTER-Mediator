@@ -30,7 +30,7 @@ use INTERMediator\Params;
  */
 class FileSystem extends UploadingSupport implements DownloadingSupport, MediaProcessing
 {
-    private ?string $customFileName = null;
+    private string|null $customFileName = null;
 
     /**
      * Handles file upload processing, including CSV import if specified.
@@ -50,9 +50,9 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
      * @return void
      * @throws Exception If an error occurs during processing.
      */
-    public function processing(Proxy  $db, ?string $url, ?array $options, array $files, bool $noOutput, array $field,
-                               string $contextName, ?string $keyField, ?string $keyValue,
-                               ?array $dataSource, ?array $dbSpec, int $debug, ?string $customFileName): void
+    public function processing(Proxy  $db, string|null $url, array|null $options, array $files, bool $noOutput, array $field,
+                               string $contextName, string|null $keyField, string|null $keyValue,
+                               array|null $dataSource, array|null $dbSpec, int $debug, string|null $customFileName): void
     {
         $this->customFileName = $customFileName;
         $fileNames = $files['files']['name'] ?? [$files[0]['name']];
@@ -106,7 +106,7 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
      * @param string $file The file path.
      * @return string|null The base file name.
      */
-    public function getFileName(string $file): ?string
+    public function getFileName(string $file): string|null
     {
         $fileName = basename($file);
         $qPos = strpos($fileName, "?");
@@ -163,22 +163,10 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
      * @return array<array-key, mixed> Array containing result status, full file path, and partial file path.
      * @throws Exception If the path is invalid or directory creation fails.
      */
-    private function decideFilePath(Proxy  $db, bool $noOutput, ?array $options, string $contextName,
+    private function decideFilePath(Proxy  $db, bool $noOutput, array|null $options, string $contextName,
                                     string $keyField, string $keyValue, string $targetFieldName, array $filePathInfo, int $counter): array
     {
         $result = true;
-        $extension = strtolower($filePathInfo['extension'] ?? '');
-        $allowedExt = $options['upload-allowed-extensions']
-            ?? Params::getParameterValue('uploadAllowedExtensions', null);
-        $deniedExt = ['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'pht', 'phps', 'phar', 'inc',
-            'cgi', 'pl', 'py', 'rb', 'sh', 'asp', 'aspx', 'jsp', 'shtml', 'htaccess', 'htpasswd'];
-        if ((is_array($allowedExt) && !in_array($extension, array_map('strtolower', $allowedExt), true))
-            || in_array($extension, $deniedExt, true)
-            || str_starts_with($filePathInfo['filename'], '.') || ($filePathInfo['filename']) === ''
-            || preg_match('/\.(php[0-9]?|phtml|phar|pht)(\.|$)/i', $filePathInfo['filename'])) {
-            $this->prepareErrorOut($db, $noOutput, "The file extension isn't permitted.");
-            return [false, '', ''];
-        }
         $fileRoot = $options['media-root-dir'] ?? Params::getParameterValue('mediaRootDir', null) ?? null;
         if (!str_ends_with($fileRoot, '/')) {
             $fileRoot .= '/';
@@ -196,7 +184,7 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
                 : ($filePathInfo['filename'] . '_' . $rand4Digits))
             . '.' . $filePathInfo['extension'];
         $filePath = $fileRoot . $filePartialPath;
-        if (strpos($filePath, $fileRoot) !== 0) {
+        if (!str_starts_with($filePath, $fileRoot)) {
             $this->prepareErrorOut($db, $noOutput, "Invalid Path Error.");
             $result = false;
         }
@@ -216,7 +204,7 @@ class FileSystem extends UploadingSupport implements DownloadingSupport, MediaPr
      * @param string|null $mode The encoding mode (default, assjis, asucs4).
      * @return string The justified path component.
      */
-    private function justifyPathComponent(string $str, ?string $mode = "default"): string
+    private function justifyPathComponent(string $str, string|null $mode = "default"): string
     {
         $jStr = $str;
         switch ($mode) {

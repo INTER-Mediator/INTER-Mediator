@@ -61,35 +61,35 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
      * Output of processing.
      * @var array<array-key, mixed>|null
      */
-    public ?array $outputOfProcessing = null;
+    public array|null $outputOfProcessing = null;
     /** Auth user parameter.
      * @var string|null
      */
-    public ?string $paramAuthUser = null;
+    public string|null $paramAuthUser = null;
     /** Hashed password.
      * @var string|null
      */
-    public ?string $hashedPassword = null;
+    public string|null $hashedPassword = null;
     /** Response parameter.
      * @var string|null
      */
-    public ?string $paramResponse = null;
+    public string|null $paramResponse = null;
     /** Response2m parameter.
      * @var string|null
      */
-    public ?string $paramResponse2m = null;
+    public string|null $paramResponse2m = null;
     /** Response2 parameter.
      * @var string|null
      */
-    public ?string $paramResponse2 = null;
+    public string|null $paramResponse2 = null;
     /** Credential string.
      * @var string|null
      */
-    public ?string $credential = null;
+    public string|null $credential = null;
     /** Credential for 2FA.
      * @var string|null
      */
-    public ?string $credential2FA = null;
+    public string|null $credential2FA = null;
     /** Authentication success flag.
      * @var bool
      */
@@ -97,11 +97,11 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Client ID.
      * @var string|null
      */
-    public ?string $clientId;
+    public string|null $clientId;
     /** Password hash.
      * @var string|null
      */
-    public ?string $passwordHash;
+    public string|null $passwordHash;
     /** Always generate SHA2 flag.
      * @var bool
      */
@@ -122,7 +122,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
      * Post data.
      * @var array<array-key, mixed>|null
      */
-    public ?array $PostData;
+    public array|null $PostData;
     /** Access string.
      * @var string
      */
@@ -151,7 +151,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Credential cookie domain.
      * @var string|null
      */
-    public ?string $credentialCookieDomain;
+    public string|null $credentialCookieDomain;
     /** Activate generator flag.
      * @var bool
      */
@@ -191,11 +191,11 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Signed user.
      * @var string|null
      */
-    public ?string $signedUser = "";
+    public string|null $signedUser = "";
     /** Generated client ID.
      * @var string|null
      */
-    public ?string $generatedClientID = null;
+    public string|null $generatedClientID = null;
     /** Passkey or not.
      * @var bool
      */
@@ -268,7 +268,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Get default key.
      * @return string|null
      */
-    public static function defaultKey(): ?string
+    public static function defaultKey(): string|null
     {
         trigger_error("Don't call the static method defaultKey of Proxy class.");
         return null;
@@ -277,7 +277,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Get default key.
      * @return string|null
      */
-    public function getDefaultKey(): ?string
+    public function getDefaultKey(): string|null
     {
         if ($this->dbClass && $this->dbClass->specHandler) {
             return $this->dbClass->specHandler->getDefaultKey();
@@ -339,7 +339,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Get result for log.
      * @return array<array<string, number|string|bool|null>>|null
      */
-    public function getResultForLog(): ?array
+    public function getResultForLog(): array|null
     {
         if ($this->accessLogLevel < 1) {
             return [];
@@ -369,7 +369,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Read from DB.
      * @return array<array<string, number|string|bool|null>>|null
      */
-    public function readFromDB(): ?array
+    public function readFromDB(): array|null
     {
         $result = null;
         $currentDataSource = $this->dbSettings->getDataSourceTargetArray();
@@ -567,7 +567,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
      * @param bool $isReplace
      * @return string|null
      */
-    public function createInDB(bool $isReplace = false): ?string
+    public function createInDB(bool $isReplace = false): string|null
     {
         $result = null;
         $resultOfCreate = null;
@@ -710,7 +710,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Copy in DB.
      * @return string|null
      */
-    public function copyInDB(): ?string
+    public function copyInDB(): string|null
     {
         $result = null;
         $resultOfCopy = null;
@@ -770,7 +770,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
      * @param string $dataSourceName
      * @return array<string, string>|null
      */
-    public function getFieldInfo(string $dataSourceName): ?array
+    public function getFieldInfo(string $dataSourceName): array|null
     {
         return $this->dbClass ? $this->dbClass->getFieldInfo($dataSourceName) : null;
     }
@@ -801,7 +801,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
      * @return bool
      * @throws Exception
      */
-    public function initialize(?array $dataSource, ?array $options, ?array $dbSpec, int|false $debug, ?string $target = null): bool
+    public function initialize(array|null $dataSource, array|null $options, array|null $dbSpec, int|false $debug, string|null $target = null): bool
     {
         $this->PostData = $this->ignorePost ? array() : $_POST;
         $this->setUpSharedObjects();
@@ -1013,7 +1013,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
      * @param bool $ignoreFiles
      * @throws Exception
      */
-    public function processingRequest(?string $access = null, bool $bypassAuth = false, bool $ignoreFiles = false): void
+    public function processingRequest(string|null $access = null, bool $bypassAuth = false, bool $ignoreFiles = false): void
     {
         $this->logger->setDebugMessage("[processingRequest]", 2);
         $this->bypassAuth = $bypassAuth;
@@ -1062,7 +1062,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Get database result.
      * @return array<array<string, number|string|bool|null>>|null
      */
-    public function getDatabaseResult(): ?array
+    public function getDatabaseResult(): array|null
     {
         if (isset($this->outputOfProcessing['dbresult'])) {
             return $this->outputOfProcessing['dbresult'];
@@ -1095,7 +1095,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Get database new record key.
      * @return string|null
      */
-    public function getDatabaseNewRecordKey(): ?string
+    public function getDatabaseNewRecordKey(): string|null
     {
         if (isset($this->outputOfProcessing['newRecordKeyValue'])) {
             return $this->outputOfProcessing['newRecordKeyValue'];
@@ -1117,7 +1117,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
      * @param string $email
      * @return array<string, string>|null
      */
-    public function resetPasswordSequenceStart(string $email): ?array
+    public function resetPasswordSequenceStart(string $email): array|null
     {
         if ($email == '') { // checked also is null or is false
             return null;
@@ -1142,7 +1142,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
      * @param string $newpassword
      * @return bool
      */
-    public function resetPasswordSequenceReturnBack(?string $username, ?string $email, string $randdata, string $newpassword): bool
+    public function resetPasswordSequenceReturnBack(string|null $username, string|null $email, string $randdata, string $newpassword): bool
     {
         $userid = null;
         if (is_null($username) && !is_null($email)) {
@@ -1182,7 +1182,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
      * @param string|null $rawPWField
      * @return string|null
      */
-    public function userEnrollmentActivateUser(string $challenge, string $password, ?string $rawPWField = null): ?string
+    public function userEnrollmentActivateUser(string $challenge, string $password, string|null $rawPWField = null): string|null
     {
         $userID = $this->authDbClass->authHandler->authSupportUserEnrollmentEnrollingUser($challenge);
         if (!$userID) {
@@ -1273,7 +1273,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Setup handlers.
      * @param string|null $dsn
      */
-    public function setupHandlers(?string $dsn = null): void
+    public function setupHandlers(string|null $dsn = null): void
     {
         // TODO: Implement setupHandlers() method.
     }
@@ -1302,7 +1302,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Get updated record.
      * @return array<array<string, number|string|bool|null>>|null
      */
-    public function getUpdatedRecord(): ?array
+    public function getUpdatedRecord(): array|null
     {
         if ($this->dbClass) {
             return $this->dbClass->getUpdatedRecord();
@@ -1313,7 +1313,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
     /** Updated record.
      * @return array<array<string, bool|float|int|string|null>>|null
      */
-    public function updatedRecord(): ?array
+    public function updatedRecord(): array|null
     {
         return $this->getUpdatedRecord();
     }
@@ -1365,7 +1365,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
      * @param array<string, number|string|bool|null>|null $conditions
      * @return array<array<string, number|string|bool|null>>|null
      */
-    public function queryForTest(string $table, ?array $conditions = null): ?array
+    public function queryForTest(string $table, array|null $conditions = null): array|null
     {
         return null;
     }
@@ -1375,7 +1375,7 @@ class Proxy extends UseSharedObjects implements Proxy_Interface
      * @param array<string, number|string|bool|null>|null $conditions
      * @return bool
      */
-    public function deleteForTest(string $table, ?array $conditions = null): bool
+    public function deleteForTest(string $table, array|null $conditions = null): bool
     {
         return false;
     }
