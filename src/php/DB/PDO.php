@@ -51,7 +51,7 @@ class PDO extends DBClass
      * Field information for the current layout.
      * @var array<array-key, mixed>|null
      */
-    private ?array $fieldInfo = null;
+    private array|null $fieldInfo = null;
 
     /** Whether the setup has already been performed.
      * @var bool
@@ -67,12 +67,12 @@ class PDO extends DBClass
      * The most recently updated record.
      * @var array<array-key, mixed>|null
      */
-    private ?array $updatedRecord = null;
+    private array|null $updatedRecord = null;
 
     /** Field name used for soft deletion.
      * @var string|null
      */
-    private ?string $softDeleteField = null;
+    private string|null $softDeleteField = null;
 
     /** Value used for soft deletion.
      * @var string|int|null
@@ -128,7 +128,7 @@ class PDO extends DBClass
     /** Returns the updated record.
      * @return array<array<string, number|string|bool|null>>|null
      */
-    public function getUpdatedRecord(): ?array
+    public function getUpdatedRecord(): array|null
     {
         return $this->updatedRecord;
     }
@@ -136,7 +136,7 @@ class PDO extends DBClass
     /** Returns the updated record.
      * @return array<array<string, number|string|bool|null>>|null
      */
-    public function updatedRecord(): ?array
+    public function updatedRecord(): array|null
     {
         return $this->updatedRecord;
     }
@@ -269,7 +269,7 @@ class PDO extends DBClass
      * @param string|null $dsn
      * @return void
      */
-    public function setupHandlers(?string $dsn = null): void
+    public function setupHandlers(string|null $dsn = null): void
     {
         if (!$dsn) {
             $dsn = $this->dbSettings->getDbSpecDSN();
@@ -307,7 +307,7 @@ class PDO extends DBClass
      * @return array<array<string, number|string|bool|null>>|null
      * @throws Exception
      */
-    public function readFromDB(): ?array
+    public function readFromDB(): array|null
     {
         $this->fieldInfo = null;
         $this->mainTableCount = 0;
@@ -679,7 +679,7 @@ class PDO extends DBClass
      * @return string|null
      * @throws Exception
      */
-    public function createInDB(bool $isReplace = false): ?string
+    public function createInDB(bool $isReplace = false): string|null
     {
         $this->fieldInfo = null;
         if (!$this->setupConnection()) { //Establish the connection
@@ -898,7 +898,7 @@ class PDO extends DBClass
      * @return string|null
      * @throws Exception
      */
-    public function copyInDB(): ?string
+    public function copyInDB(): string|null
     {
         $this->fieldInfo = null;
         if (!$this->setupConnection()) { //Establish the connection
@@ -1009,7 +1009,7 @@ class PDO extends DBClass
      * @param string $dataSourceName
      * @return array<array<string, number|string|bool|null>>|null
      */
-    public function getFieldInfo(string $dataSourceName): ?array
+    public function getFieldInfo(string $dataSourceName): array|null
     {
         return $this->fieldInfo;
     }
@@ -1018,7 +1018,7 @@ class PDO extends DBClass
      * @param mixed $d
      * @return bool
      */
-    private function isTrue($d): bool // $d is mixed
+    private function isTrue(mixed $d): bool // $d is mixed
     {
         if (is_bool($d)) {
             return $d;
@@ -1043,7 +1043,7 @@ class PDO extends DBClass
      * @param array<string, number|string|bool|null>|null $conditions
      * @return array<array<string, number|string|bool|null>>|null
      */
-    public function queryForTest(string $table, ?array $conditions = null): ?array
+    public function queryForTest(string $table, array|null $conditions = null): array|null
     {
         if ($table === '') {
             $this->errorMessageStore("The table doesn't specified.");
@@ -1080,7 +1080,7 @@ class PDO extends DBClass
      * @param array<array-key, mixed>|null $conditions
      * @return bool
      */
-    public function deleteForTest(string $table, ?array $conditions = null): bool
+    public function deleteForTest(string $table, array|null $conditions = null): bool
     {
         if ($table === '') {
             $this->errorMessageStore("The table doesn't specified.");
@@ -1108,7 +1108,7 @@ class PDO extends DBClass
      * @param array<array-key, mixed>|null $conditions
      * @return string
      */
-    private function generateConditions(?array $conditions): string
+    private function generateConditions(array|null $conditions): string
     {
         $sql = '';
         if (is_array($conditions) && count($conditions) > 0) {

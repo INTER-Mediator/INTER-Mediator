@@ -26,15 +26,15 @@ interface AfterRead_WithNavigation
      * @param array<array<string, number|string|bool|null>> $result The result of read operation.
      * @return array<array<string, number|string|bool|null>>|null The result of after read operation.
      */
-    public function doAfterReadFromDB($result): ?array;
+    public function doAfterReadFromDB(array|null $result): array|null;
 
     /**
      * @return int
      */
-    public function countQueryResult();
+    public function countQueryResult(): int;
 
     /**
      * @return int
      */
-    public function getTotalCount();
+    public function getTotalCount(): int;
 }

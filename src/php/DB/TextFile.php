@@ -34,7 +34,7 @@ class TextFile extends DBClass
      * @return array<array-key, mixed>|null Returns an array of records or null on failure.
      * @throws Exception
      */
-    public function readFromDB(): ?array
+    public function readFromDB(): array|null
     {
         $textFormat = strtolower($this->dbSettings->getDbSpecDataType());
         if ($textFormat == "csv") {
@@ -270,7 +270,7 @@ class TextFile extends DBClass
      * @param string $dataSourceName
      * @return array<array-key, mixed>|null
      */
-    public function getFieldInfo(string $dataSourceName): ?array
+    public function getFieldInfo(string $dataSourceName): array|null
     {
         return null;
     }
@@ -314,7 +314,7 @@ class TextFile extends DBClass
      * Get the updated record.
      * @return array<array-key, mixed>|null
      */
-    public function getUpdatedRecord(): ?array
+    public function getUpdatedRecord(): array|null
     {
         return [];
     }
@@ -323,7 +323,7 @@ class TextFile extends DBClass
      * Get the updated record.
      * @return array<array-key, mixed>|null
      */
-    public function updatedRecord(): ?array
+    public function updatedRecord(): array|null
     {
         return [];
     }
@@ -341,7 +341,7 @@ class TextFile extends DBClass
      * @param bool $isReplace
      * @return string|null
      */
-    public function createInDB(bool $isReplace = false): ?string
+    public function createInDB(bool $isReplace = false): string|null
     {
         return "created";
     }
@@ -358,7 +358,7 @@ class TextFile extends DBClass
     /** Copy a record in the database.
      * @return string|null
      */
-    public function copyInDB(): ?string
+    public function copyInDB(): string|null
     {
         return null;
     }
@@ -375,7 +375,7 @@ class TextFile extends DBClass
      * @param string|null $dsn
      * @return void
      */
-    public function setupHandlers(?string $dsn = null): void
+    public function setupHandlers(string|null $dsn = null): void
     {
     }
 
@@ -394,7 +394,7 @@ class TextFile extends DBClass
      * @param array<string, number|string|bool|null>|null $conditions
      * @return array<array<string, number|string|bool|null>>|null
      */
-    public function queryForTest(string $table, ?array $conditions = null): ?array
+    public function queryForTest(string $table, array|null $conditions = null): array|null
     {
         return null;
     }
@@ -404,7 +404,7 @@ class TextFile extends DBClass
      * @param array<string, number|string|bool|null>|null $conditions
      * @return bool
      */
-    public function deleteForTest(string $table, ?array $conditions = null): bool
+    public function deleteForTest(string $table, array|null $conditions = null): bool
     {
         return false;
     }

@@ -39,32 +39,19 @@ abstract class UploadingSupport
      * @throws Exception If an error occurs during processing.
      * @return void
      */
-    public function processingFile(Proxy  $db, ?array $options, string $filePath, string $filePartialPath,
-                                   string $targetFieldName, ?string $keyField, ?string $keyValue,
-                                   ?array $dataSource, ?array $dbSpec, int $debug): void
+    public function processingFile(Proxy  $db, array|null $options, string $filePath, string $filePartialPath,
+                                   string $targetFieldName, string|null $keyField, string|null $keyValue,
+                                   array|null $dataSource, array|null $dbSpec, int $debug): void
     {
         $db->logger->setDebugMessage("[UploadingSupport::processingFile] targetFieldName={$targetFieldName}", 2);
         $db->logger->setDebugMessage("[UploadingSupport::processingFile] filePartialPath={$filePartialPath}", 2);
 
         $dbProxyContext = $db->dbSettings->getDataSourceTargetArray();
-//        if (isset($dbProxyContext['file-upload'])) {
-//            foreach ($dbProxyContext['file-upload'] as $item) {
-//                if (isset($item['field']) && !isset($item['context'])) {
-//                    $targetFieldName = $item['field'];
-//                }
-//            }
-//        }
-
-//        $db->logger->setDebugMessage("[UploadingSupport::processingFile] targetFieldName={$targetFieldName}", 2);
-
         $db->dbSettings->addExtraCriteria($keyField, "=", $keyValue);
         $db->dbSettings->setFieldsRequired(array($targetFieldName));
         $db->dbSettings->setValue(array($filePartialPath));
         $db->processingRequest("update"/*,true*/);
         $dbProxyRecord = $db->getDatabaseResult();
-
-//        $db->logger->setDebugMessage("[UploadingSupport::processingFile] dbProxyRecord=" . var_export($dbProxyRecord, true), 2);
-//        $db->logger->setDebugMessage("[UploadingSupport::processingFile] dbProxyContext=" . var_export($dbProxyContext, true), 2);
 
         $db->addOutputData('dbresult', $filePath);
         $db->finishCommunication();

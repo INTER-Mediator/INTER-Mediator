@@ -27,7 +27,7 @@ interface Auth_Interface_Communication
      * @param string $prefix Optional prefix for the challenge.
      * @return void
      */
-    public function saveChallenge(?string $username, string $challenge, string $clientId, string $prefix = ""): void;
+    public function saveChallenge(string|null $username, string $challenge, string $clientId, string $prefix = ""): void;
 
     // public function checkAuthorization(string $username, bool $isSAML = false): bool;
     // public function checkChallenge(string $challenge, string $clientId): bool;
@@ -46,13 +46,13 @@ interface Auth_Interface_Communication
      * @param array<string, number|string|bool|null>|null $attrs Optional additional attributes.
      * @return array<string> Result of the add operation.
      */
-    public function addUser(string $username, string $password, bool $isSAML = false, ?array $attrs = null): array;
+    public function addUser(string $username, string $password, bool $isSAML = false, array|null $attrs = null): array;
 
     /** Get the salt value for authentication for a given username.
      * @param string|null $username The username, or null.
      * @return string|null The salt value or null if not found.
      */
-    public function authSupportGetSalt(?string $username): ?string;
+    public function authSupportGetSalt(string|null $username): string|null;
 
     /** Change the password for a given username.
      * @param string $username The username.

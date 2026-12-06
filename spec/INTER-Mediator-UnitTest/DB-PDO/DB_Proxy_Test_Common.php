@@ -1,8 +1,6 @@
 <?php
 
 use INTERMediator\DB\Proxy;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use INTERMediator\DB\UseSharedObjects;
 use INTERMediator\DB\Extending\AfterRead;
@@ -31,19 +29,19 @@ abstract class DB_Proxy_Test_Common extends TestCase
      *
      * @var array<int, array<string, array<int|string, array<string, list<string>|string>>|int|string|true>>|null $dataSource
      */
-    public ?array $dataSource;
+    public array|null $dataSource;
     /**
      * The options.
      *
      * @var array<string, array<string, list<string>|string|false>>|null $options
      */
-    public ?array $options;
+    public array|null $options;
     /**
      * The db spec.
      *
      * @var array<string, string>|null $dbSpec
      */
-    public ?array $dbSpec;
+    public array|null $dbSpec;
 
     /**
      * Set up the DB proxy for access.
@@ -60,10 +58,10 @@ abstract class DB_Proxy_Test_Common extends TestCase
      *
      * @param string $contextName The context name.
      * @param int $maxRecord The max record.
-     * @param mixed $subContextName The sub context name.
+     * @param string|null $subContextName The sub context name.
      * @return void
      */
-    abstract function dbProxySetupForAuthAccess(string $contextName, int $maxRecord, $subContextName = null): void;
+    abstract function dbProxySetupForAuthAccess(string $contextName, int $maxRecord, string|null $subContextName = null): void;
 
     /**
      * Set up the test environment.
@@ -150,6 +148,7 @@ abstract class DB_Proxy_Test_Common extends TestCase
      * Test advisor Class On Update.
      *
      * @return void
+     * @throws \Random\RandomException
      */
     function testAdvisorClassOnUpdate(): void
     {
@@ -160,6 +159,7 @@ abstract class DB_Proxy_Test_Common extends TestCase
      * Test advisor Class On Update New.
      *
      * @return void
+     * @throws \Random\RandomException
      */
     function testAdvisorClassOnUpdateNew(): void
     {
@@ -171,10 +171,11 @@ abstract class DB_Proxy_Test_Common extends TestCase
      *
      * @param mixed $classNum The class num.
      * @return void
+     * @throws \Random\RandomException
      */
     private function advisorClassOnUpdate($classNum): void
     {
-        $isPgsql = (strpos($this->dbSpec['dsn'], 'pgsql') === 0);
+        $isPgsql = (str_starts_with($this->dbSpec['dsn'], 'pgsql'));
         $dataSrcPgsql = [['name' => "testtable",
             'view' => "{$this->schemaName}testtable",
             'table' => "{$this->schemaName}testtable",
@@ -238,6 +239,7 @@ abstract class DB_Proxy_Test_Common extends TestCase
      * Test advisor Class On Create.
      *
      * @return void
+     * @throws \Random\RandomException
      */
     function testAdvisorClassOnCreate(): void
     {
@@ -248,6 +250,7 @@ abstract class DB_Proxy_Test_Common extends TestCase
      * Test advisor Class On Create New.
      *
      * @return void
+     * @throws \Random\RandomException
      */
     function testAdvisorClassOnCreateNew(): void
     {
@@ -259,11 +262,11 @@ abstract class DB_Proxy_Test_Common extends TestCase
      *
      * @param mixed $classNum The class num.
      * @return void
+     * @throws \Random\RandomException
      */
     private function advisorClassOnCreate($classNum): void
     {
-
-        $isPgsql = (strpos($this->dbSpec['dsn'], 'pgsql') === 0);
+        $isPgsql = (str_starts_with($this->dbSpec['dsn'], 'pgsql'));
         $dataSrcPgsql = [['name' => "testtable",
             'view' => "{$this->schemaName}testtable",
             'table' => "{$this->schemaName}testtable",
@@ -322,7 +325,7 @@ class AdvisorSample extends UseSharedObjects implements AfterRead, AfterUpdate, 
      * @param array<array<string, number|string|bool|null>>|null $result The result.
      * @return array<array<string, number|string|bool|null>>|null The result.
      */
-    public function doAfterReadFromDB($result): ?array
+    public function doAfterReadFromDB(array|null $result): array|null
     {
         $modResult = [];
         foreach ($result as $record) {
@@ -335,19 +338,20 @@ class AdvisorSample extends UseSharedObjects implements AfterRead, AfterUpdate, 
     /**
      * Do After Update To DB.
      *
-     * @param array<array<string, number|string|bool|null>>|null $output The output.
+     * @param array<array<string, number|string|bool|null>>|null $result The output.
      * @return array<array<string, number|string|bool|null>>|null The result.
+     * @throws Exception
      */
-    public function doAfterUpdateToDB($output): ?array
+    public function doAfterUpdateToDB(array|null $result): array|null
     {
-        $result = $this->dbClass->getUpdatedRecord();
+//        $result = $this->dbClass->getUpdatedRecord();
         $nameValue = $result[0]["name"];
         $addressValue = $result[0]["address"];
         $this->setTestMode();
         $this->setFixedKey('id');
         $dbSpec = $this->dbSettings->getDbSpec();
         $this->dbInit(null, null, $dbSpec, 2);
-        if (strpos($dbSpec['dsn'], 'pgsql') === 0) { // In case of PostgreSQL
+        if (str_starts_with($dbSpec['dsn'], 'pgsql')) { // In case of PostgreSQL
             $result = $this->dbCreate("testtable",
                 ['vc1' => $nameValue, 'vc2' => $addressValue],
                 [['name' => "testtable", 'view' => "im_sample.testtable",
@@ -356,23 +360,23 @@ class AdvisorSample extends UseSharedObjects implements AfterRead, AfterUpdate, 
             $result = $this->dbCreate("testtable", ['vc1' => $nameValue, 'vc2' => $addressValue]);
         }
         $this->dbClass->setDataToUpdatedRecord('mail', $result[0]['id'], 0);
-        return $output;
+        return $result;
     }
 
     /**
      * Do After Create To DB.
      *
-     * @param array<array<string, number|string|bool|null>>|null $output The output.
+     * @param array<array<string, number|string|bool|null>>|null $result The output.
      * @return array<array<string, number|string|bool|null>>|null The result.
      */
-    public function doAfterCreateToDB($output): ?array
+    public function doAfterCreateToDB(array|null $result): array|null
     {
-        $result = $this->dbClass->getUpdatedRecord();
+//        $result = $this->dbClass->getUpdatedRecord();
         $nameValue = $result[0]["vc1"];
         $addressValue = $result[0]["vc2"];
         $this->dbClass->setDataToUpdatedRecord('num1', intval($nameValue) + 1, 0);
         $this->dbClass->setDataToUpdatedRecord('num2', intval($addressValue) + 1, 0);
-        return $output;
+        return $result;
     }
 }
 
@@ -386,7 +390,7 @@ class AdvisorSampleNew extends UseSharedObjects implements AfterRead, AfterUpdat
      * @param array<array<string, number|string|bool|null>>|null $result The result.
      * @return array<array<string, number|string|bool|null>>|null The result.
      */
-    public function doAfterReadFromDB($result): ?array
+    public function doAfterReadFromDB(array|null $result): array|null
     {
         $modResult = [];
         foreach ($result as $record) {
@@ -401,8 +405,9 @@ class AdvisorSampleNew extends UseSharedObjects implements AfterRead, AfterUpdat
      *
      * @param array<array<string, number|string|bool|null>>|null $result The result.
      * @return array<array<string, number|string|bool|null>>|null The result.
+     * @throws Exception
      */
-    public function doAfterUpdateToDB($result): ?array
+    public function doAfterUpdateToDB(array|null $result): array|null
     {
         $nameValue = $result[0]["name"];
         $addressValue = $result[0]["address"];
@@ -410,7 +415,7 @@ class AdvisorSampleNew extends UseSharedObjects implements AfterRead, AfterUpdat
         $this->setFixedKey('id');
         $dbSpec = $this->dbSettings->getDbSpec();
         $this->dbInit(null, null, $dbSpec, 2);
-        if (strpos($dbSpec['dsn'], 'pgsql') === 0) { // In case of PostgreSQL
+        if (str_starts_with($dbSpec['dsn'], 'pgsql')) { // In case of PostgreSQL
             $resultCreate = $this->dbCreate("testtable",
                 ['vc1' => $nameValue, 'vc2' => $addressValue],
                 [['name' => "testtable", 'view' => "im_sample.testtable", 'table' => "im_sample.testtable",
@@ -428,7 +433,7 @@ class AdvisorSampleNew extends UseSharedObjects implements AfterRead, AfterUpdat
      * @param array<array<string, number|string|bool|null>>|null $result The result.
      * @return array<array<string, number|string|bool|null>>|null The result.
      */
-    public function doAfterCreateToDB($result): ?array
+    public function doAfterCreateToDB(array|null $result): array|null
     {
         $nameValue = $result[0]["vc1"];
         $addressValue = $result[0]["vc2"];
