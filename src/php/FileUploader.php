@@ -262,11 +262,12 @@ class FileUploader
                 throw new Exception(IMUtil::getMessageClassInstance()->getMessageAs(3202));
             }
 
+            $fileNames = $files['files']['name'] ?? [$files[0]['name'] ?? null];
+            $fileNames = is_array($fileNames) ? $fileNames : [$fileNames];
+            $extension = pathinfo($fileNames[0], PATHINFO_EXTENSION);
             // Checking the file name and extension of uploaded files before any media class processing.
             // CSV importing files are never stored anywhere, so they are exempt from this checking.
             if ($targetField !== "_im_csv_upload") {
-                $fileNames = $files['files']['name'] ?? [$files[0]['name'] ?? null];
-                $fileNames = is_array($fileNames) ? $fileNames : [$fileNames];
                 foreach ($fileNames as $fileName) {
                     $filePathInfo = pathinfo(IMUtil::removeNull(basename(strval($fileName))));
                     if (!self::isPermittedUploadFile($filePathInfo, $options)) {
@@ -293,9 +294,8 @@ class FileUploader
                 $this->db->logger->setDebugMessage(
                     "[FileUploader::processingWithParameters] Current record: " . var_export($currentRecord, true), 2);
                 $customFileName = IMUtil::templating($customFileName, $currentRecord);
-                $filePathInfo = pathinfo($customFileName);
-                if (!self::isPermittedUploadFile($filePathInfo, $options)) {
-                    throw new Exception(IMUtil::getMessageClassInstance()->getMessageAs(3214,[$customFileName]));
+                if (!self::isPermittedUploadFile(pathinfo($customFileName . "." . $extension), $options)) {
+                    throw new Exception(IMUtil::getMessageClassInstance()->getMessageAs(3214, [$customFileName]));
                 }
                 $this->db->logger->setDebugMessage("[FileUploader::processingWithParameters] customFileName=" . $customFileName, 2);
             }
