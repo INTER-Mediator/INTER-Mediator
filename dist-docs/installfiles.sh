@@ -11,6 +11,29 @@ distDocDir=$(cd $(dirname "$0"); pwd)
 seedComposer="${distDocDir}/composer-seed/composer-"
 versions="8.1,8.2,8.3,8.4,8.5,8.6"
 composerVers="2.11.3,2.11.3,2.11.3,2.11.3,2.11.3,2.11.3"
+
+if [ $# -gt 0 ]; then
+  targetVer="$1"
+  IFS=',' read -ra allVersionArray <<< "$versions"
+  IFS=',' read -ra allComposerArray <<< "$composerVers"
+  filteredVersions=""
+  filteredComposerVers=""
+  for i in "${!allVersionArray[@]}"; do
+    if [ "${allVersionArray[$i]}" = "${targetVer}" ]; then
+      filteredVersions="${allVersionArray[$i]}"
+      filteredComposerVers="${allComposerArray[$i]}"
+      break
+    fi
+  done
+  if [ -z "${filteredVersions}" ]; then
+    echo "Error: PHP version '${targetVer}' is not supported." >&2
+    echo "Supported versions: ${versions}" >&2
+    exit 1
+  fi
+  versions="${filteredVersions}"
+  composerVers="${filteredComposerVers}"
+fi
+
 originalPath=$(dirname "${distDocDir}")
 cd "${originalPath}"
 

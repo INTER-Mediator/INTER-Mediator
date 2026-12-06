@@ -97,7 +97,7 @@ class FileMakerContainer extends UploadingSupport implements DownloadingSupport,
      * @param string $file The file path.
      * @return string|null The base file name.
      */
-    public function getFileName(string $file): ?string
+    public function getFileName(string $file): string|null
     {
         $fileName = basename($file);
         $qPos = strpos($fileName, "?");
@@ -124,9 +124,9 @@ class FileMakerContainer extends UploadingSupport implements DownloadingSupport,
      * @return void
      * @throws Exception If an error occurs during processing.
      */
-    public function processing(Proxy  $db, ?string $url, ?array $options, array $files, bool $noOutput, array $field,
-                               string $contextName, ?string $keyField, ?string $keyValue,
-                               ?array $dataSource, ?array $dbSpec, int $debug, ?string $customFileName): void
+    public function processing(Proxy  $db, string|null $url, array|null $options, array $files, bool $noOutput, array $field,
+                               string $contextName, string|null $keyField, string|null $keyValue,
+                               array|null $dataSource, array|null $dbSpec, int $debug, string|null $customFileName): void
     {
         $mediaRootDir = $options['media-root-dir'] ?? Params::getParameterValue('mediaRootDir', null) ?? null;
         if (!$mediaRootDir) {

@@ -25,7 +25,7 @@ class Theme
     /** Alternate theme path if specified in the configuration.
      * @var string|null
      */
-    private ?string $altThemePath;
+    private string|null $altThemePath;
     /** Access log level setting from configuration.
      * @var int
      */
@@ -61,7 +61,7 @@ class Theme
      * @param string|null $deffile
      * @return void
      */
-    public function processing(?string $deffile): void
+    public function processing(string|null $deffile): void
     {
         $docRootPath = strval($_SERVER['DOCUMENT_ROOT'] ?? '');
         $deffilePath = null;
@@ -111,7 +111,7 @@ class Theme
      * @param string|null $deffilePath The path of the definition file from the document root.
      * @return string The replaced CSS content.
      */
-    private function replaceURLsInCSS(string $content, string $self, string $themeName, ?string $deffilePath): string
+    private function replaceURLsInCSS(string $content, string $self, string $themeName, string|null $deffilePath): string
     {
         $result = preg_replace_callback('/url\(\s*([\'"]?)([^\'")]*)\1\s*\)/i',
             function (array $matches) use ($self, $themeName, $deffilePath): string {
@@ -134,7 +134,7 @@ class Theme
      * @param string $relativePath The relative path in the theme directory.
      * @return string|null The resolved real path, or null if it doesn't exist or is outside of the theme directory.
      */
-    private function pathInTheme(string $themeDir, string $relativePath): ?string
+    private function pathInTheme(string $themeDir, string $relativePath): string|null
     {
         $realThemeDir = realpath($themeDir);
         $realPath = realpath($themeDir . DIRECTORY_SEPARATOR . $relativePath);
@@ -162,7 +162,7 @@ class Theme
      * @param string|null $themeName Name of the theme.
      * @return string|null Path to the theme directory or null if not found.
      */
-    private function pathToTheme(?string $themeName): ?string
+    private function pathToTheme(string|null $themeName): string|null
     {
         $themeName = $themeName ?? '';
         if ($themeName !== '') {

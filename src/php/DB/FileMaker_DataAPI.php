@@ -41,7 +41,7 @@ class FileMaker_DataAPI extends DBClass
     /** Target layout name for FileMaker operations.
      * @var string|null
      */
-    private ?string $targetLayout = null;
+    private string|null $targetLayout = null;
 
     /** Main table record count for the current context.
      * @var int
@@ -58,11 +58,11 @@ class FileMaker_DataAPI extends DBClass
     /** The most recently updated record.
      * @var array<array<array<array<int|float|string|bool|null>>|int|float|string|bool|null>>|null
      */
-    private ?array $updatedRecord = null;
+    private array|null $updatedRecord = null;
     /** Field name used for soft deletion.
      * @var string|null
      */
-    private ?string $softDeleteField = null;
+    private string|null $softDeleteField = null;
     /** Value used for soft deletion.
      * @var string|int|null
      */
@@ -109,7 +109,7 @@ class FileMaker_DataAPI extends DBClass
     /** Get the updated record.
      * @return array<array<array<array<int|float|string|bool|null>>|int|float|string|bool|null>>|null The updated record or null.
      */
-    public function getUpdatedRecord(): ?array
+    public function getUpdatedRecord(): array|null
     {
         return $this->updatedRecord;
     }
@@ -117,7 +117,7 @@ class FileMaker_DataAPI extends DBClass
     /** Get the updated record (alias for getUpdatedRecord).
      * @return array<array<array<array<int|float|string|bool|null>>|int|float|string|bool|null>>|null The updated record or null.
      */
-    public function updatedRecord(): ?array
+    public function updatedRecord(): array|null
     {
         return $this->updatedRecord;
     }
@@ -257,7 +257,7 @@ class FileMaker_DataAPI extends DBClass
      * @param string|null $dsn The DSN string (default: null).
      * @return void
      */
-    public function setupHandlers(?string $dsn = null): void
+    public function setupHandlers(string|null $dsn = null): void
     {
         $this->authHandler = new Support\DB_Auth_Handler_FileMaker_DataAPI($this);
         $this->notifyHandler = new Support\DB_Notification_Handler_FileMaker_DataAPI($this);
@@ -279,7 +279,7 @@ class FileMaker_DataAPI extends DBClass
      * @param string|null $str The input string.
      * @return string The string without credentials.
      */
-    public function stringWithoutCredential(?string $str): string
+    public function stringWithoutCredential(string|null $str): string
     {
         if (is_null($this->fmData)) {
             $str = str_replace($this->dbSettings->getDbSpecUser(), "********", $str ?? "");
@@ -295,7 +295,7 @@ class FileMaker_DataAPI extends DBClass
      * @return string The string with only return characters.
      * @phpstan-ignore method.unused
      */
-    private function stringReturnOnly(?string $str): string
+    private function stringReturnOnly(string|null $str): string
     {
         return str_replace("\n\r", "\r", str_replace("\n", "\r", $str ?? ""));
     }
@@ -304,7 +304,7 @@ class FileMaker_DataAPI extends DBClass
      * @param string|null $str The input string.
      * @return string The string with unified CRLF characters.
      */
-    private function unifyCRLF(?string $str): string
+    private function unifyCRLF(string|null $str): string
     {
         return str_replace("\n", "\r", str_replace("\r\n", "\r", $str ?? ""));
     }
@@ -315,7 +315,7 @@ class FileMaker_DataAPI extends DBClass
      * @param string|null $operator The operator (default: null).
      * @return array<string>|null The search conditions or null.
      */
-    private function setSearchConditionsForCompoundFound(string $field, string $value, ?string $operator = NULL): ?array
+    private function setSearchConditionsForCompoundFound(string $field, string $value, string|null $operator = NULL): array|null
     {
         if ($operator === NULL) {
             return array($field, $value);
@@ -343,7 +343,7 @@ class FileMaker_DataAPI extends DBClass
      * @param array<string, array<string, number|string|bool|null>>|null $scriptContext The script context.
      * @return array<array<string, number|string|bool|null>>|string[]|null The script result or null.
      */
-    private function executeScripts(?array $scriptContext): ?array
+    private function executeScripts(array|null $scriptContext): array|null
     {
         $script = array();
         if (is_array($scriptContext)) {
@@ -384,7 +384,7 @@ class FileMaker_DataAPI extends DBClass
      * @param string $dataSourceName The data source name.
      * @return array<string, string>|null The field information or null.
      */
-    public function getFieldInfo(string $dataSourceName): ?array
+    public function getFieldInfo(string $dataSourceName): array|null
     {
         return $this->fieldInfo;
     }
@@ -435,7 +435,7 @@ class FileMaker_DataAPI extends DBClass
      * @return array<array<string, number|string|bool|null>>|array<array-key, array<array-key, mixed>>|null The read result or null.
      * @throws Exception
      */
-    public function readFromDB(): ?array
+    public function readFromDB(): array|null
     {
         $useOrOperation = FALSE;
         $this->fieldInfo = NULL;
@@ -1180,7 +1180,7 @@ class FileMaker_DataAPI extends DBClass
      * @return string|null The created record ID or null.
      * @throws Exception
      */
-    public function createInDB(bool $isReplace = false): ?string
+    public function createInDB(bool $isReplace = false): string|null
     {
         $this->fieldInfo = null;
 
@@ -1460,7 +1460,7 @@ class FileMaker_DataAPI extends DBClass
     /** Copy in database.
      * @return string|null The copied record ID or null.
      */
-    public function copyInDB(): ?string
+    public function copyInDB(): string|null
     {
         $this->errorMessageStore("Copy operation is not implemented so far.");
         return null;
@@ -1576,7 +1576,7 @@ class FileMaker_DataAPI extends DBClass
      * @param array<string, number|string|bool|null>|null $conditions The conditions array.
      * @return array<array<string, number|string|bool|null>>|null The query result or null.
      */
-    public function queryForTest(string $table, ?array $conditions = null): ?array
+    public function queryForTest(string $table, array|null $conditions = null): array|null
     {
         if ($table == null) {
             $this->errorMessageStore("The table doesn't specified.");
@@ -1604,7 +1604,7 @@ class FileMaker_DataAPI extends DBClass
      * @param array<array<string, number|string|bool|null>>|null $conditions The conditions array.
      * @return bool True if delete is successful, false otherwise.
      */
-    public function deleteForTest(string $table, ?array $conditions = null): bool
+    public function deleteForTest(string $table, array|null $conditions = null): bool
     {
         return false;
     }

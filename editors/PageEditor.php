@@ -22,7 +22,7 @@ class PageEditor extends DBClass
     private $isRequiredUpdated = false;
     private $updatedRecord = null;
 
-    public function readFromDB():?array
+    public function readFromDB():array|null
     {
         $dataSourceName = $this->dbSettings->getDataSourceName();
         $filePath = $this->dbSettings->getCriteriaValue('target');
@@ -74,7 +74,7 @@ class PageEditor extends DBClass
         return true;
     }
 
-    public function createInDB($isReplace = false):?string
+    public function createInDB($isReplace = false):string|null
     {
         return null;
     }
@@ -84,7 +84,7 @@ class PageEditor extends DBClass
         return false;
     }
 
-    function getFieldInfo($dataSourceName): ?array
+    function getFieldInfo($dataSourceName): array|null
     {
         return null;
     }
@@ -99,12 +99,12 @@ class PageEditor extends DBClass
         $this->isRequiredUpdated = $value;
     }
 
-    public function getUpdatedRecord(): ?array
+    public function getUpdatedRecord(): array|null
     {
         return $this->updatedRecord;
     }
 
-    public function updatedRecord(): ?array
+    public function updatedRecord(): array|null
     {
         return $this->updatedRecord;
     }
@@ -114,12 +114,12 @@ class PageEditor extends DBClass
         // TODO: Implement softDeleteActivate() method.
     }
 
-    public function copyInDB():?string
+    public function copyInDB():string|null
     {
         return null;
     }
 
-    public function setupHandlers(?string $dsn = null):void
+    public function setupHandlers(string|null $dsn = null):void
     {
     }
 
@@ -127,12 +127,12 @@ class PageEditor extends DBClass
     {
     }
 
-    public function queryForTest(string $table, ?array $conditions = null):?array
+    public function queryForTest(string $table, array|null $conditions = null):array|null
     {
         return null;
     }
 
-    public function deleteForTest(string $table, ?array $conditions = null): bool
+    public function deleteForTest(string $table, array|null $conditions = null): bool
     {
         return false;
     }

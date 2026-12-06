@@ -23,7 +23,7 @@ interface BeforeCreate
 {
     /**
      * Do before create to DB.
-     * @return bool|string|null
+     * @return mixed
      */
     public function doBeforeCreateToDB(): mixed;
 }

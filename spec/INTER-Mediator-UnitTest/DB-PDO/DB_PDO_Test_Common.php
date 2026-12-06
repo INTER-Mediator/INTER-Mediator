@@ -74,10 +74,10 @@ abstract class DB_PDO_Test_Common extends TestCase
      *
      * @param string $contextName The context name.
      * @param int $maxRecord The max record.
-     * @param ?string $subContextName The sub context name.
+     * @param string|null $subContextName The sub context name.
      * @return void
      */
-    abstract function dbProxySetupForAccess(string $contextName, int $maxRecord, ?string $subContextName = null): void;
+    abstract function dbProxySetupForAccess(string $contextName, int $maxRecord, string|null $subContextName = null): void;
 
     /**
      * Set up the DB proxy for auth.
@@ -109,7 +109,7 @@ abstract class DB_PDO_Test_Common extends TestCase
      * @param array<array<string, number|string|bool|null>> $queryArray The query array.
      * @return void
      */
-    abstract function dbProxySetupForCondition(?array $queryArray): void;
+    abstract function dbProxySetupForCondition(array|null $queryArray): void;
 
     /**
      * Set up the test environment.

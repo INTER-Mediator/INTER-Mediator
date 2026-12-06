@@ -157,7 +157,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @return string|null Media token or null if not found.
      * @throws Exception
      */
-    public function authSupportCheckMediaToken(string $uid): ?string
+    public function authSupportCheckMediaToken(string $uid): string|null
     {
         $hashTable = $this->dbSettings->getHashTable();
         if (is_null($hashTable)) {
@@ -329,7 +329,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @param string $username Username.
      * @return string|null Hashed password or null if not found.
      */
-    public function authSupportRetrieveHashedPassword(string $username): ?string
+    public function authSupportRetrieveHashedPassword(string $username): string|null
     {
         $userTable = $this->dbSettings->getUserTable();
         if (is_null($userTable)) {
@@ -392,7 +392,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @throws Exception
      */
     public function authSupportCreateUser(string  $username, string $hashedpassword, bool $isSAML = false,
-                                          ?string $ldapPassword = null, ?array $attrs = null): bool
+                                          string|null $ldapPassword = null, array|null $attrs = null): bool
     {
         if ($this->authSupportRetrieveHashedPassword($username)) {
             $this->logger->setErrorMessage('User Already exist: ' . $username);
@@ -476,7 +476,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @param string|null $username Username.
      * @return string|null User ID or null if not found.
      */
-    public function authSupportGetUserIdFromUsername(?string $username): ?string
+    public function authSupportGetUserIdFromUsername(string|null $username): string|null
     {
         $userTable = $this->dbSettings->getUserTable();
         if (is_null($userTable) || !$username) {
@@ -516,7 +516,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @param string|int $userid User ID.
      * @return string|null Username or null if not found.
      */
-    public function authSupportGetUsernameFromUserId(string|int $userid): ?string
+    public function authSupportGetUsernameFromUserId(string|int $userid): string|null
     {
         $userTable = $this->dbSettings->getUserTable();
         if (is_null($userTable) || !$userid) {
@@ -555,7 +555,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @param string $email Email address.
      * @return string|null User ID or null if not found.
      */
-    public function authSupportGetUserIdFromEmail(string $email): ?string
+    public function authSupportGetUserIdFromEmail(string $email): string|null
     {
         $userTable = $this->dbSettings->getUserTable();
         if (is_null($userTable) || !$email) {
@@ -594,7 +594,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @param string|null $username Username.
      * @return string|null Unified username or null if not found.
      */
-    public function authSupportUnifyUsernameAndEmail(?string $username): ?string
+    public function authSupportUnifyUsernameAndEmail(string|null $username): string|null
     {
         if (!$this->dbSettings->getEmailAsAccount() || $this->dbSettings->isDBNative()) {
             return $username;
@@ -635,7 +635,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
         return $usernameCandidate;
     }
 
-    public function authSupportEmailFromUnifiedUsername(?string $username): ?string
+    public function authSupportEmailFromUnifiedUsername(string|null $username): string|null
     {
         return null;
     }
@@ -644,7 +644,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @param string|null $groupid Group ID.
      * @return void
      */
-    private function resolveGroup(?string $groupid): void
+    private function resolveGroup(string|null $groupid): void
     {
         $this->fmdb->setupFMDataAPIforDB_Alt($this->dbSettings->getCorrTable());
         if ($this->firstLevel) {
@@ -682,7 +682,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @param string|int $groupid Group ID.
      * @return string|null Group name or null if not found.
      */
-    public function authSupportGetGroupNameFromGroupId(string|int $groupid): ?string
+    public function authSupportGetGroupNameFromGroupId(string|int $groupid): string|null
     {
         $groupTable = $this->dbSettings->getGroupTable();
         if ($groupTable == null) {
@@ -716,7 +716,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @param string|null $user User ID or username.
      * @return array<array-key, mixed> Groups for the user.
      */
-    public function authSupportGetGroupsOfUser(?string $user): array
+    public function authSupportGetGroupsOfUser(string|null $user): array
     {
         $corrTable = $this->dbSettings->getCorrTable();
         if ($corrTable == null) {
@@ -833,7 +833,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @throws Exception
      */
     public function authSupportCheckMediaPrivilege(
-        string $tableName, string $targeting, string $userField, string $user, string $keyField, string $keyValue): ?array
+        string $tableName, string $targeting, string $userField, string $user, string $keyField, string $keyValue): array|null
     {
         $user = $this->authSupportUnifyUsernameAndEmail($user);
 
@@ -911,7 +911,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @param string $hash Hash string.
      * @return string|null User ID or null if not found.
      */
-    public function authSupportUserEnrollmentEnrollingUser(string $hash): ?string
+    public function authSupportUserEnrollmentEnrollingUser(string $hash): string|null
     {
         $hashTable = $this->dbSettings->getHashTable();
         $userTable = $this->dbSettings->getUserTable();
@@ -954,7 +954,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @throws Exception
      */
     public function authSupportUserEnrollmentActivateUser(
-        string $userID, ?string $password = null, ?string $rawPWField = null, ?string $rawPW = null): ?string
+        string $userID, string|null $password = null, string|null $rawPWField = null, string|null $rawPW = null): string|null
     {
         $hashTable = $this->dbSettings->getHashTable();
         $userTable = $this->dbSettings->getUserTable();
@@ -1035,7 +1035,7 @@ class DB_Auth_Handler_FileMaker_DataAPI extends DB_Auth_Common
      * @param null|string $userID User ID.
      * @return array<array-key, mixed> Array with three elements: [UserID, username, hashedpasswd].
      */
-    public function authSupportUnifyUsernameAndEmailAndGetInfo(?string $userID): array
+    public function authSupportUnifyUsernameAndEmailAndGetInfo(string|null $userID): array
     {
         if (!$userID) {
             return [null, null, null];

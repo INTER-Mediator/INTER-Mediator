@@ -23,7 +23,7 @@ interface BeforeUpdate
 {
     /**
      * Do before update to DB.
-     * @return bool|string|null
+     * @return mixed
      */
     public function doBeforeUpdateDB(): mixed;
 }

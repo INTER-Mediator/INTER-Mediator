@@ -34,7 +34,7 @@ class AppendSuffix implements DataConverter
     /** @param string|null $str
      * @return string
      */
-    function converterFromDBtoUser(?string $str): string
+    function converterFromDBtoUser(string|null $str): string
     {
         return $str . $this->appendStr;
     }
@@ -42,7 +42,7 @@ class AppendSuffix implements DataConverter
     /** @param string $str
      * @return string|null
      */
-    function converterFromUserToDB(string $str): ?string
+    function converterFromUserToDB(string $str): string|null
     {
         if (strrpos($str, $this->appendStr) === (strlen($str) - strlen($this->appendStr))) {
             return substr($str, 0, strlen($str) - strlen($this->appendStr));

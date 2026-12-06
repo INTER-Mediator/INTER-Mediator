@@ -30,7 +30,7 @@ use INTERMediator\Params;
  */
 class FileURL extends UploadingSupport implements DownloadingSupport, MediaProcessing
 {
-    private ?string $customFileName = null;
+    private string|null $customFileName = null;
 
     /**
      * Handles file upload processing, including CSV import if specified.
@@ -49,9 +49,9 @@ class FileURL extends UploadingSupport implements DownloadingSupport, MediaProce
      * @return void
      * @throws Exception If an error occurs during processing.
      */
-    public function processing(Proxy  $db, ?string $url, ?array $options, array $files, bool $noOutput, array $field,
-                               string $contextName, ?string $keyField, ?string $keyValue,
-                               ?array $dataSource, ?array $dbSpec, int $debug, ?string $customFileName): void
+    public function processing(Proxy  $db, string|null $url, array|null $options, array $files, bool $noOutput, array $field,
+                               string $contextName, string|null $keyField, string|null $keyValue,
+                               array|null $dataSource, array|null $dbSpec, int $debug, string|null $customFileName): void
     {
         $this->customFileName = $customFileName;
         $fileNames = $files['files']['name'] ?? [$files[0]['name']];
@@ -118,7 +118,7 @@ class FileURL extends UploadingSupport implements DownloadingSupport, MediaProce
      * @return string|null The base file name.
      */
     public
-    function getFileName(string $file): ?string
+    function getFileName(string $file): string|null
     {
         $fileName = basename($file);
         $qPos = strpos($fileName, "?");
@@ -153,7 +153,7 @@ class FileURL extends UploadingSupport implements DownloadingSupport, MediaProce
      * @throws Exception
      */
     private
-    function prepareErrorOut(Proxy $db, bool $noOutput, string $errorMsg)
+    function prepareErrorOut(Proxy $db, bool $noOutput, string $errorMsg): void
     {
         $db->logger->setErrorMessage($errorMsg);
         $db->processingRequest("nothing");
@@ -177,7 +177,7 @@ class FileURL extends UploadingSupport implements DownloadingSupport, MediaProce
      * @throws Exception If the path is invalid or directory creation fails.
      */
     private
-    function decideFilePath(Proxy  $db, bool $noOutput, ?array $options,
+    function decideFilePath(Proxy  $db, bool $noOutput, array|null $options,
                             string $contextName, string $keyField, string $keyValue,
                             string $targetFieldName, array $filePathInfo, int $counter): array
     {
@@ -221,7 +221,7 @@ class FileURL extends UploadingSupport implements DownloadingSupport, MediaProce
      * @return string The justified path component.
      */
     private
-    function justifyPathComponent(string $str, ?string $mode = "default"): string
+    function justifyPathComponent(string $str, string|null $mode = "default"): string
     {
         $jStr = $str;
         switch ($mode) {
@@ -255,7 +255,7 @@ class FileURL extends UploadingSupport implements DownloadingSupport, MediaProce
      * @throws Exception If an error occurs during CSV import.
      */
     private
-    function csvImportOperation(Proxy  $db, ?array $dataSource, ?array $options, ?array $dbSpec, int $debug,
+    function csvImportOperation(Proxy  $db, array|null $dataSource, array|null $options, array|null $dbSpec, int $debug,
                                 string $contextName, string $fileInfoTemp): void
     {
         $dbContext = $db->dbSettings->getDataSourceTargetArray();

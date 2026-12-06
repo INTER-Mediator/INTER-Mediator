@@ -26,5 +26,5 @@ interface AfterCopy
      * @param array<array<string, number|string|bool|null>> $result The result of copy operation.
      * @return array<array<string, number|string|bool|null>>|null The result of after copy operation.
      */
-    public function doAfterCopyInDB($result): ?array;
+    public function doAfterCopyInDB(array|null $result): array|null;
 }
