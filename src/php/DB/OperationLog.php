@@ -33,34 +33,34 @@ class OperationLog
     /** Database class log name.
      * @var string|null
      */
-    private ?string $dbClassLog;
+    private string|null $dbClassLog;
     /** Database user log name.
      * @var string|null
      */
-    private ?string $dbUserLog;
+    private string|null $dbUserLog;
     /** Database password log.
      * @var string|null
      */
-    private ?string $dbPasswordLog;
+    private string|null $dbPasswordLog;
     /** Database DSN log.
      * @var string|null
      */
-    private ?string $dbDSNLog;
+    private string|null $dbDSNLog;
     /**
      * Contexts to record.
      * @var array<array-key, mixed>|null
      */
-    private ?array $recordingContexts;
+    private array|null $recordingContexts;
     /**
      * Operations to record.
      * @var array<array-key, mixed>|null
      */
-    private ?array $recordingOperations;
+    private array|null $recordingOperations;
     /**
      * Context options.
      * @var array<array-key, mixed>|null
      */
-    private ?array $contextOptions;
+    private array|null $contextOptions;
     /** Whether to not record theme.
      * @var bool
      */
@@ -80,13 +80,13 @@ class OperationLog
     /** Access log extension class name.
      * @var string|null
      */
-    private ?string $accessLogExtensionClass;
+    private string|null $accessLogExtensionClass;
 
     /**
      * Constructor for OperationLog.
      * @param array<array-key, mixed>|null $options Context options for logging.
      */
-    public function __construct(?array $options)
+    public function __construct(array|null $options)
     {
         $this->contextOptions = $options;
         $this->accessLogLevel = Params::getParameterValue("accessLogLevel", false);
@@ -111,7 +111,7 @@ class OperationLog
      * @return void
      * @throws Exception
      */
-    public function setEntry(?array $result): void
+    public function setEntry(array|null $result): void
     {
         $access = $_GET['access'] ?? ($_POST['access'] ?? (isset($_GET['theme']) ? 'theme' : 'download'));
         if (
@@ -192,7 +192,7 @@ class OperationLog
      * @param array<array-key, mixed>|null $ar Array to convert.
      * @return string|null String representation of the array.
      */
-    private function arrayToString(?array $ar): ?string
+    private function arrayToString(array|null $ar): string|null
     {
         if (is_null($ar) || count($ar) === 0) {
             return null;

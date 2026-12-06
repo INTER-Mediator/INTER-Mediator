@@ -36,11 +36,11 @@ class SAMLAuth
     /** SAML attribute extraction rules, mapping logical names to SAML attribute keys.
      * @var array<string, string>|null
      */
-    private ?array $samlAttrRules = null;
+    private array|null $samlAttrRules = null;
     /** Additional SAML attribute rules for further validation.
      * @var array<string, string>|null
      */
-    private ?array $samlAdditionalRules = null;
+    private array|null $samlAdditionalRules = null;
 
     /** Constructor initializes the SAML authentication object with the given source.
      * @param string $authSource The SAML authentication source name.
@@ -54,7 +54,7 @@ class SAMLAuth
      * @param array<string, string>|null $value Attribute rules to use for extraction.
      * @return void
      */
-    public function setSAMLAttrRules(?array $value): void
+    public function setSAMLAttrRules(array|null $value): void
     {
         $this->samlAttrRules = $value;
     }
@@ -63,7 +63,7 @@ class SAMLAuth
      * @param array<string, string>|null $value Additional attribute rules for validation.
      * @return void
      */
-    public function setSAMLAdditionalRules(?array $value): void
+    public function setSAMLAdditionalRules(array|null $value): void
     {
         $this->samlAdditionalRules = $value;
     }
@@ -96,7 +96,7 @@ class SAMLAuth
     /** Returns all SAML attributes from the authentication object.
      * @return array<string, string>|null The SAML attributes, or null if unavailable.
      */
-    public function getAttributes(): ?array
+    public function getAttributes(): array|null
     {
         return $this->authSimple->getAttributes();
     }
@@ -104,7 +104,7 @@ class SAMLAuth
     /** Extracts values from SAML attributes according to configured rules.
      * @return array<string, string>|null Associative array of extracted attribute values, or null if no rules are set.
      */
-    public function getValuesFromAttributes(): ?array
+    public function getValuesFromAttributes(): array|null
     {
         $extArray = null;
         if ($this->samlAttrRules) {
@@ -149,7 +149,7 @@ class SAMLAuth
      * @param string|null $url Optional URL to redirect to after login.
      * @return string|null The login URL.
      */
-    public function samlLoginURL(?string $url = null): ?string
+    public function samlLoginURL(string|null $url = null): string|null
     {
         return $this->authSimple->getLoginURL($url);
     }
@@ -158,7 +158,7 @@ class SAMLAuth
      * @param string|null $url Optional URL to redirect to after logout.
      * @return string|null The logout URL.
      */
-    public function samlLogoutURL(?string $url = null): ?string
+    public function samlLogoutURL(string|null $url = null): string|null
     {
         return $this->authSimple->getLogoutURL($url);
     }

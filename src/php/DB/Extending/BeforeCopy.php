@@ -23,7 +23,7 @@ interface BeforeCopy
 {
     /**
      * Do before copy in DB.
-     * @return bool|string|null
+     * @return mixed
      */
     public function doBeforeCopyInDB(): mixed;
 }

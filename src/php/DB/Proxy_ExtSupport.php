@@ -19,15 +19,15 @@ trait Proxy_ExtSupport
     /** Data source for extended operations.
      * @var array<array<string, number|string|bool|null>>|null
      */
-    private ?array $extDataSource = null;
+    private array|null $extDataSource = null;
     /** Options for extended operations.
      * @var array<array<string, number|string|bool|null>>|null
      */
-    private ?array $extOptions = null;
+    private array|null $extOptions = null;
     /** DB spec for extended operations.
      * @var array<string, number|string|bool|null>|null
      */
-    private ?array $extDBSpec = null;
+    private array|null $extDBSpec = null;
     /** Debug level for extended operations.
      * @var int|false
      */
@@ -35,7 +35,7 @@ trait Proxy_ExtSupport
     /** Fixed key for operations.
      * @var string|null
      */
-    private ?string $fixedKey = null;
+    private string|null $fixedKey = null;
     /** Test mode flag.
      * @var bool
      */
@@ -58,7 +58,7 @@ trait Proxy_ExtSupport
      * @param string|null $key
      * @return void
      */
-    public function setFixedKey(?string $key = null): void
+    public function setFixedKey(string|null $key = null): void
     {
         $this->fixedKey = $key;
     }
@@ -78,7 +78,7 @@ trait Proxy_ExtSupport
      * @param int|false $debug
      * @return void
      */
-    public function dbInit(?array $dataSource = null, ?array $options = null, ?array $dbSpec = null, int|false $debug = false): void
+    public function dbInit(array|null $dataSource = null, array|null $options = null, array|null $dbSpec = null, int|false $debug = false): void
     {
         if (!$this->extProxy) {
             $this->extProxy = new Proxy($this->testMode);
@@ -98,7 +98,7 @@ trait Proxy_ExtSupport
      * @return array<array<string, number|string|bool|null>>|null
      * @throws Exception
      */
-    public function dbRead(string $target, ?array $query = null, ?array $sort = null, ?array $spec = null): ?array
+    public function dbRead(string $target, array|null $query = null, array|null $sort = null, array|null $spec = null): array|null
     {
         if (!$this->extProxy) {
             $this->dbInit();
@@ -118,7 +118,7 @@ trait Proxy_ExtSupport
      * @return array<array<string, number|string|bool|null>>|null
      * @throws Exception
      */
-    public function dbUpdate(string $target, ?array $query = null, ?array $data = null, ?array $spec = null): ?array
+    public function dbUpdate(string $target, array|null $query = null, array|null $data = null, array|null $spec = null): array|null
     {
         if (!$this->extProxy) {
             $this->dbInit();
@@ -137,7 +137,7 @@ trait Proxy_ExtSupport
      * @return array<array<string, number|string|bool|null>>|null
      * @throws Exception
      */
-    public function dbCreate(string $target, ?array $data = null, ?array $spec = null): ?array
+    public function dbCreate(string $target, array|null $data = null, array|null $spec = null): array|null
     {
         if (!$this->extProxy) {
             $this->dbInit();
@@ -155,7 +155,7 @@ trait Proxy_ExtSupport
      * @return array<array<string, number|string|bool|null>>|null
      * @throws Exception
      */
-    public function dbDelete(string $target, ?array $query = null, ?array $spec = null): ?array
+    public function dbDelete(string $target, array|null $query = null, array|null $spec = null): array|null
     {
         if (!$this->extProxy) {
             $this->dbInit();
@@ -173,7 +173,7 @@ trait Proxy_ExtSupport
      * @param array<array<string, number|string|bool|null|array<array<string, number|string|bool|null>>>>|array<string, number|string|bool|null>|null $spec
      * @return array<array<string, number|string|bool|null>>|null
      */
-    public function dbCopy(string $target, ?array $query = null, ?array $sort = null, ?array $spec = null): ?array
+    public function dbCopy(string $target, array|null $query = null, array|null $sort = null, array|null $spec = null): array|null
     {
         // To be implemented.
         return null;
@@ -184,7 +184,7 @@ trait Proxy_ExtSupport
      * @param array<array<string, array<array<string, bool|float|int|string|null>>|number|string|bool|null>>|array<string, number|string|bool|null>|null $spec
      * @return bool
      */
-    private function hasTarget(string $target, ?array $spec = null): bool
+    private function hasTarget(string $target, array|null $spec = null): bool
     {
         $result = false;
         $targetSpec = $spec ?? $this->extDataSource;
@@ -205,7 +205,7 @@ trait Proxy_ExtSupport
      * @return void
      * @throws Exception
      */
-    private function initializeSpec(string $target, ?array $spec): void
+    private function initializeSpec(string $target, array|null $spec): void
     {
         if ($spec && $this->hasTarget($target, $spec)) {
             $this->extProxy->initialize($spec, $this->extOptions, $this->extDBSpec, $this->extDebug, $target);
@@ -224,7 +224,7 @@ trait Proxy_ExtSupport
      * @return void
      * @throws Exception
      */
-    private function setupQuery(?array $query): void
+    private function setupQuery(array|null $query): void
     {
         if (!$query) {
             return;
@@ -259,7 +259,7 @@ trait Proxy_ExtSupport
      * @return void
      * @throws Exception
      */
-    private function setupSort(?array $sort): void
+    private function setupSort(array|null $sort): void
     {
         if (!$sort) {
             return;
@@ -289,7 +289,7 @@ trait Proxy_ExtSupport
      * @return void
      * @throws Exception
      */
-    private function setupData(?array $data): void
+    private function setupData(array|null $data): void
     {
         if (!$data) {
             return;

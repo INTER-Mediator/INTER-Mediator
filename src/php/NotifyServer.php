@@ -34,7 +34,7 @@ class NotifyServer
     /** The client ID associated with the notification session.
      * @var string|null
      */
-    private ?string $clientId = null;
+    private string|null $clientId = null;
 
     /** Initializes the NotifyServer with a DBClass and client ID.
      * Checks if the notification handler and required table exist.
@@ -42,7 +42,7 @@ class NotifyServer
      * @param string|null $clientId Client ID for this session.
      * @return bool True if initialization successful, false otherwise.
      */
-    public function initialize(DBClass $dbClass, ?string $clientId): bool
+    public function initialize(DBClass $dbClass, string|null $clientId): bool
     {
         $this->handler = null;
         $this->clientId = $clientId;
@@ -61,7 +61,7 @@ class NotifyServer
      * @param array<array-key, mixed> $data Data describing the change.
      * @return void
      */
-    private function trigger(?array $channels, string $operation, array $data): void
+    private function trigger(array|null $channels, string $operation, array $data): void
     {
         $logger = Logger::getInstance();
         if (empty($channels)) {
@@ -86,7 +86,7 @@ class NotifyServer
      * @param array<array-key, mixed> $pkArray Primary key values for the entity.
      * @return string|null Registration result or null on failure.
      */
-    public function register(string $entity, string $condition, array $pkArray): ?string
+    public function register(string $entity, string $condition, array $pkArray): string|null
     {
         Logger::getInstance()->setDebugMessage("[NotifyServer] register", 2);
         return $this->handler?->register($this->clientId, $entity, $condition, $pkArray);
@@ -98,7 +98,7 @@ class NotifyServer
      * @param array<array-key, mixed>|null $tableKeys Table keys to unregister.
      * @return bool True if successfully unregistered, false otherwise.
      */
-    public function unregister(?string $client, ?array $tableKeys): bool
+    public function unregister(string|null $client, array|null $tableKeys): bool
     {
         Logger::getInstance()->setDebugMessage("[NotifyServer] unregister", 2);
         if (!is_null($tableKeys)) {
@@ -120,7 +120,7 @@ class NotifyServer
      * @param bool $isNotify Whether to just notify or not.
      * @return void
      */
-    public function updated(?string $clientId, string $entity, array $pkArray, array $field, array $value, bool $isNotify): void
+    public function updated(string|null $clientId, string $entity, array $pkArray, array $field, array $value, bool $isNotify): void
     {
         Logger::getInstance()->setDebugMessage("[NotifyServer] updated", 2);
         if ($this->handler) {
@@ -140,7 +140,7 @@ class NotifyServer
      * @param bool $isNotify Whether to just notify or not.
      * @return void
      */
-    public function created(?string $clientId, string $entity, array $pkArray, string $pkField, array $record, bool $isNotify): void
+    public function created(string|null $clientId, string $entity, array $pkArray, string $pkField, array $record, bool $isNotify): void
     {
         Logger::getInstance()->setDebugMessage("[NotifyServer] created", 2);
         if ($this->handler) {
@@ -157,7 +157,7 @@ class NotifyServer
      * @param array<array-key, mixed> $pkArray Primary key values.
      * @return void
      */
-    public function deleted(?string $clientId, string $entity, array $pkArray): void
+    public function deleted(string|null $clientId, string $entity, array $pkArray): void
     {
         Logger::getInstance()->setDebugMessage("[NotifyServer] deleted", 2);
         if ($this->handler) {

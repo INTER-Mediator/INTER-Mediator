@@ -43,7 +43,7 @@ class IMLocale
      * Additional options, such as 'app-locale' and 'app-currency'.
      * @var array<array-key, mixed>|null
      */
-    public static ?array $options = null;
+    public static array|null $options = null;
     /**
      * Table for converting browser locale codes to standard locale codes.
      * @var array<array-key, mixed>
