@@ -49,10 +49,10 @@ class DB_PDO_SQLite_Test extends DB_PDO_Test_Common
      *
      * @param string $contextName The context name.
      * @param int $maxRecord The max record.
-     * @param ?string $subContextName The sub context name.
+     * @param string|null $subContextName The sub context name.
      * @return void
      */
-    function dbProxySetupForAccess(string $contextName, int $maxRecord, ?string $subContextName = null):void
+    function dbProxySetupForAccess(string $contextName, int $maxRecord, string|null $subContextName = null):void
     {
         $this->schemaName = "";
         $contexts = array(
@@ -222,7 +222,7 @@ class DB_PDO_SQLite_Test extends DB_PDO_Test_Common
      * @param array<array<string, number|string|bool|null>>|null $queryArray The query array.
      * @return void
      */
-    function dbProxySetupForCondition(?array $queryArray):void
+    function dbProxySetupForCondition(array|null $queryArray):void
     {
         $this->schemaName = "";
         $contextName = 'testtable';

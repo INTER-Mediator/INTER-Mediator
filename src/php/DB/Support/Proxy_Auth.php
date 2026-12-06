@@ -36,7 +36,7 @@ trait Proxy_Auth
      * @return void
      * @throws Exception
      */
-    public function collectAuthInfo(?array $options): void
+    public function collectAuthInfo(array|null $options): void
     {
         $this->dbSettings->setSAMLExpiringSeconds(Params::getParameterValue('samlExpiringSeconds', 3600));
         $this->credentialCookieDomain = Params::getParameterValue('credentialCookieDomain', "");
@@ -250,7 +250,7 @@ trait Proxy_Auth
      * @return array<array-key, mixed>
      */
     public
-    function addUser(string $username, string $password, bool $isSAML = false, ?array $attrs = null): array
+    function addUser(string $username, string $password, bool $isSAML = false, array|null $attrs = null): array
     {
         $this->logger->setDebugMessage("[Proxy_Auth][addUser] username={$username}, isSAML={$isSAML}", 2);
         $hashedPw = IMUtil::convertHashedPassword($password, $this->passwordHash, $this->alwaysGenSHA2);
@@ -292,7 +292,7 @@ trait Proxy_Auth
      * @return string|null
      */
     public
-    function authSupportGetSalt(?string $username): ?string
+    function authSupportGetSalt(string|null $username): string|null
     {
         if (is_null($username)) {
             return null;
@@ -311,7 +311,7 @@ trait Proxy_Auth
      * @return void
      */
     public
-    function saveChallenge(?string $username, string $challenge, string $clientId, string $prefix = ""): void
+    function saveChallenge(string|null $username, string $challenge, string $clientId, string $prefix = ""): void
     {
         Logger::getInstance()->setDebugMessage(
             "[Proxy_Auth][saveChallenge]user={$username}, challenge={$challenge}, clientid={$clientId}", 2);
@@ -349,7 +349,7 @@ trait Proxy_Auth
      * @return string
      */
     public
-    function generateCredential(?string $s1, ?string $s2, ?string $s3): string
+    function generateCredential(string|null $s1, string|null $s2, string|null $s3): string
     {
         return hash("sha256", $s1 . $s2 . $s3);
     }

@@ -13,6 +13,6 @@ interface AfterCreate
      * @param array<array<string, number|string|bool|null>> $result The result of create operation.
      * @return array<array<string, number|string|bool|null>>|null The result of after create operation.
      */
-    public function doAfterCreateToDB($result): ?array;
+    public function doAfterCreateToDB(array|null $result): array|null;
 
 }
