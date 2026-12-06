@@ -252,66 +252,60 @@ class FileUploader
             . "keyField={$keyField}, keyValue={$keyValue}, field=" . var_export($field, true)
             . ", files=" . var_export($files, true), 2);
 
-        $contextDef = $this->db->dbSettings->getDataSourceTargetArray();
-        $dbClass = ($contextDef['db-class'] ?? ($dbSpec['db-class'] ?? Params::getParameterValue('dbClass', '')));
-        $targetField = $field[0] ?? null;
-        $className = $this->getClassNameForMedia($dbClass, $targetField); // Decided media class name
+        try {
+            $contextDef = $this->db->dbSettings->getDataSourceTargetArray();
+            $dbClass = ($contextDef['db-class'] ?? ($dbSpec['db-class'] ?? Params::getParameterValue('dbClass', '')));
+            $targetField = $field[0] ?? null;
+            $className = $this->getClassNameForMedia($dbClass, $targetField); // Decided media class name
 
-        if (empty($files)) { // If no file is uploaded.
-            $messages = IMUtil::getMessageClassInstance();
-            $this->db->logger->setErrorMessage($messages->getMessageAs(3202));
-            $this->db->processingRequest("nothing");
-            if (!$noOutput) {
-                $this->db->finishCommunication();
-                $this->db->exportOutputDataAsJSON();
+            if (empty($files)) { // If no file is uploaded.
+                throw new Exception(IMUtil::getMessageClassInstance()->getMessageAs(3202));
             }
-            return;
-        }
 
-        // Checking the file name and extension of uploaded files before any media class processing.
-        // CSV importing files are never stored anywhere, so they are exempt from this checking.
-        if ($targetField !== "_im_csv_upload") {
-            $fileNames = $files['files']['name'] ?? [$files[0]['name'] ?? null];
-            $fileNames = is_array($fileNames) ? $fileNames : [$fileNames];
-            foreach ($fileNames as $fileName) {
-                $filePathInfo = pathinfo(IMUtil::removeNull(basename(strval($fileName))));
-                if (!self::isPermittedUploadFile($filePathInfo, $options)) {
-                    $this->db->logger->setErrorMessage("The file extension isn't permitted.");
-                    $this->db->processingRequest("nothing");
-                    if (!$noOutput) {
-                        $this->db->finishCommunication();
-                        $this->db->exportOutputDataAsJSON();
+            // Checking the file name and extension of uploaded files before any media class processing.
+            // CSV importing files are never stored anywhere, so they are exempt from this checking.
+            if ($targetField !== "_im_csv_upload") {
+                $fileNames = $files['files']['name'] ?? [$files[0]['name'] ?? null];
+                $fileNames = is_array($fileNames) ? $fileNames : [$fileNames];
+                foreach ($fileNames as $fileName) {
+                    $filePathInfo = pathinfo(IMUtil::removeNull(basename(strval($fileName))));
+                    if (!self::isPermittedUploadFile($filePathInfo, $options)) {
+                        throw new Exception(IMUtil::getMessageClassInstance()->getMessageAs(3213));
                     }
-                    return;
                 }
             }
-        }
 
-        // Getting the custom file name settings from context definition
-        $customFileName = null;
-        if (isset($contextDef['file-upload'])) {
-            foreach ($contextDef['file-upload'] as $uploadDef) {
-                if (isset($uploadDef['field']) && isset($uploadDef['file-name'])
-                    && $uploadDef['field'] === $targetField) {
-                    $customFileName = $uploadDef['file-name'];
+            // Getting the custom file name settings from context definition
+            $customFileName = null;
+            if (isset($contextDef['file-upload'])) {
+                foreach ($contextDef['file-upload'] as $uploadDef) {
+                    if (isset($uploadDef['field']) && isset($uploadDef['file-name'])
+                        && $uploadDef['field'] === $targetField) {
+                        $customFileName = $uploadDef['file-name'];
+                    }
                 }
             }
-        }
-        // Handling the custom file name
-        if (!is_null($customFileName)) {
-            $this->db->dbSettings->addExtraCriteria($keyField, "=", $keyValue);
-            $this->db->processingRequest("read");
-            $currentRecord = ($this->db->getDatabaseResult())[0] ?? [];
-            $this->db->logger->setDebugMessage(
-                "[FileUploader::processingWithParameters] Current record: " . var_export($currentRecord, true), 2);
-            $customFileName = IMUtil::templating($customFileName, $currentRecord);
-        }
-        $this->db->logger->setDebugMessage("[FileUploader::processingWithParameters] customFileName=" . $customFileName, 2);
+            // Handling the custom file name
+            if (!is_null($customFileName)) {
+                $this->db->dbSettings->addExtraCriteria($keyField, "=", $keyValue);
+                $this->db->processingRequest("read");
+                $currentRecord = ($this->db->getDatabaseResult())[0] ?? [];
+                $this->db->logger->setDebugMessage(
+                    "[FileUploader::processingWithParameters] Current record: " . var_export($currentRecord, true), 2);
+                $customFileName = IMUtil::templating($customFileName, $currentRecord);
+                $filePathInfo = pathinfo($customFileName);
+                if (!self::isPermittedUploadFile($filePathInfo, $options)) {
+                    throw new Exception(IMUtil::getMessageClassInstance()->getMessageAs(3214,[$customFileName]));
+                }
+                $this->db->logger->setDebugMessage("[FileUploader::processingWithParameters] customFileName=" . $customFileName, 2);
+            }
 
-        // Instantiating the media class object and call the processing method.
-        $className = "INTERMediator\\Media\\{$className}"; // Instantiated media class object.
-        $this->db->logger->setDebugMessage("Instantiate the class '{$className}'", 2);
-        if (class_exists($className) && is_subclass_of($className, MediaProcessing::class)) {
+            // Instantiating the media class object and call the processing method.
+            $className = "INTERMediator\\Media\\{$className}"; // Instantiated media class object.
+            $this->db->logger->setDebugMessage("Instantiate the class '{$className}'", 2);
+            if (!class_exists($className) || !is_subclass_of($className, MediaProcessing::class)) {
+                throw new Exception("The class '{$className}' isn't a subclass of MediaProcessing.");
+            }
             $mediaClassObj = new $className();
             $mediaClassObj->processing($this->db, null, $options, $files, $noOutput, $field,
                 $contextName, $keyField, $keyValue, $dataSource, $dbSpec, $debug, $customFileName);
@@ -320,8 +314,8 @@ class FileUploader
                     $this->dbresult = $this->db->outputOfProcessing['dbresult'];
                 }
             }
-        } else {
-            $this->db->logger->setErrorMessage("[INTER-Mediator] The media handling class doesn't extend the MediaProcessing class.");
+        } catch (Exception $e) {
+            $this->db->logger->setErrorMessage($e->getMessage());
             $this->db->processingRequest("nothing");
             if (!$noOutput) {
                 $this->db->finishCommunication();

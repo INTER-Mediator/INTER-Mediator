@@ -272,9 +272,9 @@ class DB_Auth_Handler_PDO extends DB_Auth_Common
 
     /** Handles OAuth user authentication.
      * @param array<string, string> $keyValues Key-value pairs for user authentication.
-     * @return ?bool True if user is created, false if user is reused, null on error.
+     * @return bool|null True if user is created, false if user is reused, null on error.
      */
-    public function authSupportOAuthUserHandling(array $keyValues): ?bool
+    public function authSupportOAuthUserHandling(array $keyValues): bool|null
     {
         $userTable = $this->dbSettings->getUserTable();
         if (!$this->pdoDB->setupConnection()) { //Establish the connection

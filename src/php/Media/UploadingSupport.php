@@ -47,24 +47,11 @@ abstract class UploadingSupport
         $db->logger->setDebugMessage("[UploadingSupport::processingFile] filePartialPath={$filePartialPath}", 2);
 
         $dbProxyContext = $db->dbSettings->getDataSourceTargetArray();
-//        if (isset($dbProxyContext['file-upload'])) {
-//            foreach ($dbProxyContext['file-upload'] as $item) {
-//                if (isset($item['field']) && !isset($item['context'])) {
-//                    $targetFieldName = $item['field'];
-//                }
-//            }
-//        }
-
-//        $db->logger->setDebugMessage("[UploadingSupport::processingFile] targetFieldName={$targetFieldName}", 2);
-
         $db->dbSettings->addExtraCriteria($keyField, "=", $keyValue);
         $db->dbSettings->setFieldsRequired(array($targetFieldName));
         $db->dbSettings->setValue(array($filePartialPath));
         $db->processingRequest("update"/*,true*/);
         $dbProxyRecord = $db->getDatabaseResult();
-
-//        $db->logger->setDebugMessage("[UploadingSupport::processingFile] dbProxyRecord=" . var_export($dbProxyRecord, true), 2);
-//        $db->logger->setDebugMessage("[UploadingSupport::processingFile] dbProxyContext=" . var_export($dbProxyContext, true), 2);
 
         $db->addOutputData('dbresult', $filePath);
         $db->finishCommunication();
