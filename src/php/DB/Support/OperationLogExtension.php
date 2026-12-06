@@ -19,14 +19,14 @@ abstract class OperationLogExtension
      * Result array containing operation results or null if not set.
      * @var array<array-key, mixed>|null
      */
-    protected ?array $result;
+    protected array|null $result;
 
     /**
      * Constructor for OperationLogExtension.
      * @param Proxy $proxy Proxy object for database operations.
      * @param array<array-key, mixed>|null $result Result array for operation results (optional).
      */
-    public function __construct(Proxy $proxy, ?array $result = null)
+    public function __construct(Proxy $proxy, array|null $result = null)
     {
         $this->proxy = $proxy;
         $this->result = $result;

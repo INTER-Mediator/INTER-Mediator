@@ -23,7 +23,7 @@ interface BeforeRead
 {
     /**
      * Do before read from DB.
-     * @return bool|string|null
+     * @return mixed
      */
     public function doBeforeReadFromDB(): mixed;
 }

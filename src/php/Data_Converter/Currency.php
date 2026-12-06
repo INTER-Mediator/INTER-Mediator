@@ -39,7 +39,7 @@ class Currency extends NumberBase
     /** @param string|null $str
      * @return string
      */
-    function converterFromDBtoUser(?string $str): string
+    function converterFromDBtoUser(string|null $str): string
     {
         return $this->currencyMark . number_format((float)$str, $this->d, $this->decimalMark, $this->thSepMark);
     }
@@ -47,7 +47,7 @@ class Currency extends NumberBase
     /** @param string $str
      * @return string|null
      */
-    function converterFromUserToDB(string $str): ?string
+    function converterFromUserToDB(string $str): string|null
     {
         $normalized = str_replace($this->thSepMark, '', mb_convert_kana($str, 'n'));
         $numberString = '';

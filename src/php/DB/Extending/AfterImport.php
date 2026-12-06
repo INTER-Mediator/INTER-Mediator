@@ -26,5 +26,5 @@ interface AfterImport
      * @param array<array<string, number|string|bool|null>> $result The result of import operation.
      * @return array<array<string, number|string|bool|null>>|null The result of after import operation.
      */
-    public function doAfterImportToDB($result): ?array;
+    public function doAfterImportToDB(array|null $result): array|null;
 }

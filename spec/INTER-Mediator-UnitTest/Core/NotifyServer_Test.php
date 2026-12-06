@@ -17,7 +17,7 @@ class NotifyServer_Test extends TestCase
      * @param array<int, mixed>|null $channels The channels that the mocked handler returns for registered matches.
      * @return NotifyServer The initialized NotifyServer instance.
      */
-    private function createNotifyServer(?array $channels): NotifyServer
+    private function createNotifyServer(array|null $channels): NotifyServer
     {
         $handler = $this->createMock(DB_Notification_Common::class);
         $handler->method('isExistRequiredTable')->willReturn(true);
@@ -51,7 +51,7 @@ class NotifyServer_Test extends TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('noChannelsProvider')]
-    public function testUpdatedWithoutChannels(?array $channels): void
+    public function testUpdatedWithoutChannels(array|null $channels): void
     {
         $this->createNotifyServer($channels)->updated('client-1', 'person', [1], ['name'], ['A'], false);
         $this->assertNoTriggerCall();
@@ -64,7 +64,7 @@ class NotifyServer_Test extends TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('noChannelsProvider')]
-    public function testCreatedWithoutChannels(?array $channels): void
+    public function testCreatedWithoutChannels(array|null $channels): void
     {
         $this->createNotifyServer($channels)->created('client-1', 'person', [1], 'id', ['id' => 1], false);
         $this->assertNoTriggerCall();
@@ -77,7 +77,7 @@ class NotifyServer_Test extends TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('noChannelsProvider')]
-    public function testDeletedWithoutChannels(?array $channels): void
+    public function testDeletedWithoutChannels(array|null $channels): void
     {
         $this->createNotifyServer($channels)->deleted('client-1', 'person', [1]);
         $this->assertNoTriggerCall();
@@ -194,7 +194,7 @@ class NotifyServer_Test extends TestCase
         $handler = $this->createMock(DB_Notification_Common::class);
         $handler->method('isExistRequiredTable')->willReturn(true);
         $handler->expects($this->exactly(2))->method('unregister')
-            ->willReturnCallback(function (?string $client, ?array $tableKeys): bool {
+            ->willReturnCallback(function (string|null $client, array|null $tableKeys): bool {
                 static $call = 0;
                 $call++;
                 $this->assertSame('client-1', $client);
