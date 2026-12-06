@@ -26,5 +26,5 @@ interface AfterUpdate
      * @param array<array<string, number|string|bool|null>> $result The result of update operation.
      * @return array<array<string, number|string|bool|null>>|null The result of after update operation.
      */
-    public function doAfterUpdateToDB($result): ?array;
+    public function doAfterUpdateToDB(array|null $result): array|null;
 }

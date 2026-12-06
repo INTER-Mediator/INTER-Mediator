@@ -32,7 +32,7 @@ class DefinitionChecker
      * @param array<array-key, mixed>|null $dbSpecification Database specification.
      * @return string Aggregated error or warning messages.
      */
-    public function checkDefinitions(?array $dataSource, ?array $options, ?array $dbSpecification): string
+    public function checkDefinitions(array|null $dataSource, array|null $options, array|null $dbSpecification): string
     {
         $allMessage = '';
         if ($dataSource === NULL) {
@@ -59,7 +59,7 @@ class DefinitionChecker
      * @param array<array-key, mixed> $prohibit The prohibited keywords and structure.
      * @return void
      */
-    public function checkDefinition(?array $definition, array $prohibit): void
+    public function checkDefinition(array|null $definition, array $prohibit): void
     {
         $this->message = '';
         if ($definition === NULL) {

@@ -48,7 +48,7 @@ class ServiceServerProxy
     /** Path to the forever log file, from params.php.
      * @var string|null
      */
-    private ?string $foreverLog;
+    private string|null $foreverLog;
     /** Path of a Key file for wss protocol, from params.php.
      * @var string
      */
@@ -72,7 +72,7 @@ class ServiceServerProxy
     /** Cached version code of the service server.
      * @var string|null
      */
-    private ?string $ssVersionCode = null;
+    private string|null $ssVersionCode = null;
     /** Whether the boot sequence of the service server has already been tried.
      * @var bool
      */
@@ -242,7 +242,7 @@ class ServiceServerProxy
      * @param array<array-key, mixed>|null $postData Data to be sent with the request.
      * @return string|bool Response from the server, or false on failure.
      */
-    private function callServer(string $path, ?array $postData = null): string|bool
+    private function callServer(string $path, array|null $postData = null): string|bool
     {
         $url = "{$this->paramsHost}:{$this->paramsPort}/{$path}";
         $ch = curl_init($url);

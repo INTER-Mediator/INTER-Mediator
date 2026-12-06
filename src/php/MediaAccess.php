@@ -34,19 +34,19 @@ class MediaAccess
     /** Target key field extracted from the request (set by analyzeTarget).
      * @var string|null
      */
-    private ?string $targetKeyField;    // set with the analyzeTarget method.
+    private string|null $targetKeyField;    // set with the analyzeTarget method.
     /** Target key value extracted from the request (set by analyzeTarget).
      * @var string|null
      */
-    private ?string $targetKeyValue;  // set with the analyzeTarget method.
+    private string|null $targetKeyValue;  // set with the analyzeTarget method.
     /** Target context name extracted from the request (set by analyzeTarget).
      * @var string|null
      */
-    private ?string $targetContextName = null;  // set with the analyzeTarget method.
+    private string|null $targetContextName = null;  // set with the analyzeTarget method.
     /** Authenticated user from cookie (set by checkAuthentication).
      * @var string|null
      */
-    private ?string $cookieUser = null;    // set with the checkAuthentication method.
+    private string|null $cookieUser = null;    // set with the checkAuthentication method.
     /** Access log level setting.
      * @var int
      */
@@ -114,7 +114,7 @@ class MediaAccess
      * @return void
      * @throws Exception If processing fails.
      */
-    public function processing(Proxy $dbProxyInstance, ?array $options, string $file): void
+    public function processing(Proxy $dbProxyInstance, array|null $options, string $file): void
     {
         $this->dbProxyInstance = $dbProxyInstance;
         $this->thrownException = false;
@@ -150,7 +150,7 @@ class MediaAccess
                 $this->errorHandling($erMessage);
                 $this->exitAsError(200);
             }
-            $target = strval($isURL ? $file : "{$mediaRootDir}/{$file}");
+            $target = $isURL ? $file : "{$mediaRootDir}/{$file}";
             // Analyze the target variable if it contains a context name and key parameters.
             $analyzeResult = $this->analyzeTarget($target);  // Check the context name and key fields.
             if ($analyzeResult) {
@@ -289,7 +289,7 @@ class MediaAccess
      * @param array<array-key, mixed>|null $options Options of the definition file.
      * @return bool True if permitted.
      */
-    private function isPermittedProcessingClass(string $className, ?array $options): bool
+    private function isPermittedProcessingClass(string $className, array|null $options): bool
     {
         $className = ltrim($className, '\\');
         if ($className === '' || !preg_match('/^[A-Za-z_][A-Za-z0-9_\\\\]*$/', $className)) {
@@ -329,7 +329,7 @@ class MediaAccess
      * @param array<array-key, mixed>|null $options Options of the definition file.
      * @return bool True if permitted.
      */
-    private function isPermittedURL(string $target, Proxy $dbProxyInstance, ?array $options): bool
+    private function isPermittedURL(string $target, Proxy $dbProxyInstance, array|null $options): bool
     {
         // Reject characters that might make the URL parser and the HTTP client interpret the host differently.
         if (preg_match('/[\x00-\x20\x7f\\\\]/', $target)) {
@@ -481,7 +481,7 @@ class MediaAccess
      * @return string Authentication result ('context_auth', 'no_auth', 'field_user', 'field_group').
      * @throws Exception If authentication fails.
      */
-    private function checkAuthentication(Proxy $dbProxyInstance, ?array $options): string
+    private function checkAuthentication(Proxy $dbProxyInstance, array|null $options): string
     {
         $contextDef = $dbProxyInstance->dbSettings->getDataSourceTargetArray();
         $isContextAuth = (isset($contextDef['authentication']) && (isset($contextDef['authentication']['all'])
