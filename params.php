@@ -261,10 +261,10 @@ $inactivatingOnFails = false; // false means no inactivating on fails. An intege
 $notUseServiceServer = true;  // Default is TRUE!. It has to set false to work every feature with Service Server.
 /*
 $activateClientService = true; // Default is FLASE!.
-$serviceServerProtocol = "ws";  // The Service Server url components to connect from a client.
-$serviceServerHost = "localhost";    // "" for the host name the browser accesses.
-$serviceServerPort = "11478";
-$serviceServerKey = "";  // Path of Key file for wss protocol **** wss protocol doesn't work so far.
+$serviceServerProtocol = "ws";  // The Service Server url components to connect from a client. Usually "ws" or "wss".
+$serviceServerHost = "localhost";    // The Service server host name. "" for the host name the browser accesses.
+$serviceServerPort = "11472";   // The service server port number.
+$serviceServerKey = "";  // Path of Key file for wss protocol
 $serviceServerCert = ""; // Path of Cert file for wss protocol
 $serviceServerCA = ""; // Path of CA file for wss protocol
 $serviceServerConnect = "http://localhost"; // The Service Server host name to connect from the INTER-Mediator server
