@@ -3,15 +3,7 @@
 namespace INTERMediator\Auth\OAuth;
 
 use Exception;
-use INTERMediator\DB\Proxy;
 use INTERMediator\IMUtil;
-use Jose\Component\Core\AlgorithmManager;
-use Jose\Component\Core\JWKSet;
-use Jose\Component\Signature\Algorithm\ES256;
-use Jose\Component\Signature\Algorithm\RS256;
-use Jose\Component\Signature\JWSVerifier;
-use Jose\Component\Signature\Serializer\CompactSerializer;
-use Jose\Component\Signature\Serializer\JWSSerializerManager;
 
 /*
  * https://developers.google.com/identity/openid-connect/openid-connect?hl=ja

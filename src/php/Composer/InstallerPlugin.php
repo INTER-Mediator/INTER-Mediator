@@ -202,7 +202,7 @@ class InstallerPlugin implements PluginInterface, EventSubscriberInterface
                 } else {
                     // macOS / Linux: download, verify the checksum, then run the pnpm installer.
                     $scriptPath = self::downloadVerifiedPnpmInstaller($io, false);
-                    $preScript = self::isRunningInDocker() ? '$HOME/.shrc SHELL="$(which sh)" ' : '';
+                    $preScript = self::isRunningInDocker() ? 'ENV="$HOME/.shrc" SHELL="$(command -v sh)" ' : '';
                     self::executeCommand($io, $baseDir, $preScript . 'sh ' . escapeshellarg($scriptPath));
                     self::executeCommand($io, $baseDir, "{$pnpmPath} ci");
                 }
