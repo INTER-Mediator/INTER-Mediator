@@ -5,7 +5,6 @@ namespace INTERMediator\Auth\OAuth;
 use DateInterval;
 use DateTime;
 use Exception;
-use INTERMediator\DB\Proxy;
 use INTERMediator\IMUtil;
 
 /**
@@ -139,7 +138,7 @@ class MyNumberCardAdapter extends ProviderAdapter
         if (count($storedVerifiers) < 1) {
             throw new Exception("Verifier value isn't stored.");
         }
-        $verifier = $storedVerifiers[0]; // Maybe 0 or 1 elements. The first element has to be latest one.
+        $verifier = explode("\n", $storedVerifiers[0])[0]; // Maybe 0 or 1 elements. The first element has to be latest one.
 
         $cAssertion = $this->createJWT(json_encode([
             'iss' => (string)$this->clientId,

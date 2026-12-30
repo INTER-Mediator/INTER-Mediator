@@ -3,7 +3,6 @@
 namespace INTERMediator\Auth\OAuth;
 
 use Exception;
-use INTERMediator\DB\Proxy;
 use INTERMediator\IMUtil;
 
 /**
