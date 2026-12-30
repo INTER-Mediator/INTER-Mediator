@@ -189,7 +189,11 @@ abstract class ProviderAdapter
      */
     public function getBackURL(): string|null
     {
-        return $this->retrieveCode($this->stateValue, "@backurl@")[0] ?? null;
+        $urls = $this->retrieveCode($this->stateValue, "@backurl@");
+        if ($urls) {
+            return $urls[0];
+        }
+        return null;
     }
 
     /** Returns a user information array from the provider.
@@ -269,8 +273,8 @@ abstract class ProviderAdapter
      * @return mixed The response from the server
      * @throws Exception If there is an error with the request
      */
-    protected function communication(string  $url,
-                                     bool    $isPost = false,
+    protected function communication(string      $url,
+                                     bool        $isPost = false,
                                      array|null  $params = null,
                                      string|null $access_token = null): mixed
     {
@@ -473,14 +477,14 @@ abstract class ProviderAdapter
         $dbProxy = new Proxy(true);
         // Initialize the Proxy instance
         $dbProxy->initialize(null, null, ['db-class' => 'PDO'], $this->debugMode ? 2 : false);
-        // Retrieve the stored challenge from the database
+        // Retrieve the stored challenge from the database with an array of [$hashValue, $userId].
         $challenges = $dbProxy->authDbClass->authHandler->authSupportRetrieveChallenge(
             "0", substr($key, 0, 64), true, $prefix, true);
         // Split the retrieved challenge into an array
         if (is_array($challenges)) {
             $challenges = $challenges[0];
         }
-        return [$challenges];
+        return explode("\n", $challenges);
     }
 
     /** Retrieves the stored authorization code from the internal database.
