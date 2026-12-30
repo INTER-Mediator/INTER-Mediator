@@ -489,7 +489,7 @@ Ver.6 (November 21, 2020)
 - data-im-format attribute can specify the value 'datetimelocal' and 'timelocal' for type is 'datetime-local' and 'time'
   of INPUT tag element. These are for following timezones.
 - Amazon S3 can set as the container of media files. The context definition in definition file might have the 'file-upload'
-  entries and the 'container' key can have the value "S3". The paramters for accessing S3 is defined in the params.php.
+  entries and the 'container' key can have the value "S3". The parameters for accessing S3 is defined in the params.php.
 - [BUG FIX] After the password of ldap user is changed, propagation of the new password is improved.
 - [BUG FIX] Buttons on pagination (ex. Insert...) was disappeared in case of clicking Insert button on related context.
 - [BUG FIX] Cache mode did't work. This bug is added after branching 6(master) and 5.x.

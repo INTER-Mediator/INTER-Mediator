@@ -14,10 +14,22 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
+      - name: Determine PHP version from branch name
+        id: php-version
+        shell: bash
+        env:
+          BRANCH_NAME: ${{ github.event_name == 'pull_request' && github.base_ref || github.ref_name }}
+        run: |
+          if [[ "$BRANCH_NAME" =~ PHP([0-9]+\.[0-9]+) ]]; then
+            echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=8.6" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup PHP
         uses: ./.github/actions/setup-php
         with:
-          php-version: '8.6'
+          php-version: ${{ steps.php-version.outputs.version }}
 
       - name: Install phpcs-security-audit
         run: |
