@@ -139,6 +139,22 @@ exports.config = {
       const retries = options.retries || 3
       let lastError
 
+      // The navigator update button reloads the page by location.reload(),
+      // and the beforeunload handler of INTER-Mediator opens the leave-site
+      // confirmation if any task remains in the queue. chromedriver can not
+      // handle the beforeunload dialog at all, so the handler is removed
+      // before clicking as a safety net.
+      await browser.execute(() => {
+        if (typeof INTERMediatorLib !== 'undefined' && INTERMediatorLib.eventInfos) {
+          INTERMediatorLib.eventInfos.forEach((info) => {
+            if (info.event === 'beforeunload') {
+              info.node.removeEventListener(info.event, info.function)
+            }
+          })
+        }
+      }).catch(() => {
+      })
+
       for (let i = 0; i < retries; i++) {
         try {
           await this.waitForExist({timeout})
@@ -165,10 +181,16 @@ exports.config = {
     const outDir = path.resolve(process.cwd(), 'artifacts')
     fs.mkdirSync(outDir, {recursive: true})
 
-    const safeName = `${test.parent}-${test.title}`.replace(/[^a-zA-Z0-9._-]+/g, '_')
-    await browser.saveScreenshot(path.join(outDir, `${safeName}.png`))
-    const html = await browser.getPageSource()
-    fs.writeFileSync(path.join(outDir, `${safeName}.html`), html)
+    try {
+      const safeName = `${test.parent}-${test.title}`.replace(/[^a-zA-Z0-9._-]+/g, '_')
+      await browser.saveScreenshot(path.join(outDir, `${safeName}.png`))
+      const html = await browser.getPageSource()
+      fs.writeFileSync(path.join(outDir, `${safeName}.html`), html)
+    } catch (e) {
+      // The beforeunload dialog can block the screenshot, and it is just
+      // a diagnostic artifact, so the hook error should not fail tests.
+      console.log('afterTest artifact capture failed: ' + e.message)
+    }
   }, //
 // =====
 // Hooks

@@ -504,8 +504,8 @@ packages:
     resolution: {integrity: sha512-7qOnrAF+3o+bg0ijqIoxsXloCQZ9sG9o8Jt9btg4NiyC6mRIQoqxnQBDo0M/v4ZnmAaz/hSCDvQNU0Y/7baNZA==}
     engines: {node: '>=18'}
 
-  '@zip.js/zip.js@2.27.0':
-    resolution: {integrity: sha512-l+MBRJNN6a4wt2sVc/8Hl9kh/RqI2N9XZ1YxjB9o9OoJR8dTQpLITZrxYWfBe3cTYAIPhhe7rGLtcv/0A02LPg==}
+  '@zip.js/zip.js@2.28.1':
+    resolution: {integrity: sha512-jjCZcxr1v5T+JqNSJM+/YigC41JRMQmXra97eAlSC3O1hVL0Om25Fs8/iBaHu96s2xEibBM+QHQWaIfbbF4cRA==}
     engines: {bun: '>=0.7.0', deno: '>=1.0.0', node: '>=18.0.0'}
 
   abort-controller@3.0.0:
@@ -671,8 +671,8 @@ packages:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
 
-  chardet@2.2.0:
-    resolution: {integrity: sha512-rddelWYNPRrXq6PtNEN2S3f6t9ILzvqaN5pVgi4kqt9jHQaXIial9PznB5iSPVlQSLNaaH22ItWz3EJtQ10+OA==}
+  chardet@2.2.1:
+    resolution: {integrity: sha512-ItKNBi/dUYcWB6Ys3btYdzcHppP95pi73S10dz3IZeDiGb4Y/Lld1ZcUX0zDCRuSSvbCKc93hnll0KVv331zGA==}
 
   cheerio-select@2.1.0:
     resolution: {integrity: sha512-9v9kG0LvzrlcungtnJtpGNxY+fzECQKhK4EGJX2vByejiMX84MFNQw4UxPJl3bFbTMw+Dfs37XaIkCwTZfLh4g==}
@@ -1102,8 +1102,8 @@ packages:
       '@types/node':
         optional: true
 
-  ip-address@10.7.7:
-    resolution: {integrity: sha512-He15rAs4jip5AEAz7XM9L+S6Y8LBMIDj6YewbYuJfmDnOCKWb+3TLOGnHFBTAIW7wpm5ohtZ+Xyo5PEaG+O2vQ==}
+  ip-address@10.7.8:
+    resolution: {integrity: sha512-+8FnKCMojco38ZaIPeXH3tuGvPugGeu9qn3047/yst8m7wfd4B9H4rXTi9rD3hRTIQqYEj8EAea0MpBHR0m6Lg==}
     engines: {node: '>= 12'}
 
   is-arrayish@0.2.1:
@@ -1649,8 +1649,8 @@ packages:
     resolution: {integrity: sha512-MpUEN2OodtUzxvKQl72cUF7RQ5EiHsGvSsVG0ia9c5RbWGL2CI4C7EpPS8UTBIplnlzZiNuV56w+FuNxy3ty2Q==}
     engines: {node: '>=10'}
 
-  tar-fs@3.1.4:
-    resolution: {integrity: sha512-S0lrlrJkynj6otwBGsd+1YHWvbgac42+LeHavSzgokehNdiRg1D4eGFDi1cceiG1fQlSTnnss+agdRQl5Bb1DA==}
+  tar-fs@3.1.5:
+    resolution: {integrity: sha512-EoQlWbm5TU2glM7XgYARTBHKSdT7uDhvTgFxA/W5zMwUWntlCmQ8PiciH0zfwKrdw/jhWbnxf8HliJPNBtR3wg==}
 
   tar-stream@3.3.0:
     resolution: {integrity: sha512-rQZZfW2Q4YDCFJyP8KFDG+gfMzcOHaMYq0gb9jzH2gsK0P5qXVpu+UoKE1qaZcs3/R6QVkJr2228nlZoM1V5PA==}
@@ -1979,7 +1979,7 @@ snapshots:
 
   '@inquirer/external-editor@1.0.3(@types/node@26.6.12)':
     dependencies:
-      chardet: 2.2.0
+      chardet: 2.2.1
       iconv-lite: 0.7.3
     optionalDependencies:
       '@types/node': 26.6.12
@@ -2106,7 +2106,7 @@ snapshots:
       progress: 2.0.3
       proxy-agent: 6.5.0(supports-color@8.1.1)
       semver: 7.8.6
-      tar-fs: 3.1.4(bare-buffer@3.7.4)
+      tar-fs: 3.1.5(bare-buffer@3.7.4)
       yargs: 17.7.3
     transitivePeerDependencies:
       - bare-abort-controller
@@ -2377,7 +2377,7 @@ snapshots:
     dependencies:
       '@wdio/logger': 9.18.0
 
-  '@zip.js/zip.js@2.27.0': {}
+  '@zip.js/zip.js@2.28.1': {}
 
   abort-controller@3.0.0:
     dependencies:
@@ -2519,7 +2519,7 @@ snapshots:
 
   chalk@5.6.2: {}
 
-  chardet@2.2.0: {}
+  chardet@2.2.1: {}
 
   cheerio-select@2.1.0:
     dependencies:
@@ -2715,7 +2715,7 @@ snapshots:
   edgedriver@6.3.1(supports-color@8.1.1):
     dependencies:
       '@wdio/logger': 9.33.1
-      '@zip.js/zip.js': 2.27.0
+      '@zip.js/zip.js': 2.28.1
       decamelize: 6.0.1
       edge-paths: 3.0.5
       http-proxy-agent: 7.0.2(supports-color@8.1.1)
@@ -2901,7 +2901,7 @@ snapshots:
   geckodriver@6.1.1(supports-color@8.1.1):
     dependencies:
       '@wdio/logger': 9.18.0
-      '@zip.js/zip.js': 2.27.0
+      '@zip.js/zip.js': 2.28.1
       decamelize: 6.0.1
       http-proxy-agent: 7.0.2(supports-color@8.1.1)
       https-proxy-agent: 7.0.6(supports-color@8.1.1)
@@ -3025,7 +3025,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.12
 
-  ip-address@10.7.7: {}
+  ip-address@10.7.8: {}
 
   is-arrayish@0.2.1: {}
 
@@ -3504,7 +3504,7 @@ snapshots:
 
   socks@2.8.11:
     dependencies:
-      ip-address: 10.7.7
+      ip-address: 10.7.8
       smart-buffer: 4.2.0
 
   source-map@0.6.1:
@@ -3583,7 +3583,7 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  tar-fs@3.1.4(bare-buffer@3.7.4):
+  tar-fs@3.1.5(bare-buffer@3.7.4):
     dependencies:
       pump: 3.0.4
       tar-stream: 3.3.0(bare-buffer@3.7.4)

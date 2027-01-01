@@ -9,7 +9,10 @@ module.exports = class IMPage {
    */
   async open(path,isNewWindow=false)  {
     if(isNewWindow){
-      await browser.newWindow(path)
+      // browser.newWindow() does not resolve relative URLs against baseUrl
+      // unlike browser.url(), so build an absolute URL here.
+      const absUrl = new URL(path, browser.options.baseUrl).href
+      return browser.newWindow(absUrl)
     }
     return browser.url(path)
   }
@@ -19,6 +22,52 @@ module.exports = class IMPage {
       window.document.title = title
       return true
     }, title)
+  }
+
+  /**
+   * Waits until INTER-Mediator's task queue is empty, which means all
+   * pending saves and reads are finished. Navigating away while the queue
+   * is not empty triggers the beforeunload dialog and blocks the session.
+   */
+  async waitForTasksFinished(timeout = 15000) {
+    const isQueueEmpty = async () => {
+      try {
+        return await browser.execute(() => {
+          return typeof IMLibQueue === 'undefined' || IMLibQueue.tasks.length === 0
+        })
+      } catch (e) {
+        return false
+      }
+    }
+    // A task is queued asynchronously after a response is processed, so
+    // a momentary empty queue does not mean the work is finished. The
+    // queue is required to stay empty for a while before navigating.
+    await browser.waitUntil(async () => {
+      if (!(await isQueueEmpty())) {
+        return false
+      }
+      await browser.pause(700)
+      return await isQueueEmpty()
+    }, {timeout, interval: 300, timeoutMsg: 'INTER-Mediator task queue was not empty in time'})
+  }
+
+  /**
+   * Removes the beforeunload event handlers of INTER-Mediator. chromedriver
+   * can not handle the beforeunload dialog at all, and once it opens every
+   * following command fails. This is a safety net before navigating away.
+   */
+  async removeBeforeUnloadHandler() {
+    await browser.execute(() => {
+      if (typeof INTERMediatorLib !== 'undefined' && INTERMediatorLib.eventInfos) {
+        INTERMediatorLib.eventInfos.forEach((info) => {
+          if (info.event === 'beforeunload') {
+            info.node.removeEventListener(info.event, info.function)
+          }
+        })
+      }
+    }).catch(() => {
+      // The browser context can be unavailable, and it is just a safety net.
+    })
   }
   /**
    * define selectors using getter methods

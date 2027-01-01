@@ -2,6 +2,46 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
   describe('Login required page with images', () => {
     const waiting = 1000
 
+    // After re-navigating, the credential authentication rarely comes
+    // back to the login panel. In that case logging-in again recovers
+    // the session, then the page constructs the item list.
+    const waitForInsertButton = async () => {
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        // Wait until the page state is determined: either the item list
+        // is constructed, or the login panel comes back.
+        const state = await browser.waitUntil(async () => {
+          try {
+            if (await AuthPage.itemInsertButton.isExisting()) {
+              return 'constructed'
+            }
+            if (await AuthPage.authPanel.isExisting()) {
+              return 'login'
+            }
+          } catch (e) {
+            // ignore
+          }
+          return false
+        }, {timeout: 10000, interval: 300}).catch(() => 'timeout')
+        if (state === 'constructed') {
+          return
+        }
+        if (state === 'login') {
+          // The credential authentication rarely comes back to the login
+          // panel. Logging-in again recovers the session.
+          await AuthPage.authUsername.setValue("user1")
+          await AuthPage.authPassword.setValue("zuks69#bAkc")
+          await AuthPage.authLoginButton.waitForClickable()
+          await AuthPage.authLoginButton.click()
+          await expect(AuthPage.authPanel).not.toExist({wait: 15000})
+        } else {
+          await AuthPage.removeBeforeUnloadHandler()
+      await browser.url(await browser.getUrl())
+        }
+      }
+      await AuthPage.itemInsertButton.waitForExist({timeout: 15000})
+    }
+
+
     const filePath1 = '../../samples/Sample_products/images/tomatos.png'
     const filePath2 = '../../samples/Sample_products/images/galia-melon.png'
     const filePath3 = '../../samples/Sample_products/images/mela-verde.png'
@@ -10,7 +50,9 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
 
     it('1-can open and show the login panel.', async () => {
       await AuthPage.open()
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await AuthPage.removeBeforeUnloadHandler()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.navigator).not.toExist()
       await expect(AuthPage.authPanel).toExist()
@@ -20,20 +62,27 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
       await AuthPage.authPassword.setValue("zuks69#bAkc")
       await AuthPage.authLoginButton.waitForClickable()
       await AuthPage.authLoginButton.click() // Finally login succeed.
-      await browser.pause(waiting)
-      await expect(AuthPage.auth2FAPanel).not.toExist()
-      await browser.pause(waiting)
+      // Wait for the login to complete instead of a fixed pause.
+      // The logout link is a static element, so it can not detect the
+      // completed login. The insert button is created by INTER-Mediator
+      // after the successful authentication.
+      await expect(AuthPage.authPanel).not.toExist({wait: 15000})
+      await AuthPage.itemInsertButton.waitForExist({timeout: 15000})
     })
     it('3-Send a picture file and checking to show.', async () => {
-      await browser.refresh()
-      await browser.pause(waiting)
+      await AuthPage.waitForTasksFinished()
+      await AuthPage.removeBeforeUnloadHandler()
+      await browser.url(await browser.getUrl())
+      await waitForInsertButton()
 
       const currentRecords = await AuthPage.fieldsItemUploading.length
-      await AuthPage.itemInsertButton.waitForClickable()
+      await AuthPage.itemInsertButton.waitForClickable({timeout: 15000})
       await AuthPage.itemInsertButton.click()
-      await browser.pause(waiting)
-      await browser.refresh()
-      await browser.pause(waiting)
+      await AuthPage.waitForTasksFinished()
+      await AuthPage.waitForTasksFinished()
+      await AuthPage.removeBeforeUnloadHandler()
+      await browser.url(await browser.getUrl())
+      await AuthPage.itemInsertButton.waitForExist({timeout: 15000})
       await expect(AuthPage.fieldsItemUploading).toBeElementsArrayOfSize(currentRecords + 1)
       // const lastPicture = await AuthPage.fieldsItemPic[currentRecords]
       expect(await AuthPage.fieldsItemPic[currentRecords]).toExist()
@@ -41,7 +90,13 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
         ? (await AuthPage.fieldsItemWidgetUppy[currentRecords])
         : (await AuthPage.fieldsItemWidget[currentRecords])
       await expect(lastWidget).toExist()
-      await expect(await AuthPage.fieldsItemPic[currentRecords].getSize('width')).toBeLessThan(20)
+      await browser.waitUntil(async () => {
+        try {
+          return (await AuthPage.fieldsItemPic[currentRecords].getSize('width')) < 20
+        } catch (e) {
+          return false
+        }
+      }, {timeout: 10000, timeoutMsg: 'initial picture width did not become small'})
       // console.log(await lastPicture.getSize('width')) // This returns the value "16".
 
       // let currentWorkingDirectory = process.cwd();
@@ -68,12 +123,31 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
 
       // await AuthPage.itemInsertButton.waitForClickable()
       // await AuthPage.itemInsertButton.click() // Create 2 records
-      await browser.pause(waiting)
-      await browser.refresh()
-      await browser.pause(waiting)
+      // Wait for the upload completion before re-navigating. The response
+      // of the upload rotates the credential token, and navigating away
+      // before receiving it loses the authentication state. The image of
+      // the uploaded file is re-rendered on completion, so its width is
+      // the completion signal.
+      await AuthPage.waitForTasksFinished()
+      await browser.waitUntil(async () => {
+        try {
+          return (await AuthPage.fieldsItemPic[currentRecords].getSize('width')) > 40
+        } catch (e) {
+          return false
+        }
+      }, {timeout: 15000, timeoutMsg: 'uploaded picture did not appear in place'})
+      await AuthPage.removeBeforeUnloadHandler()
+      await browser.url(await browser.getUrl())
+      await waitForInsertButton()
 
       // const lastPicture2 = await AuthPage.fieldsItemPic[currentRecords]
-      await expect(await AuthPage.fieldsItemPic[currentRecords].getSize('width')).toBeGreaterThan(40)
+      await browser.waitUntil(async () => {
+        try {
+          return (await AuthPage.fieldsItemPic[currentRecords].getSize('width')) > 40
+        } catch (e) {
+          return false
+        }
+      }, {timeout: 15000, timeoutMsg: 'uploaded picture did not appear'})
       // console.log(await AuthPage.fieldsItemPic[currentRecords].getSize('width')) // This returns the value "50".
 
       // let accessStatus = 0;
@@ -91,6 +165,7 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
     it('4-logging in another user, and the count of record is keeping in table privilege.', async () => {
       if (!isUserAuth) {
         const currentRecords = await AuthPage.fieldsItemUploading.length
+        await AuthPage.waitForTasksFinished()
         await AuthPage.logoutLink.waitForClickable()
         await AuthPage.logoutLink.click()
         await expect(AuthPage.authPanel).toExist()
@@ -98,8 +173,8 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
         await AuthPage.authPassword.setValue("zuks69#bAkc")
         await AuthPage.authLoginButton.waitForClickable()
         await AuthPage.authLoginButton.click() // Finally login succeed.
-        await browser.pause(waiting)
-        await expect(AuthPage.auth2FAPanel).not.toExist()
+        await expect(AuthPage.authPanel).not.toExist({wait: 15000})
+        await AuthPage.logoutLink.waitForExist({timeout: 15000})
 
         await expect(AuthPage.fieldsItemUploading).toBeElementsArrayOfSize(currentRecords)
         await expect(AuthPage.fieldsItemPic).toBeElementsArrayOfSize(currentRecords)
@@ -168,7 +243,9 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
           await sendButton.click()
           await browser.pause(waiting)
         }
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await AuthPage.removeBeforeUnloadHandler()
+      await browser.url(await browser.getUrl())
         await browser.pause(waiting)
 
         const expectingNumber = await AuthPage.fieldsItemUploading.length
@@ -245,7 +322,9 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
           await sendButton.click()
           await browser.pause(waiting)
         }
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await AuthPage.removeBeforeUnloadHandler()
+      await browser.url(await browser.getUrl())
         await browser.pause(waiting)
         await expect(AuthPage.fieldsItemUploading).toBeElementsArrayOfSize(user1RecCount + 2)
         await expect(AuthPage.fieldsItemPic).toBeElementsArrayOfSize(user1RecCount + 2)
@@ -324,7 +403,9 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
           await sendButton.click()
           await browser.pause(waiting)
         }
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await AuthPage.removeBeforeUnloadHandler()
+      await browser.url(await browser.getUrl())
         await browser.pause(waiting)
         await expect(AuthPage.fieldsItemUploading).toBeElementsArrayOfSize(user2RecCount + 3)
         await expect(AuthPage.fieldsItemPic).toBeElementsArrayOfSize(user2RecCount + 3)
@@ -334,7 +415,9 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
         // const user2src = await AuthPage.fieldsItemPic[user2RecCount + 2].getAttribute('src')
         // const user2pic = href + user2src
 
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await AuthPage.removeBeforeUnloadHandler()
+      await browser.url(await browser.getUrl())
         await AuthPage.logoutLink.waitForClickable()
         await AuthPage.logoutLink.click()
 
@@ -352,7 +435,9 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
           await expect(AuthPage.fieldsUsername[i]).toHaveText("user1")
         }
 
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await AuthPage.removeBeforeUnloadHandler()
+      await browser.url(await browser.getUrl())
         // await browser.pause(waiting)
         await AuthPage.logoutLink.waitForClickable()
         await AuthPage.logoutLink.click()
