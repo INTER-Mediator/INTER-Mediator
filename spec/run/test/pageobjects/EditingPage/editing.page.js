@@ -4,6 +4,52 @@ const IMPage = require('../im.page');
  * sub page containing specific selectors and methods for a specific page
  */
 module.exports = class FormPage extends IMPage {
+  /**
+   * Get the id of the record shown on the page, or '' if the page isn't constructed yet or has no record.
+   * Errors are treated as '' because the script can't be executed while the page is navigating.
+   * @param ignoreMarked if true, returns '' as long as the page marked by updateAndWait() is still alive.
+   */
+  async shownRecordId(ignoreMarked = false) {
+    try {
+      return await browser.execute((ignoreMarked) => {
+        const node = document.querySelector('._im_test_id')
+        if ((ignoreMarked && window._im_test_before_update) || !node || node.offsetParent === null) {
+          return ''
+        }
+        return node.textContent.trim()
+      }, ignoreMarked)
+    } catch (e) {
+      return ''
+    }
+  }
+
+  /**
+   * Click the "Update" button and wait until the page is reloaded and constructed again.
+   * The reloading starts a while after clicking, so the elements on the old page are still accessible just after it.
+   */
+  async updateAndWait() {
+    await browser.execute(() => {
+      window._im_test_before_update = true
+    })
+    await this.navigatorUpdateButton.clickStable()
+    await browser.waitUntil(async () => await this.shownRecordId(true) !== '', {
+      timeout: 20000, timeoutMsg: 'The page was not reloaded after clicking the "Update" button.'
+    })
+  }
+
+  /**
+   * Create a new record, wait until it is shown, and open the page with it.
+   */
+  async insertAndReopen() {
+    await this.navigatorInsertButton.waitForClickable()
+    const previousId = await this.shownRecordId()
+    await this.navigatorInsertButton.click()
+    await browser.waitUntil(async () => !['', previousId].includes(await this.shownRecordId()), {
+      timeout: 20000, timeoutMsg: 'The new record was not shown after clicking the "Insert" button.'
+    })
+    await this.reopen()
+  }
+
   get fieldNum1Textfield() {
     return $('._im_test_num1_textfield');
   }
