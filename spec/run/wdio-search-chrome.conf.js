@@ -23,7 +23,6 @@ exports.config = {
   // will be called from there.
   //
   specs: [
-    // './test/specs/**/*.js'
     '../run/test/specs/search_page_mysql.e2e.js',
     '../run/test/specs/search_page_postgresql.e2e.js',
     '../run/test/specs/search_page_sqlite.e2e.js',
@@ -61,9 +60,9 @@ exports.config = {
     //
     browserName: 'chrome',
     acceptInsecureCerts: true,
-    // 'goog:chromeOptions': {
-    //   args: ['--headless', '--disable-gpu', '--disable-dev-shm-usage'],
-    // } // It's stable with head-existing mode.
+    'goog:chromeOptions': {
+      args: ['--headless', '--disable-gpu', '--disable-dev-shm-usage'],
+    } // It's stable with head-existing mode.
   }
     // If outputDir is provided WebdriverIO can capture driver session logs
     // it is possible to configure which logTypes to include/exclude.
