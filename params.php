@@ -170,7 +170,7 @@ $authRealm = 'INTER-Mediator_Samples';
 //$mailContext2FA = "mailtemplate@id=995"; // Template record for the mail to send the 2FA code.
 //$digitsOf2FACode = 6; // Default is 4 for email and 6 for authenticator.
 //$expiringSeconds2FA = 1000; // 2FA effective seconds from code input for email.
-$fixed2FACode = "5555"; // Fixed 2FA code for the testing purpose. On the real system, this has to comment out.
+//$fixed2FACode = "5555"; // Fixed 2FA code for the testing purpose. On the real system, this has to comment out.
 
 /* Authentication panels customizing */
 //$authPanelTitle= "そうだ";  // Auth Panel's title
@@ -258,8 +258,8 @@ $inactivatingOnFails = false; // false means no inactivating on fails. An intege
 /* Service Server Behavior
  * ===================
  * Port number and host name for service server */
-$notUseServiceServer = false;  // Default is TRUE!. It has to set false to work every feature with Service Server.
-
+$notUseServiceServer = true;  // Default is TRUE!. It has to set false to work every feature with Service Server.
+/*
 $activateClientService = true; // Default is FLASE!.
 $serviceServerProtocol = "ws";  // The Service Server url components to connect from a client. Usually "ws" or "wss".
 $serviceServerHost = "localhost";    // The Service server host name. "" for the host name the browser accesses.
@@ -273,7 +273,7 @@ $bootWithInstalledNode = false;
 $preventSSAutoBoot = false;
 $backSeconds = 3600 * 24 * 2; // The second value that detects the outdated registering records.
 $foreverLog = '/tmp/nodemon.log';
-
+*/
 /* Operation Log
  * ===================
  * the table named 'operationlog' is required.
