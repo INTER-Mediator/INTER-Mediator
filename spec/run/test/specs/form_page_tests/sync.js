@@ -175,7 +175,7 @@ module.exports = (FormPage, windowList) => {
     })
     it('6-can synchronize with deleting record.', async () => {
       await switchTo(1)
-      await expect(FormPage.fieldPersonId).toHaveText("2")
+      await waitForPersonId("2")
       const rows = await FormPage.rowContact
       const lineCount = rows.length
 
@@ -189,19 +189,19 @@ module.exports = (FormPage, windowList) => {
       await switchTo(3)
       await FormPage.navigator.waitForExist()
       await FormPage.navigatorUpdateButton.waitForClickable()
-      await expect(FormPage.fieldPersonId).toHaveText("2")
+      await waitForPersonId("2")
       // The synchronization propagates asynchronously, so the awaited
       // assertion retries until the row disappears.
       await expect(FormPage.rowContact).toBeElementsArrayOfSize(lineCount - 1, {wait: 20000})
     })
     it('7-dont synchronize with deleting record for different record.', async () => {
       await switchTo(1)
-      await expect(FormPage.fieldPersonId).toHaveText("2")
+      await waitForPersonId("2")
       const rows = await FormPage.rowContact
       const lineCount = rows.length
 
       await switchTo(2)
-      await expect(FormPage.fieldPersonId).toHaveText("3")
+      await waitForPersonId("3")
       await FormPage.navigator.waitForExist()
       const deleteButton = await FormPage.rowContactDeleteButton[0]
       await deleteButton.waitForClickable()
@@ -212,7 +212,7 @@ module.exports = (FormPage, windowList) => {
       await switchTo(3)
       await FormPage.navigator.waitForExist()
       await FormPage.navigatorUpdateButton.waitForClickable()
-      await expect(FormPage.fieldPersonId).toHaveText("2")
+      await waitForPersonId("2")
       // Wait long enough for a synchronization cycle, then confirm
       // the row count of the different record does not change.
       await browser.pause(4000)
