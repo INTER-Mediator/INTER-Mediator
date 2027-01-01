@@ -168,7 +168,7 @@ exports.config = {
         }
         throw lastError
       },
-      true
+      { attachToElement: true }
     )
   },
 

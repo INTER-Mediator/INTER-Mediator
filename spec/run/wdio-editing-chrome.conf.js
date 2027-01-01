@@ -169,7 +169,7 @@ exports.config = {
         }
       }
       throw lastError
-    }, true)
+    }, { attachToElement: true })
   },
 
   afterTest: async function (test, context, {error}) {

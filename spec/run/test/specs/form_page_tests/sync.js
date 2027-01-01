@@ -140,8 +140,22 @@ module.exports = (FormPage, windowList) => {
     it('5-dont synchronize with creating record for different record.', async () => {
       await switchTo(1)
       await expect(FormPage.fieldPersonId).toHaveText("2")
-      const rows = await FormPage.rowContact
-      const lineCount = rows.length
+      // The previous test copied a row on this record, so at least one row
+      // exists. Measure the count only after the asynchronous re-rendering
+      // settles, because a mid-render empty state gives a wrong count.
+      let lineCount = 0
+      await browser.waitUntil(async () => {
+        const count = (await FormPage.rowContact).length
+        if (count === 0) {
+          return false
+        }
+        await browser.pause(500)
+        if ((await FormPage.rowContact).length === count) {
+          lineCount = count
+          return true
+        }
+        return false
+      }, {...waitCondition, timeoutMsg: 'contact rows did not settle before counting'})
 
       await switchTo(2)
       await expect(FormPage.fieldPersonId).toHaveText("3")

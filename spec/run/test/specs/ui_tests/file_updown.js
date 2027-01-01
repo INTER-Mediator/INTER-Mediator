@@ -42,11 +42,12 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
     }
 
 
-    const filePath1 = '../../samples/Sample_products/images/tomatos.png'
-    const filePath2 = '../../samples/Sample_products/images/galia-melon.png'
-    const filePath3 = '../../samples/Sample_products/images/mela-verde.png'
-    const filePath4 = '../../samples/Sample_products/images/orange_1.png'
-    const filePath5 = '../../samples/Sample_products/images/onion2.png'
+    const path = require('node:path')
+    const filePath1 = path.resolve('../../samples/Sample_products/images/tomatos.png')
+    const filePath2 = path.resolve('../../samples/Sample_products/images/galia-melon.png')
+    const filePath3 = path.resolve('../../samples/Sample_products/images/mela-verde.png')
+    const filePath4 = path.resolve('../../samples/Sample_products/images/orange_1.png')
+    const filePath5 = path.resolve('../../samples/Sample_products/images/onion2.png')
 
     it('1-can open and show the login panel.', async () => {
       await AuthPage.open()
@@ -103,10 +104,10 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
       // console.log(currentWorkingDirectory);
       // On my Mac: /Users/msyk/Code/INTER-Mediator/spec/run
 
-      const remoteFilePath = await browser.uploadFile(filePath1)
+      const remoteFilePath = filePath1
       const targetId = await lastWidget.getAttribute('id')
       const fileElement = isUppy
-        ? (await lastWidget.$('input.uppy-Dashboard-input[type="file"]'))
+        ? (await lastWidget.$$('input.uppy-Dashboard-input[type="file"]'))[0]
         : (await $(`#${targetId}-fileupload`))
       if (isUppy) {
         await fileElement.addValue(remoteFilePath)
@@ -193,10 +194,10 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
           await expect(lastWidget).toExist()
           // Remove temporarily below for passing postgresql/php8.1-8.3 test reporting the width as 50. 2025-8-30 msyk
           //expect(await AuthPage.fieldsItemPic[currentRecords].getSize('width')).toBeLessThan(20)
-          const remoteFilePath = await browser.uploadFile(filePath2)
+          const remoteFilePath = filePath2
           const targetId = await lastWidget.getAttribute('id')
           const fileElement = isUppy
-            ? (await lastWidget.$('input.uppy-Dashboard-input[type="file"]'))
+            ? (await lastWidget.$$('input.uppy-Dashboard-input[type="file"]'))[0]
             : (await $(`#${targetId}-fileupload`))
           await expect(fileElement).toExist()
           if (isUppy) {
@@ -223,10 +224,10 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
             : (await AuthPage.fieldsItemWidget[currentRecords])
           await expect(lastWidget).toExist()
           await expect(await AuthPage.fieldsItemPic[currentRecords].getSize('width')).toBeGreaterThan(20)
-          const remoteFilePath = await browser.uploadFile(filePath3)
+          const remoteFilePath = filePath3
           const targetId = await lastWidget.getAttribute('id')
           const fileElement = isUppy
-            ? (await lastWidget.$('input.uppy-Dashboard-input[type="file"]'))
+            ? (await lastWidget.$$('input.uppy-Dashboard-input[type="file"]'))[0]
             : (await $(`#${targetId}-fileupload`))
           await expect(fileElement).toExist()
           if (isUppy) {
@@ -292,7 +293,7 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
           const lastWidget = await AuthPage.fieldsItemWidget[user1RecCount]
           await expect(lastWidget).toExist()
           await expect(await AuthPage.fieldsItemPic[user1RecCount].getSize('width')).toBeLessThan(20)
-          const remoteFilePath = await browser.uploadFile(filePath4)
+          const remoteFilePath = filePath4
           const targetId = await lastWidget.getAttribute('id')
           const fileElement = await $(`#${targetId}-fileupload`)
           await expect(fileElement).toExist()
@@ -311,7 +312,7 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
           const lastWidget = await AuthPage.fieldsItemWidget[user1RecCount + 1]
           await expect(lastWidget).toExist()
           await expect(await AuthPage.fieldsItemPic[user1RecCount + 1].getSize('width')).toBeLessThan(20)
-          const remoteFilePath = await browser.uploadFile(filePath5)
+          const remoteFilePath = filePath5
           const targetId = await lastWidget.getAttribute('id')
           const fileElement = await $(`#${targetId}-fileupload`)
           await expect(fileElement).toExist()
@@ -354,7 +355,7 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
           const lastWidget = await AuthPage.fieldsItemWidget[user2RecCount]
           await expect(lastWidget).toExist()
           await expect(await AuthPage.fieldsItemPic[user2RecCount].getSize('width')).toBeLessThan(20)
-          const remoteFilePath = await browser.uploadFile(filePath2)
+          const remoteFilePath = filePath2
           const targetId = await lastWidget.getAttribute('id')
           const fileElement = await $(`#${targetId}-fileupload`)
           await expect(fileElement).toExist()
@@ -373,7 +374,7 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
           const lastWidget = await AuthPage.fieldsItemWidget[user2RecCount + 1]
           await expect(lastWidget).toExist()
           await expect(await AuthPage.fieldsItemPic[user2RecCount + 1].getSize('width')).toBeLessThan(20)
-          const remoteFilePath = await browser.uploadFile(filePath3)
+          const remoteFilePath = filePath3
           const targetId = await lastWidget.getAttribute('id')
           const fileElement = await $(`#${targetId}-fileupload`)
           await expect(fileElement).toExist()
@@ -392,7 +393,7 @@ module.exports = (AuthPage, isUserAuth = false, isUppy = false) => {
           const lastWidget = await AuthPage.fieldsItemWidget[user2RecCount + 2]
           await expect(lastWidget).toExist()
           await expect(await AuthPage.fieldsItemPic[user2RecCount + 2].getSize('width')).toBeLessThan(20)
-          const remoteFilePath = await browser.uploadFile(filePath4)
+          const remoteFilePath = filePath4
           const targetId = await lastWidget.getAttribute('id')
           const fileElement = await $(`#${targetId}-fileupload`)
           await expect(fileElement).toExist()
