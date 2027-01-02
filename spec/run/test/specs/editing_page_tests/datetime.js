@@ -1,8 +1,6 @@
 const EditingPage = require("../../pageobjects/EditingPage/editing_page_mysql.page");
 module.exports = (EditingPage) => {
   describe("Date/Time Field", function () {
-    const waiting = 1500
-
     let initDateTime, initTime, zeroDateTime
     // if (process.platform === 'darwin') {
     //   initDateTime = "2000-12-31 15:00:00" // For Asia/Tokyo server
@@ -29,9 +27,7 @@ module.exports = (EditingPage) => {
       await expect(EditingPage.fieldDt1Textfield).toHaveValue(initDateTime) // Checking initial value
       const value = new Date().toISOString().substring(0, 19).replace("T", " ")
       await EditingPage.fieldDt1Textfield.setValue(value) // Set a value to the field
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldDt1Textfield).toHaveValue(String(value))
       // This field can't clear
     })
@@ -51,14 +47,10 @@ module.exports = (EditingPage) => {
       await expect(EditingPage.fieldDt2Textfield).toHaveValue("") // Checking initial value
       const value = new Date().toISOString().substring(0, 19).replace("T", " ")
       await EditingPage.fieldDt2Textfield.setValue(value) // Set a value to the field
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldDt2Textfield).toHaveValue(String(value))
       await EditingPage.fieldDt2Textfield.setValue("") // clear the field
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldDt2Textfield).toHaveValue("")
     })
     /*
@@ -76,9 +68,7 @@ module.exports = (EditingPage) => {
       // await EditingPage.fieldDate1Textfield.clearValue()
       // await browser.pause(waiting)
       await EditingPage.fieldDate1Textfield.setValue(value) // Set a value to the field
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldDate1Textfield).toHaveValue(String(value))
       // This field can't clear
     })
@@ -97,14 +87,10 @@ module.exports = (EditingPage) => {
       await expect(EditingPage.fieldDate2Textfield).toHaveValue("") // Checking initial value
       const value = new Date().toISOString().substring(0, 10)
       await EditingPage.fieldDate2Textfield.setValue(value) // Set a value to the field
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldDate2Textfield).toHaveValue(String(value))
       await EditingPage.fieldDate2Textfield.setValue("") // Clear the field
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldDate2Textfield).toHaveValue("")
     })
     /*
@@ -120,9 +106,7 @@ module.exports = (EditingPage) => {
       await expect(EditingPage.fieldTime1Textfield).toHaveValue(initTime) // Checking initial value
       const value = new Date().toISOString().substring(11, 19)
       await EditingPage.fieldTime1Textfield.setValue(value) // Set a value to the field
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldTime1Textfield).toHaveValue(String(value))
       // This field can't clear
     })
@@ -141,14 +125,10 @@ module.exports = (EditingPage) => {
       await expect(EditingPage.fieldTime2Textfield).toHaveValue("") // Checking initial value
       const value = new Date().toISOString().substring(11, 19)
       await EditingPage.fieldTime2Textfield.setValue(value) // Set a value to the field
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldTime2Textfield).toHaveValue(String(value))
       await EditingPage.fieldTime2Textfield.setValue("") // Clear the field
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldTime2Textfield).toHaveValue("")
     })
 

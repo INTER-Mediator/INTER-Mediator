@@ -1,6 +1,5 @@
 module.exports = (EditingPage) => {
   describe("Boolean Field", function () {
-    const waiting = 500
     let isPGSQL = false
     /*
     Summary: Text field with non-null bool field
@@ -23,12 +22,10 @@ module.exports = (EditingPage) => {
       await expect(EditingPage.fieldBool1Textfield).toHaveValue(isPGSQL ? "" : "0") // Checking initial value
       const value = 1
       await EditingPage.fieldBool1Textfield.setValue(value) // Set a value to the field
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool1Textfield).toHaveValue(isPGSQL ? "true" : "1")
       await EditingPage.fieldBool1Textfield.setValue("") // Clear the field
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool1Textfield).toHaveValue(isPGSQL ? "" : "0")
     })
     /*
@@ -46,12 +43,10 @@ module.exports = (EditingPage) => {
       await expect(EditingPage.fieldBool2Textfield).toHaveValue("") // Checking initial value
       const value = 1
       await EditingPage.fieldBool2Textfield.setValue(value) // Set a value to the field
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool2Textfield).toHaveValue(isPGSQL ? "true" : "1")
       await EditingPage.fieldBool2Textfield.setValue("") // Clear the field
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool2Textfield).toHaveValue("")
     })
     /*
@@ -72,15 +67,13 @@ module.exports = (EditingPage) => {
       await EditingPage.fieldBool1Checkbox.waitForClickable() // For stability
       await EditingPage.fieldBool1Checkbox.click() // ON
       // await browser.pause(waiting)
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await EditingPage.fieldBool1Checkbox.waitForClickable() // For stability
       await expect(EditingPage.fieldBool1Checkbox).toBeSelected()
       await expect(EditingPage.fieldBool1Textfield).toHaveValue(isPGSQL ? "true" : "1")
       await EditingPage.fieldBool1Checkbox.waitForClickable() // OFF
       await EditingPage.fieldBool1Checkbox.click() // OFF
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool1Checkbox).not.toBeSelected()
       await expect(EditingPage.fieldBool1Textfield).toHaveValue(isPGSQL ? "" : "0")
     })
@@ -101,14 +94,12 @@ module.exports = (EditingPage) => {
       await expect(EditingPage.fieldBool2Checkbox).not.toBeSelected() // Checking initial value
       await EditingPage.fieldBool2Checkbox.waitForClickable() // ON
       await EditingPage.fieldBool2Checkbox.click() // ON
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool2Checkbox).toBeSelected()
       await expect(EditingPage.fieldBool2Textfield).toHaveValue(isPGSQL ? "true" : "1")
       await EditingPage.fieldBool2Checkbox.waitForClickable() // OFF
       await EditingPage.fieldBool2Checkbox.click() // OFF
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool2Checkbox).not.toBeSelected()
       await expect(EditingPage.fieldBool2Textfield).toHaveValue("")
     })
@@ -128,23 +119,20 @@ module.exports = (EditingPage) => {
      */
     it('5-can edit the radio buttons of boolean field which is NOT NULL.', async () => {
       await EditingPage.fieldBool1Textfield.setValue("") // Clear the field
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool1Radio[0]).toExist()
       await expect(EditingPage.fieldBool1Radio[1]).toExist()
       await expect(EditingPage.fieldBool1Radio[0]).toBeSelected() // Checking initial value
       await expect(EditingPage.fieldBool1Radio[1]).not.toBeSelected() // Checking initial value
       await EditingPage.fieldBool1Radio[0].waitForClickable() // First button
       await EditingPage.fieldBool1Radio[0].click() // First button
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool1Radio[0]).toBeSelected() // Checking initial value
       await expect(EditingPage.fieldBool1Radio[1]).not.toBeSelected() // Checking initial value
       await expect(EditingPage.fieldBool1Textfield).toHaveValue(isPGSQL ? "" : "0")
       await EditingPage.fieldBool1Radio[1].waitForClickable() // Second button
       await EditingPage.fieldBool1Radio[1].click() // Second button
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool1Radio[0]).not.toBeSelected() // Checking initial value
       await expect(EditingPage.fieldBool1Radio[1]).toBeSelected() // Checking initial value
       await expect(EditingPage.fieldBool1Textfield).toHaveValue(isPGSQL ? "true" : "1")
@@ -165,24 +153,21 @@ module.exports = (EditingPage) => {
      */
     it('6-can edit the radio buttons of nullable boolean field.', async () => {
       await EditingPage.fieldBool2Textfield.setValue("") // Clear the field
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool2Radio[0]).toExist()
       await expect(EditingPage.fieldBool2Radio[1]).toExist()
       await expect(EditingPage.fieldBool2Radio[0]).toBeSelected() // Checking initial value
       await expect(EditingPage.fieldBool2Radio[1]).not.toBeSelected() // Checking initial value
       await EditingPage.fieldBool2Radio[0].waitForClickable() // First button
       await EditingPage.fieldBool2Radio[0].click() // First button
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await EditingPage.fieldBool2Radio[0].waitForClickable() // For stability
       await expect(EditingPage.fieldBool2Radio[0]).toBeSelected()
       await expect(EditingPage.fieldBool2Radio[1]).not.toBeSelected()
       await expect(EditingPage.fieldBool2Textfield).toHaveValue("")
       await EditingPage.fieldBool2Radio[1].waitForClickable() // Second button
       await EditingPage.fieldBool2Radio[1].click() // Second button
-      await EditingPage.navigatorUpdateButton.clickStable()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool2Radio[0]).not.toBeSelected() // Checking initial value
       await expect(EditingPage.fieldBool2Radio[1]).toBeSelected() // Checking initial value
       await expect(EditingPage.fieldBool2Textfield).toHaveValue(isPGSQL ? "true" : "1")
@@ -208,23 +193,17 @@ module.exports = (EditingPage) => {
       await expect(EditingPage.fieldBool1Popup).toHaveText("unselect\nselect1\nselect2\nselect3")
       await EditingPage.fieldBool1Popup.waitForClickable()
       await EditingPage.fieldBool1Popup.selectByVisibleText("select1") // Select second item
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool1Popup).toHaveValue(isPGSQL ? "" : "10")
       await expect(EditingPage.fieldBool1Textfield).toHaveValue(isPGSQL ? "true" : "10")
       await EditingPage.fieldBool1Popup.waitForClickable()
       await EditingPage.fieldBool1Popup.selectByIndex(2) // Select third item
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool1Popup).toHaveValue(isPGSQL ? "" : "20")
       await expect(EditingPage.fieldBool1Textfield).toHaveValue(isPGSQL ? "true" : "20")
       await EditingPage.fieldBool1Popup.waitForClickable()
       await EditingPage.fieldBool1Popup.selectByIndex(0) // Select first item
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool1Popup).toHaveValue("")
       await expect(EditingPage.fieldBool1Textfield).toHaveValue(isPGSQL ? "" : "0")
     })
@@ -249,23 +228,17 @@ module.exports = (EditingPage) => {
       await expect(EditingPage.fieldBool2Popup).toHaveText("unselect\nselect1\nselect2\nselect3")
       await EditingPage.fieldBool2Popup.waitForClickable()
       await EditingPage.fieldBool2Popup.selectByVisibleText("select1") // Select second item
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool2Popup).toHaveValue(isPGSQL ? "" : "10")
       await expect(EditingPage.fieldBool2Textfield).toHaveValue(isPGSQL ? "true" : "10")
       await EditingPage.fieldBool2Popup.waitForClickable()
       await EditingPage.fieldBool2Popup.selectByIndex(2) // Select third item
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool2Popup).toHaveValue(isPGSQL ? "" : "20")
       await expect(EditingPage.fieldBool2Textfield).toHaveValue(isPGSQL ? "true" : "20")
       await EditingPage.fieldBool2Popup.waitForClickable()
       await EditingPage.fieldBool2Popup.selectByIndex(0) // Select first item
-      await EditingPage.navigatorUpdateButton.waitForClickable()
-      await EditingPage.navigatorUpdateButton.click()
-      await browser.pause(waiting)
+      await EditingPage.updateAndWait()
       await expect(EditingPage.fieldBool2Popup).toHaveValue("")
       await expect(EditingPage.fieldBool2Textfield).toHaveValue("")
     })
