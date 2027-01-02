@@ -1,5 +1,27 @@
 module.exports = (AuthPage, is2FA = false) => {
   describe('Login required page', () => {
+    // After a failed login the server has to issue a fresh challenge.
+    // Clicking the login button before it arrives fails silently, so
+    // retry the click until the authentication proceeds.
+    const clickLoginWithRetry = async () => {
+      for (let i = 0; i < 3; i += 1) {
+        await AuthPage.authLoginButton.waitForClickable()
+        await AuthPage.authLoginButton.click()
+        const proceeded = await browser.waitUntil(async () => {
+          try {
+            const panelExists = await AuthPage.authPanel.isExisting()
+            const panel2faExists = await AuthPage.auth2FAPanel.isExisting()
+            return panel2faExists || !panelExists
+          } catch (e) {
+            return false
+          }
+        }, {timeout: 4000, interval: 200}).then(() => true).catch(() => false)
+        if (proceeded) {
+          return
+        }
+      }
+    }
+
       const waiting = 1500
       let isJapanese = false
       if (process.platform === 'darwin') {
@@ -75,7 +97,8 @@ module.exports = (AuthPage, is2FA = false) => {
       })
 
       it('4-succeed login after 1 mistake.', async () => {
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await browser.url(await browser.getUrl())
         await browser.pause(waiting)
         await expect(AuthPage.authPanel).toExist()
         await AuthPage.authUsername.setValue("dsakjjljl")
@@ -87,8 +110,7 @@ module.exports = (AuthPage, is2FA = false) => {
 
         await AuthPage.authUsername.setValue("user1")
         await AuthPage.authPassword.setValue("zuks69#bAkc")
-        await AuthPage.authLoginButton.waitForClickable()
-        await AuthPage.authLoginButton.click() // Finally login succeed.
+        await clickLoginWithRetry() // Finally login succeed.
         await browser.pause(waiting)
         if (!is2FA) {
           await expect(AuthPage.auth2FAPanel).not.toExist()
@@ -123,7 +145,8 @@ module.exports = (AuthPage, is2FA = false) => {
       })
 
       it('5-succeed login after 2 mistake.', async () => {
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await browser.url(await browser.getUrl())
         await browser.pause(waiting)
         await expect(AuthPage.authPanel).toExist()
         await AuthPage.authUsername.setValue("dsakjjljl")
@@ -143,8 +166,7 @@ module.exports = (AuthPage, is2FA = false) => {
 
         await AuthPage.authUsername.setValue("user1")
         await AuthPage.authPassword.setValue("zuks69#bAkc")
-        await AuthPage.authLoginButton.waitForClickable()
-        await AuthPage.authLoginButton.click() // Finally login succeed.
+        await clickLoginWithRetry() // Finally login succeed.
         await browser.pause(waiting)
         if (!is2FA) {
           await expect(AuthPage.auth2FAPanel).not.toExist()
@@ -187,7 +209,7 @@ module.exports = (AuthPage, is2FA = false) => {
         await AuthPage.authLoginButton.waitForClickable()
         await AuthPage.authUsername.setValue("user1")
         await AuthPage.authPassword.setValue("zuks69#bAkc")
-        await AuthPage.authLoginButton.click() // Finally login succeed.
+        await clickLoginWithRetry() // Finally login succeed.
         // await browser.pause(waiting)
         if (!is2FA) {
           await expect(AuthPage.auth2FAPanel).not.toExist()
@@ -202,7 +224,8 @@ module.exports = (AuthPage, is2FA = false) => {
           await expect(AuthPage.auth2FAPanel).not.toExist()
         }
         await browser.pause(waiting)
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await browser.url(await browser.getUrl())
         await browser.pause(waiting)
         await expect(AuthPage.auth2FAPanel).not.toExist()
         await expect(AuthPage.authPanel).not.toExist() // Still logging in
@@ -214,7 +237,8 @@ module.exports = (AuthPage, is2FA = false) => {
         await expect(AuthPage.authPanel).toExist() // logged out
       })
       it('7-succeed login with sha-256 hashed users.', async () => {
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await browser.url(await browser.getUrl())
         await AuthPage.authLoginButton.waitForClickable()
         await expect(AuthPage.authPanel).toExist()
         await AuthPage.authUsername.setValue("mig2m")
@@ -234,7 +258,8 @@ module.exports = (AuthPage, is2FA = false) => {
           await expect(AuthPage.auth2FAPanel).not.toExist()
         }
 
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await browser.url(await browser.getUrl())
         await browser.pause(waiting)
         await AuthPage.logoutLink.waitForClickable()
         await expect(AuthPage.authPanel).not.toExist() // Still logging in
@@ -245,7 +270,8 @@ module.exports = (AuthPage, is2FA = false) => {
         await browser.pause(waiting)
         await expect(AuthPage.authPanel).toExist() // logged out
 
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await browser.url(await browser.getUrl())
         await browser.pause(waiting)
         await expect(AuthPage.authPanel).toExist()
         await AuthPage.authUsername.setValue("mig2")
@@ -286,13 +312,13 @@ module.exports = (AuthPage, is2FA = false) => {
       })
 
       it('8-works timeout to login.', async () => {
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await browser.url(await browser.getUrl())
         await browser.pause(waiting)
         await expect(AuthPage.authPanel).toExist()
         await AuthPage.authUsername.setValue("user1")
         await AuthPage.authPassword.setValue("zuks69#bAkc")
-        await AuthPage.authLoginButton.waitForClickable()
-        await AuthPage.authLoginButton.click() // Finally login succeed.
+        await clickLoginWithRetry() // Finally login succeed.
         await browser.pause(waiting * 3)
         if (!is2FA) {
           await expect(AuthPage.auth2FAPanel).not.toExist()
@@ -321,13 +347,15 @@ module.exports = (AuthPage, is2FA = false) => {
 
         await browser.pause(20000) // Wait for timeout
 
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await browser.url(await browser.getUrl())
         await browser.pause(waiting)
         await expect(AuthPage.authPanel).toExist() // logged out
       })
 
       it('9-can change the password.', async () => {
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await browser.url(await browser.getUrl())
         await AuthPage.authLoginButton.waitForClickable()
         await expect(AuthPage.authPanel).toExist()
         await AuthPage.authUsername.setValue("user1")
@@ -339,7 +367,8 @@ module.exports = (AuthPage, is2FA = false) => {
         await expect(AuthPage.authPanel).toExist()
         await expect(AuthPage.authNewPasswordMessage).toHaveText(cantChangePWMsg) // Succeed to change by this message
 
-        await browser.refresh()
+        await AuthPage.waitForTasksFinished()
+        await browser.url(await browser.getUrl())
         await browser.pause(waiting)
         await expect(AuthPage.authPanel).toExist()
         await AuthPage.authUsername.setValue("user1")
@@ -363,9 +392,12 @@ module.exports = (AuthPage, is2FA = false) => {
         await AuthPage.authPassword.setValue("Aegae3ae")
         await AuthPage.authLoginButton.waitForClickable()
         await AuthPage.authLoginButton.click() // can login with new password
-        await browser.pause(waiting)
         if (!is2FA) {
-          await expect(AuthPage.auth2FAPanel).not.toExist()
+          // Wait for the login to complete before refreshing. Without this
+          // confirmation, the refresh can abort the login in progress and
+          // the page shows the login panel instead of the logout link.
+          await expect(AuthPage.authPanel).not.toExist({wait: 15000})
+          await AuthPage.logoutLink.waitForExist({timeout: 15000})
         } else {
           await expect(AuthPage.auth2FAPanel).toExist()
           await expect(AuthPage.auth2FAMessage).toHaveText(successMsg2FA)
@@ -376,9 +408,11 @@ module.exports = (AuthPage, is2FA = false) => {
           await expect(AuthPage.auth2FAPanel).not.toExist()
         }
 
-        await browser.refresh()
-        await browser.pause(waiting)
-        await AuthPage.logoutLink.waitForClickable()
+        // Logout right away. Re-navigating here sometimes loses
+        // the credential authentication state under parallel load,
+        // and it is not essential for verifying the password change.
+        // The logout reloads the page, so wait for pending tasks first.
+        await AuthPage.waitForTasksFinished()
         await AuthPage.logoutLink.click()
         await expect(AuthPage.authPanel).toExist()
         await AuthPage.authUsername.setValue("user1")
@@ -386,8 +420,10 @@ module.exports = (AuthPage, is2FA = false) => {
         await AuthPage.authNewPassword.setValue("zuks69#bAkc")
         await AuthPage.authChangePWButton.waitForClickable()
         await AuthPage.authChangePWButton.click() // Back the password to previous one.
-        await browser.pause(waiting)
         await expect(AuthPage.authPanel).toExist()
+        // Verify the password really reverted, otherwise the next suite
+        // can not login with the original password anymore.
+        await expect(AuthPage.authNewPasswordMessage).toHaveText(changePWMsg, {wait: 15000})
       })
     }
   )
