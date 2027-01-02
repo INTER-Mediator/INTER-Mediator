@@ -84,14 +84,6 @@ echo "******************************************************"
 pnpm clean --lockfile
 npm_config_prefer_online=true pnpm install --lockfile-only
 
-cd ../run_v8
-echo "******************************************************"
-echo "Target Directory: $(pwd)"
-echo "******************************************************"
-#../../node_modules/.bin/pnpm install --frozen-lockfile
-pnpm clean --lockfile
-npm_config_prefer_online=true pnpm install --lockfile-only
-
 cd ../run-safari
 echo "******************************************************"
 echo "Target Directory: $(pwd)"

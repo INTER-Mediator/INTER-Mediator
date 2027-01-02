@@ -10,11 +10,15 @@ In this document, we report the result of end-to-end tests rest of GitHUb Action
 
 Test Suites of INTER-Mediator are located in the /spec/run directory.
 The below configuration files are tested on GitHub Actions every time to commit.
+In INTER-Mediator Ver.16, prepared all tests run on GitHub Actions with Chrome.
 
 - wdio-auth-chrome.conf.js
 - wdio-auth-firefox.conf.js
 - wdio-editing-chrome.conf.js
 - wdio-form-chrome.conf.js
+- wdio-form-md-chrome.conf.js
+- wdio-search-chrome.conf.js
+- wdio-sync-chrome.conf.js
 
 The below ones have to be tested manually.
 
@@ -23,14 +27,11 @@ The below ones have to be tested manually.
 - wdio-editing-firefox.conf.js (Not stable)
 - wdio-form-edge.conf.js
 - wdio-form-firefox.conf.js (Not stable)
-- wdio-form-md-chrome.conf.js
 - wdio-form-md-edge.conf.js (Not stable)
 - wdio-form-md-firefox.conf.js (Not stable)
-- wdio-search-chrome.conf.js (Not stable from wdio v9)
-- wdio-search-edge.conf.js (Not stable from wdio v9)
+- wdio-search-edge.conf.js
 - wdio-search-firefox.conf.js (Not stable)
-- wdio-sync-chrome.conf.js (Not stable from wdio v9)
-- wdio-sync-edge.conf.js (Not stable from wdio v9)
+- wdio-sync-edge.conf.js
 - wdio-sync-firefox.conf.js (Not stable)
 
 ## Latest Test Record

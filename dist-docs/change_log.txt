@@ -10,7 +10,7 @@ Please check: https://github.com/INTER-Mediator/INTER-Mediator
 Also the Migration Guide (Japanese) might be informative:
   https://inter-mediator.info/ja/for-developers/migration.html
 
-Ver.16 (in Development)
+Ver.16 (January 6, 2027)
 - Installation process was modified with using pnpm and Takumi Guard.
 - The composer.json/lock files support the minor versions of PHP with git branches/tags.
 - After any login failure, the account is going to be disabled. The $inactivatingOnFails variable in the params.php
@@ -52,6 +52,8 @@ Ver.16 (in Development)
 - The field names in "key" and "specify-fields" values are now case-sensitive on PostgreSQL.
 - If any passwords are in a DSN, they are masked on ***. In the case of ';' included password, it will be
   mis-detected as a separator, but it is not a problem because just displaying in the logging strings.
+- Facebook OAuth authentication uses the Graph API, and the version is updated to v27.0 from v21.0.
+- Some end-to-end tests are added to GitHub Actions.
 - [BUG FIX] Copying a record was authorized with the "delete" settings of the "authentication" key.
   It now uses the "create" settings.
 - [BUG FIX] Fixed an issue where contexts requiring synchronization were not updated correctly when a context was

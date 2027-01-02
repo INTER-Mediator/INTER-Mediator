@@ -1,20 +1,21 @@
 const FormPage = require('../pageobjects/FormPage/form_mysql.page')
 const syncTest = require('./form_page_tests/sync')
 
-const waiting = 500
-
 describe('Form Page with MySQL', () => {
   it('can open four tabs for the same url.', async () => {
+    // Collect the window handles instead of the window titles.
+    // Titles can be overwritten when the page's own <title> is parsed,
+    // so switching by handle is the reliable way.
     await FormPage.open()
-    await browser.pause(waiting * 20) // Extra waiting
-    await FormPage.setTitle('page1')
+    const handle1 = await browser.getWindowHandle()
     await FormPage.open(true)
-    await FormPage.setTitle('page2')
+    const handle2 = await browser.getWindowHandle()
     await FormPage.open(true)
-    await FormPage.setTitle('page3')
+    const handle3 = await browser.getWindowHandle()
     await FormPage.open(true)
-    await FormPage.setTitle('page2-2')
+    const handle4 = await browser.getWindowHandle()
+    global.syncWindowHandles = [handle1, handle2, handle3, handle4]
   })
 
-  syncTest(FormPage,['page1','page2','page3','page2-2'])
+  syncTest(FormPage, null)
 });
