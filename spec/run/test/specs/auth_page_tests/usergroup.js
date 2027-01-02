@@ -38,7 +38,8 @@ module.exports = (AuthPage) => {
     })
 
     it('3-succeed login with authenticated user.', async () => {
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
 //      await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist()
       await AuthPage.authUsername.setValue("user1")
@@ -56,7 +57,8 @@ module.exports = (AuthPage) => {
     })
 
     it('4-succeed login with authenticated group.', async () => {
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
 //      await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist()
       await AuthPage.authUsername.setValue("user4")
@@ -74,7 +76,8 @@ module.exports = (AuthPage) => {
     })
 
     it('5-failed login without authenticated group.', async () => {
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
 //      await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist()
       await AuthPage.authUsername.setValue("user2") // not in authentication/user also group

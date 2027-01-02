@@ -75,7 +75,8 @@ module.exports = (AuthPage, is2FA = false) => {
     })
 
     it('4-succeed login after 1 mistake.', async () => {
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist()
       await AuthPage.authUsername.setValue("dsakjjljl")
@@ -122,7 +123,8 @@ module.exports = (AuthPage, is2FA = false) => {
     })
 
     it('5-succeed login after 2 mistake.', async () => {
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist()
       await AuthPage.authUsername.setValue("dsakjjljl")
@@ -178,7 +180,8 @@ module.exports = (AuthPage, is2FA = false) => {
     })
 
     it('6-succeed login without mistake and continue to logging in.', async () => {
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist()
       await AuthPage.authUsername.setValue("user1@msyk.net")
@@ -198,11 +201,13 @@ module.exports = (AuthPage, is2FA = false) => {
         await expect(AuthPage.auth2FAPanel).not.toExist()
       }
 
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.auth2FAPanel).not.toExist()
 
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).not.toExist() // Still logging in
 
@@ -214,7 +219,8 @@ module.exports = (AuthPage, is2FA = false) => {
     })
 
     it('7-succeed login with sha-256 hashed users.', async () => {
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist()
       await AuthPage.authUsername.setValue("mig2m")
@@ -234,7 +240,8 @@ module.exports = (AuthPage, is2FA = false) => {
         await expect(AuthPage.auth2FAPanel).not.toExist()
       }
 
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).not.toExist() // Still logging in
 
@@ -244,7 +251,8 @@ module.exports = (AuthPage, is2FA = false) => {
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist() // logged out
 
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist()
       await AuthPage.authUsername.setValue("mig2@msyk.net")
@@ -285,7 +293,8 @@ module.exports = (AuthPage, is2FA = false) => {
     })
 
     it('8-works timeout to login.', async () => {
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist()
       await AuthPage.authUsername.setValue("user1@msyk.net")
@@ -320,13 +329,15 @@ module.exports = (AuthPage, is2FA = false) => {
 
       await browser.pause(20000) // Wait for timeout
 
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist() // logged out
     })
 
     it('9-can change the password.', async () => {
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist()
       await AuthPage.authUsername.setValue("user1@msyk.net")
@@ -338,7 +349,8 @@ module.exports = (AuthPage, is2FA = false) => {
       await expect(AuthPage.authPanel).toExist()
       await expect(AuthPage.authNewPasswordMessage).toHaveText(cantChangePWMsg) // Succeed to change by this message
 
-      await browser.refresh()
+      await AuthPage.waitForTasksFinished()
+      await browser.url(await browser.getUrl())
       await browser.pause(waiting)
       await expect(AuthPage.authPanel).toExist()
       await AuthPage.authUsername.setValue("user1@msyk.net")

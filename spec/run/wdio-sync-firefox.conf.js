@@ -2,6 +2,12 @@ const path = require("node:path");
 const fs = require("node:fs");
 exports.config = {
   //
+  // Worker processes are wrapped in xvfb-run on Linux without a DISPLAY,
+  // and Ubuntu 26.04's xvfb-run closes the fd of the worker IPC channel,
+  // which kills every worker with "write EINVAL" before any test starts.
+  // All the tests run headless browsers, so no X server is needed at all.
+  autoXvfb: false,
+  //
   // ====================
   // Runner Configuration
   // ====================
@@ -23,9 +29,10 @@ exports.config = {
   // will be called from there.
   //
   specs: [
-    './test/specs/search_page_mysql.e2e.js',
-    './test/specs/search_page_postgresql.e2e.js',
-    './test/specs/search_page_sqlite.e2e.js',
+    // './test/specs/**/*.js'
+    './test/specs/sync_mysql.e2e.js',
+    './test/specs/sync_postgresql.e2e.js',
+    './test/specs/sync_sqlite.e2e.js',
   ],
   // Patterns to exclude.
   exclude: [],
@@ -56,9 +63,12 @@ exports.config = {
     // maxInstances can get overwritten per capability. So if you have an in-house Selenium
     // grid with only 5 firefox instances available you can make sure that not more than
     // 5 instances get started at a time.
-    maxInstances: 3, //
+    maxInstances: 3, // This is prefer for setting to 1 here
     //
     browserName: 'firefox',
+    // 'moz:firefoxOptions': {
+    //   args: ['-headless']
+    // }
   }
     // If outputDir is provided WebdriverIO can capture driver session logs
     // it is possible to configure which logTypes to include/exclude.
@@ -112,7 +122,7 @@ exports.config = {
   // Services take over a specific job you don't want to take care of. They enhance
   // your test setup with almost no effort. Unlike plugins, they don't add new
   // commands. Instead, they hook themselves up into the test process.
-  //services: ['chromedriver'],
+  //services: ['geckodriver'],
 
   // Framework you want to run your specs with.
   // The following are supported: Mocha, Jasmine, and Cucumber
@@ -159,7 +169,7 @@ exports.config = {
         }
         throw lastError
       },
-      true
+      { attachToElement: true }
     )
   },
 

@@ -2,6 +2,12 @@ const path = require("node:path");
 const fs = require("node:fs");
 exports.config = {
   //
+  // Worker processes are wrapped in xvfb-run on Linux without a DISPLAY,
+  // and Ubuntu 26.04's xvfb-run closes the fd of the worker IPC channel,
+  // which kills every worker with "write EINVAL" before any test starts.
+  // All the tests run headless browsers, so no X server is needed at all.
+  autoXvfb: false,
+  //
   // ====================
   // Runner Configuration
   // ====================
@@ -23,10 +29,9 @@ exports.config = {
   // will be called from there.
   //
   specs: [
-    // './test/specs/**/*.js'
-    '../run/test/specs/search_page_mysql.e2e.js',
-    '../run/test/specs/search_page_postgresql.e2e.js',
-    '../run/test/specs/search_page_sqlite.e2e.js',
+    './test/specs/search_page_mysql.e2e.js',
+    './test/specs/search_page_postgresql.e2e.js',
+    './test/specs/search_page_sqlite.e2e.js',
   ],
   // Patterns to exclude.
   exclude: [],
@@ -59,11 +64,7 @@ exports.config = {
     // 5 instances get started at a time.
     maxInstances: 3, //
     //
-    browserName: 'chrome',
-    acceptInsecureCerts: true,
-    // 'goog:chromeOptions': {
-    //   args: ['--headless', '--disable-gpu', '--disable-dev-shm-usage'],
-    // } // It's stable with head-existing mode.
+    browserName: 'firefox',
   }
     // If outputDir is provided WebdriverIO can capture driver session logs
     // it is possible to configure which logTypes to include/exclude.
@@ -164,7 +165,7 @@ exports.config = {
         }
         throw lastError
       },
-      true
+      { attachToElement: true }
     )
   },
 
