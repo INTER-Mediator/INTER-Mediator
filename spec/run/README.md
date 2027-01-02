@@ -90,12 +90,6 @@ pnpm exec wdio wdio-search-edge.conf.js
 pnpm exec wdio wdio-search-chrome.conf.js
 ```
 
-Some tests aren't adapted to the latest webdriver.io. These tests are stored in run_v8 directory.
-
-```
-cd /spec/run_v8
-```
-
 Just run the test with Safari. This test works on the /spec/run-safari directory.
 
 ```
