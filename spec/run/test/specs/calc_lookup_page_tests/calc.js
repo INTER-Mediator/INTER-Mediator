@@ -114,23 +114,36 @@ module.exports = (page) => {
 
     })
     it('5-can calcurate total value', async () => {
-      await expect(page.fieldTotalCalc).toHaveText(isJapanese ? "¥44,220.00" : "44,220.00¥")
+      // On macOS the currency formatting produces the fullwidth yen sign
+      // (U+FFE5) while Linux produces the halfwidth one (U+00A5).
+      // Normalize both before comparing so the test is portable.
+      const expectTotal = async (expected) => {
+        await browser.waitUntil(async () => {
+          try {
+            const text = (await page.fieldTotalCalc.getText()).replace(/￥/g, '¥')
+            return text === expected
+          } catch (e) {
+            return false
+          }
+        }, {timeout: 10000, timeoutMsg: `total did not become `})
+      }
+      await expectTotal(isJapanese ? "¥44,220.00" : "44,220.00¥")
 
       await page.fieldTaxRate.setValue("0")
       browser.keys('Enter')
       // await browser.keys("\ue004") //Tab
       await browser.pause(waiting * 4)
-      await expect(page.fieldTotalCalc).toHaveText(isJapanese ? "¥40,200.00" : "40,200.00¥")
+      await expectTotal(isJapanese ? "¥40,200.00" : "40,200.00¥")
 
       await page.fieldsItemUnitprice[0].setValue("2500")
       browser.keys('Enter')
       //await browser.keys("\ue004") //Tab
       await browser.pause(waiting)
-      await expect(page.fieldTotalCalc).toHaveText(isJapanese ? "¥49,800.00" : "49,800.00¥")
+      await expectTotal(isJapanese ? "¥49,800.00" : "49,800.00¥")
 
       await page.popupProductId[2].selectByVisibleText("Onion")
       await browser.pause(waiting)
-      await expect(page.fieldTotalCalc).toHaveText(isJapanese ? "¥238,800.00" : "238,800.00¥")
+      await expectTotal(isJapanese ? "¥238,800.00" : "238,800.00¥")
     })
   })
 }

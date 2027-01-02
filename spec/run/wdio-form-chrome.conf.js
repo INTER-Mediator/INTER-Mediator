@@ -114,7 +114,7 @@ exports.config = {
   // with `/`, the base url gets prepended, not including the path portion of your baseUrl.
   // If your `url` parameter starts without a scheme or `/` (like `some/path`), the base url
   // gets prepended directly.
-  baseUrl: 'http://localhost:9000/',
+  baseUrl: process.env.IM_BASEURL || 'http://localhost:9000/',
   //
   // Default timeout for all waitFor* commands.
   waitforTimeout: 10000,

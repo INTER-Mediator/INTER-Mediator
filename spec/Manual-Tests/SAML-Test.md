@@ -10,10 +10,10 @@ which just have test accounts. After someone tests the SAML features, the result
 
 The format of below is: [commit code from git log], [Version from composer.json], [Checker name], [Result]
 
-- commit 3d33e5254f63416bb455c7bfe9a4ec99fbd79db9 (Thu Oct 1 09:21:00 2026 +0900)
-  INTER-Mediator Ver.16 (2026-06-05) with SimpleSAMLphp Ver.2.4.9.3,
-  PHP 8.3.6+MySQL Ver 8.0.46-0ubuntu0.24.04.4+Brave 1.95.101 on mac,
-  by Masayuki Nii (2026-10-01), OK
+- commit 613b3e22fd9e7810306ae0904a4cc2e19a238863 (Tue Dec 29 18:31:47 2026 +0900)
+  INTER-Mediator Ver.16 (2026-10-12) with SimpleSAMLphp Ver.2.4.17,
+  PHP 8.3.6+MySQL Ver 8.0.46-0ubuntu0.24.04.5 for Linux on x86_64 ((Ubuntu)),
+  by Masayuki Nii (2026-12-30), OK
 
 ## Test Procedure
 
@@ -64,6 +64,11 @@ Set the SAML is inactive ($isSAML = false;), and the built-in auth is inactive (
 The format of below is: [commit code from git log], [Version from composer.json], [Checker name], [Result]
 
 ### Before developing "IMTesting_SAML" app
+
+- commit 613b3e22fd9e7810306ae0904a4cc2e19a238863 (Tue Dec 29 18:31:47 2026 +0900)
+  INTER-Mediator Ver.16 (2026-10-12) with SimpleSAMLphp Ver.2.4.17,
+  PHP 8.3.6+MySQL Ver 8.0.46-0ubuntu0.24.04.5 for Linux on x86_64 ((Ubuntu)),
+  by Masayuki Nii (2026-12-30), OK
 
 - commit 3d33e5254f63416bb455c7bfe9a4ec99fbd79db9 (Thu Oct 1 09:21:00 2026 +0900)
   INTER-Mediator Ver.16 (2026-06-05) with SimpleSAMLphp Ver.2.4.9.3,
