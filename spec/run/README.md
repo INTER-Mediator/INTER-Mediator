@@ -16,6 +16,30 @@ Also refer to the GitHub Action at /.github/workflows/php.yml.
 
 The samples/E2E-Test directory has the target pages for these tests.
 
+## Database initialization rule
+
+All test suites assume a freshly initialized database. Before running any
+end-to-end test suite, reset the sample databases with:
+
+```
+cd dist-docs
+bash ./sample_schema_all_apply.sh
+```
+
+Do not run the reset concurrently with a test run. Tests modify the sample
+data and do not restore it, so repeating a suite without resetting the
+database is expected to fail.
+
+The multi-worker built-in server (`PHP_CLI_SERVER_WORKERS=10 php -S
+localhost:9100`) is recommended for local runs because the single-threaded
+server serializes concurrent requests and slows the parallel suites. The
+form/auth/editing configurations read the target URL from the `IM_BASEURL`
+environment variable, e.g.:
+
+```
+IM_BASEURL=http://localhost:9100/ npx wdio run wdio-form-chrome.conf.js
+```
+
 ## macOS with ESET / endpoint protection
 
 ESET Cyber Security's real-time and web protection interrupts WebdriverIO's
@@ -58,13 +82,6 @@ pnpm exec wdio wdio-form-firefox.conf.js
 pnpm exec wdio wdio-form-md-chrome.conf.jp
 pnpm exec wdio wdio-form-md-edge.conf.jp
 pnpm exec wdio wdio-form-md-firefox.conf.jp
-pnpm exec wdio wdio-sync-chrome.conf.jp
-```
-
-Some tests aren't adapted to the latest webdriver.io. These tests are stored in run_v8 directory.
-
-```
-cd /spec/run_v8
 pnpm exec wdio wdio-sync-firefox.conf.js
 pnpm exec wdio wdio-sync-edge.conf.js
 pnpm exec wdio wdio-sync-chrome.conf.js

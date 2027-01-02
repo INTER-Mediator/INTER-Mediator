@@ -34,7 +34,7 @@
     "symfony/mime": "~6.4",
     "symfony/yaml": "~6.4",
     "web-token/jwt-framework": "~3.3",
-    "web-auth/webauthn-lib": "~4.9"
+    "web-auth/webauthn-lib": "~5.3"
   },
   "extra": {
     "class": "INTERMediator\\Composer\\InstallerPlugin"
