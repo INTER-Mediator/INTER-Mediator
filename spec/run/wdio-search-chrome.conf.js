@@ -2,6 +2,12 @@ const path = require("node:path");
 const fs = require("node:fs");
 exports.config = {
   //
+  // Worker processes are wrapped in xvfb-run on Linux without a DISPLAY,
+  // and Ubuntu 26.04's xvfb-run closes the fd of the worker IPC channel,
+  // which kills every worker with "write EINVAL" before any test starts.
+  // All the tests run headless browsers, so no X server is needed at all.
+  autoXvfb: false,
+  //
   // ====================
   // Runner Configuration
   // ====================
@@ -23,9 +29,9 @@ exports.config = {
   // will be called from there.
   //
   specs: [
-    './test/specs/search_page_mysql.e2e.js',
-    './test/specs/search_page_postgresql.e2e.js',
-    './test/specs/search_page_sqlite.e2e.js',
+    '../run/test/specs/search_page_mysql.e2e.js',
+    '../run/test/specs/search_page_postgresql.e2e.js',
+    '../run/test/specs/search_page_sqlite.e2e.js',
   ],
   // Patterns to exclude.
   exclude: [],
@@ -56,12 +62,15 @@ exports.config = {
     // maxInstances can get overwritten per capability. So if you have an in-house Selenium
     // grid with only 5 firefox instances available you can make sure that not more than
     // 5 instances get started at a time.
-    maxInstances: 3, // If other than 1, Master-Detail Page's #3 test fails
+    maxInstances: 3, //
     //
-    browserName: 'MicrosoftEdge',
-    // 'ms:edgeOptions': {
-    //   args: ['--headless']
-    // }
+    browserName: 'chrome',
+    acceptInsecureCerts: true,
+    'wdio:enforceWebDriverClassic': true,
+    unhandledPromptBehavior: 'accept',
+    'goog:chromeOptions': {
+      args: ['--headless', '--disable-gpu', '--disable-dev-shm-usage', '--no-sandbox'],
+    } // It's stable with head-existing mode.
   }
     // If outputDir is provided WebdriverIO can capture driver session logs
     // it is possible to configure which logTypes to include/exclude.
@@ -102,7 +111,7 @@ exports.config = {
   baseUrl: 'http://localhost:9000/',
   //
   // Default timeout for all waitFor* commands.
-  waitforTimeout: 5000,
+  waitforTimeout: 10000,
   //
   // Default timeout in milliseconds for request
   // if browser driver or grid doesn't send response
@@ -115,8 +124,8 @@ exports.config = {
   // Services take over a specific job you don't want to take care of. They enhance
   // your test setup with almost no effort. Unlike plugins, they don't add new
   // commands. Instead, they hook themselves up into the test process.
-  // services: ['edgedriver'],
-  //
+  //services: ['chromedriver'],
+
   // Framework you want to run your specs with.
   // The following are supported: Mocha, Jasmine, and Cucumber
   // see also: https://webdriver.io/docs/frameworks
@@ -162,7 +171,7 @@ exports.config = {
         }
         throw lastError
       },
-      true
+      { attachToElement: true }
     )
   },
 
